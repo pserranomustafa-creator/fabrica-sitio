@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador gratis de cuenta de cobro</title>
+<meta name="description" content="Crea tu cuenta de cobro en segundos, gratis. Todo pasa en tu navegador: no guardamos tus datos.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.5;color:#1a1a1a}
+label{display:block;margin-top:10px;font-weight:600}input,textarea{width:100%;padding:8px;box-sizing:border-box;font:inherit}
+button{margin-top:16px;padding:10px 18px;font:inherit;cursor:pointer}
+#vista{border:1px solid #ccc;padding:20px;margin-top:20px;display:none}
+small{color:#555}
+@media print{form,h1,.aviso,button{display:none}#vista{border:0}}
+</style></head><body>
+<h1>Generador gratis de cuenta de cobro</h1>
+<p class="aviso"><small>Todo se hace en tu navegador: no enviamos ni guardamos tus datos. Es un formato de ayuda, no es asesoría legal ni tributaria. Si no sabes si debes facturar electrónicamente, consulta con un contador o con la DIAN.</small></p>
+<form id="f">
+<label>Tu nombre completo<input name="nombre" required></label>
+<label>Tu cédula o NIT<input name="doc" required></label>
+<label>Ciudad<input name="ciudad"></label>
+<label>A cargo de (persona o empresa)<input name="cliente" required></label>
+<label>NIT o cédula del cliente (opcional)<input name="cdoc"></label>
+<label>Concepto<textarea name="concepto" rows="3" required></textarea></label>
+<label>Valor en pesos (COP)<input name="valor" type="number" min="1" required></label>
+<label>Banco y número de cuenta (opcional)<input name="banco"></label>
+<button type="submit">Crear cuenta de cobro</button>
+</form>
+<div id="vista"></div>
+<script>
+const f=document.getElementById('f'),v=document.getElementById('vista');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+const val=new Intl.NumberFormat('es-CO').format(d.valor);
+const hoy=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+v.innerHTML=`<p>${esc(d.ciudad||'')}${d.ciudad?', ':''}${hoy}</p><h2>CUENTA DE COBRO</h2>
+<p><b>${esc(d.cliente)}</b>${d.cdoc?'<br>NIT/CC: '+esc(d.cdoc):''}</p><p>DEBE A:</p>
+<p><b>${esc(d.nombre)}</b><br>C.C./NIT: ${esc(d.doc)}</p><p>LA SUMA DE: <b>$${val} COP</b></p>
+<p>POR CONCEPTO DE: ${esc(d.concepto)}</p>${d.banco?'<p>Consignar a: '+esc(d.banco)+'</p>':''}
+<p>Cordialmente,<br><br>______________________<br>${esc(d.nombre)}<br>C.C./NIT ${esc(d.doc)}</p>
+<button onclick="window.print()">Imprimir o guardar en PDF</button>`;v.style.display='block';});
+</script></body></html>
