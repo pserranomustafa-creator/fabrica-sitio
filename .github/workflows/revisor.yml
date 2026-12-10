@@ -1,0 +1,42 @@
+name: Revisor del sitio
+
+# Corre cuando GitHub Pages termina de publicar, cada 6 horas y a mano.
+# Deja el resultado en la rama "estado" (estado.md y estado.json).
+on:
+  page_build:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revisor
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Esperar a que la publicación se vea
+        run: sleep 45
+      - name: Revisar
+        run: python .github/revisor/revisar.py . "$RUNNER_TEMP/estado"
+      - name: Guardar en la rama estado
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/estado"
+          git init -q
+          git checkout -q -b estado
+          git add estado.md estado.json
+          git -c user.name="revisor" -c user.email="revisor@users.noreply.github.com" commit -q -m "Estado del sitio (commit ${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" estado
