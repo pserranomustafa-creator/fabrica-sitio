@@ -30,6 +30,9 @@ jobs:
         run: sleep 45
       - name: Revisar
         run: python .github/revisor/revisar.py . "$RUNNER_TEMP/estado"
+      - name: Avisar a los buscadores (IndexNow)
+        if: github.event_name != 'schedule'
+        run: python .github/revisor/indexnow.py . | tee -a "$RUNNER_TEMP/estado/estado.md"
       - name: Guardar en la rama estado
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
