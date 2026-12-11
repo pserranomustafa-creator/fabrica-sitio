@@ -1,0 +1,188 @@
+"""Hace los pines de Pinterest (PNG 1000x1500) y el feed RSS que Pinterest lee solo.
+
+Uso:  python .github/tienda/pines.py
+- 3 pines por producto (uno por cada hoja de PRODUCTOS en armar.py) y 1 por guía.
+- Las imágenes quedan en pines/<nombre>.png y el feed en feed.xml (RSS 2.0).
+- Si una imagen ya existe no se vuelve a dibujar (así no cambia lo que Pinterest ya publicó).
+  Para rehacerla, bórrala antes de correr el script.
+- Las cifras de las hojas son ejemplos; nunca pongas reseñas ni ventas inventadas.
+"""
+import html
+import pathlib
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+
+from PIL import Image, ImageDraw, ImageFont
+
+RAIZ = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from armar import PRODUCTOS  # noqa: E402
+
+BASE = "https://pserranomustafa-creator.github.io/fabrica-sitio/"
+W, H = 1000, 1500
+FONDO, TINTA, GRIS, AZUL, BLANCO, LINEA = "#eef0f4", "#16181d", "#5d6470", "#1f2de6", "#ffffff", "#d9dde5"
+INICIO = datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc)
+
+
+def fuente(tam, negrita=False):
+    nombres = (["segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"] if negrita
+               else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"])
+    carpetas = ["C:/Windows/Fonts", "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/TTF", ""]
+    for n in nombres:
+        for c in carpetas:
+            try:
+                return ImageFont.truetype(str(pathlib.Path(c) / n) if c else n, tam)
+            except OSError:
+                continue
+    return ImageFont.load_default()
+
+
+def partir(d, texto, f, ancho):
+    lineas, actual = [], ""
+    for palabra in texto.split():
+        prueba = (actual + " " + palabra).strip()
+        if d.textlength(prueba, font=f) <= ancho:
+            actual = prueba
+        else:
+            lineas.append(actual)
+            actual = palabra
+    if actual:
+        lineas.append(actual)
+    return lineas
+
+
+def texto(d, xy, txt, f, color, ancho, interlineado=1.18):
+    x, y = xy
+    for linea in partir(d, txt, f, ancho):
+        d.text((x, y), linea, font=f, fill=color)
+        y += int(f.size * interlineado)
+    return y
+
+
+def tabla(d, x, y, ancho, cols, filas):
+    fh, fc = fuente(30, True), fuente(30)
+    alto = 74
+    anchos = [ancho * (0.44 if i == 0 else 0.56 / (len(cols) - 1)) for i in range(len(cols))]
+    d.rounded_rectangle((x, y, x + ancho, y + alto * (len(filas) + 1)), 14, fill=BLANCO, outline=LINEA, width=2)
+    d.rounded_rectangle((x, y, x + ancho, y + alto), 14, fill=AZUL)
+    d.rectangle((x, y + alto - 14, x + ancho, y + alto), fill=AZUL)
+    for r, fila in enumerate([cols] + filas):
+        cx, cy = x, y + r * alto
+        if r > 1:
+            d.line((x, cy, x + ancho, cy), fill=LINEA, width=2)
+        for i, celda in enumerate(fila):
+            f = fh if r == 0 else fc
+            color = BLANCO if r == 0 else (TINTA if i == 0 else GRIS)
+            t = str(celda)
+            if i == 0:
+                d.text((cx + 22, cy + 20), t, font=f, fill=color)
+            else:
+                d.text((cx + anchos[i] - 22 - d.textlength(t, font=f), cy + 20), t, font=f, fill=color)
+            cx += anchos[i]
+    return y + alto * (len(filas) + 1)
+
+
+def marca(d):
+    # la marca del sitio: tres barras de distinto largo y el nombre
+    for i, largo in enumerate((44, 34, 22)):
+        d.rounded_rectangle((70, 1376 + i * 15, 70 + largo, 1386 + i * 15), 4, fill=AZUL)
+    d.text((130, 1370), "Kit Práctico", font=fuente(40, True), fill=TINTA)
+
+
+def pin_producto(p, hoja, ruta, n=1):
+    im = Image.new("RGB", (W, H), FONDO)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((70, 80, 70 + 420, 140), 30, fill=BLANCO, outline=LINEA, width=2)
+    d.text((95, 92), f"Plantilla de Excel · USD {p['precio']}", font=fuente(30, True), fill=AZUL)
+    titulo = p["h1"] if n == 1 else (hoja[0] if "Excel" in hoja[0] else hoja[0] + " en Excel")
+    y = texto(d, (70, 190), titulo, fuente(80, True), TINTA, 860, 1.12)
+    y = texto(d, (70, y + 28), hoja[1], fuente(38), GRIS, 840, 1.35)
+    fin = tabla(d, 70, y + 70, 860, hoja[2], hoja[3])
+    if fin > 1150:
+        raise SystemExit(f"El pin {ruta.name} no cabe: acorta el título o el texto de la hoja")
+    d.rounded_rectangle((70, 1180, 930, 1290), 18, fill=AZUL)
+    t = "En pesos colombianos · pago único"
+    f = fuente(38, True)
+    d.text(((W - d.textlength(t, font=f)) / 2, 1214), t, font=f, fill=BLANCO)
+    marca(d)
+    im.save(ruta, optimize=True)
+
+
+def pin_guia(titulo, ruta):
+    im = Image.new("RGB", (W, H), FONDO)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((70, 80, 70 + 380, 140), 30, fill=BLANCO, outline=LINEA, width=2)
+    d.text((95, 92), "Guía gratis · Colombia", font=fuente(30, True), fill=AZUL)
+    y = texto(d, (70, 220), titulo, fuente(84, True), TINTA, 860, 1.12)
+    texto(d, (70, y + 40), "Explicada paso a paso, con ejemplos en pesos.", fuente(40), GRIS, 860, 1.3)
+    d.rounded_rectangle((70, 1180, 930, 1290), 18, fill=AZUL)
+    t = "Léela gratis en Kit Práctico"
+    f = fuente(40, True)
+    d.text(((W - d.textlength(t, font=f)) / 2, 1212), t, font=f, fill=BLANCO)
+    marca(d)
+    im.save(ruta, optimize=True)
+
+
+def guias():
+    for f in sorted(RAIZ.glob("*/index.html")):
+        carpeta = f.parent.name
+        if carpeta in {p["slug"] for p in PRODUCTOS} or carpeta in {"assets", "shots"}:
+            continue
+        s = f.read_text(encoding="utf-8")
+        if "noindex" in s:
+            continue
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', s)
+        if not h1:
+            continue
+        titulo = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip()
+        yield carpeta, " ".join(titulo.split()), html.unescape(desc.group(1)) if desc else titulo
+
+
+def main():
+    (RAIZ / "pines").mkdir(exist_ok=True)
+    items = []
+    for p in PRODUCTOS:
+        for n, hoja in enumerate(p["hojas"], 1):
+            nombre = f"{p['slug']}-{n}.png"
+            ruta = RAIZ / "pines" / nombre
+            if not ruta.exists():
+                pin_producto(p, hoja, ruta, n)
+            titulo = f"{hoja[0]} – {p['nombre']} (USD {p['precio']})"
+            items.append((titulo, BASE + p["slug"] + "/", f"{hoja[1]} {p['descripcion']}", nombre))
+    for carpeta, titulo, desc in guias():
+        nombre = f"guia-{carpeta}.png"
+        ruta = RAIZ / "pines" / nombre
+        if not ruta.exists():
+            pin_guia(titulo, ruta)
+        items.append((titulo, BASE + carpeta + "/", desc, nombre))
+
+    # fechas fijas por orden: Pinterest publica primero lo más viejo
+    partes = []
+    for i, (titulo, enlace, desc, nombre) in enumerate(items):
+        img = BASE + "pines/" + nombre
+        fecha = format_datetime(INICIO + timedelta(minutes=i))
+        partes.append(
+            "  <item>\n"
+            f"    <title>{html.escape(titulo)}</title>\n"
+            f"    <link>{enlace}</link>\n"
+            f"    <guid isPermaLink=\"false\">{nombre}</guid>\n"
+            f"    <pubDate>{fecha}</pubDate>\n"
+            f"    <description>{html.escape(desc)}</description>\n"
+            f"    <enclosure url=\"{img}\" type=\"image/png\" length=\"{(RAIZ / 'pines' / nombre).stat().st_size}\"/>\n"
+            f"    <media:content url=\"{img}\" medium=\"image\" type=\"image/png\"/>\n"
+            "  </item>")
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n'
+            "  <title>Kit Práctico</title>\n"
+            f"  <link>{BASE}</link>\n"
+            "  <description>Plantillas de Excel en pesos y guías gratis sobre plata, para Colombia.</description>\n"
+            "  <language>es-co</language>\n" + "\n".join(partes) + "\n</channel>\n</rss>\n")
+    (RAIZ / "feed.xml").write_text(feed, encoding="utf-8")
+    print(f"Listo: {len(items)} pines en pines/ y feed.xml")
+
+
+if __name__ == "__main__":
+    main()
