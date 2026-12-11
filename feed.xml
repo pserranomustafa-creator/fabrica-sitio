@@ -536,5 +536,32 @@
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-kit-freelancers-c.png" type="image/png" length="65028"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-kit-freelancers-c.png" medium="image" type="image/png"/>
   </item>
+  <item>
+    <title>¿Cuántos meses te toma salir de la tarjeta? Calcúlalo en Excel</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/presupuesto-mensual/</link>
+    <guid isPermaLink="false">extra-presupuesto-mensual-d.png</guid>
+    <pubDate>Fri, 11 Dec 2026 12:59:00 +0000</pubDate>
+    <description>Plantilla de presupuesto en Excel con hoja de deudas: calcula el interés del mes y cuántos meses faltan para terminar cada una. USD 7, pago único.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-presupuesto-mensual-d.png" type="image/png" length="72412"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-presupuesto-mensual-d.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>¿Cuánto ganas de verdad en tu tienda? Margen por producto en Excel</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/inventario-ventas/</link>
+    <guid isPermaLink="false">extra-inventario-ventas-d.png</guid>
+    <pubDate>Fri, 11 Dec 2026 13:00:00 +0000</pubDate>
+    <description>Plantilla de inventario y ventas en Excel para negocios pequeños en Colombia: margen por producto, aviso de reponer y ganancia bruta. USD 8, pago único.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-inventario-ventas-d.png" type="image/png" length="85965"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-inventario-ventas-d.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>¿Cuánto cobrar por hora como freelancer? Calcúlalo en Excel</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/kit-freelancers/</link>
+    <guid isPermaLink="false">extra-kit-freelancers-d.png</guid>
+    <pubDate>Fri, 11 Dec 2026 13:01:00 +0000</pubDate>
+    <description>Kit en Excel para freelancers en Colombia: calcula tu tarifa por hora, arma cotizaciones y lleva tus cuentas de cobro con días de atraso. USD 9, pago único.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-kit-freelancers-d.png" type="image/png" length="71603"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-kit-freelancers-d.png" medium="image" type="image/png"/>
+  </item>
 </channel>
 </rss>

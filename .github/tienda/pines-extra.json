@@ -1,14 +1,74 @@
 [
- {"id": "presupuesto-mensual-c", "pagina": "presupuesto-mensual",
+ {
+  "id": "presupuesto-mensual-c",
+  "pagina": "presupuesto-mensual",
   "titulo": "¿En qué se te va el sueldo? Presupuesto en Excel, en pesos",
-  "puntos": ["Planeado contra real en 10 categorías", "El interés del mes de cada deuda", "Tu meta de ahorro con fecha", "Sirve en Excel y en Google Sheets"],
-  "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: ves cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta. USD 7, pago único."},
- {"id": "inventario-ventas-c", "pagina": "inventario-ventas",
+  "puntos": [
+   "Planeado contra real en 10 categorías",
+   "El interés del mes de cada deuda",
+   "Tu meta de ahorro con fecha",
+   "Sirve en Excel y en Google Sheets"
+  ],
+  "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: ves cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta. USD 7, pago único."
+ },
+ {
+  "id": "inventario-ventas-c",
+  "pagina": "inventario-ventas",
   "titulo": "Inventario de tu tienda en Excel, sin perder la cuenta",
-  "puntos": ["Stock de hasta 200 productos", "Aviso de reponer en cada producto", "Margen en pesos y en porcentaje", "La ganancia del mes, sola"],
-  "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único."},
- {"id": "kit-freelancers-c", "pagina": "kit-freelancers",
+  "puntos": [
+   "Stock de hasta 200 productos",
+   "Aviso de reponer en cada producto",
+   "Margen en pesos y en porcentaje",
+   "La ganancia del mes, sola"
+  ],
+  "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único."
+ },
+ {
+  "id": "kit-freelancers-c",
+  "pagina": "kit-freelancers",
   "titulo": "Freelancer en Colombia: cobra a tiempo con esta hoja de Excel",
-  "puntos": ["Cuentas de cobro con fecha límite", "Días de atraso de cada cliente", "Lo que apartas para impuestos", "Cotizador por horas"],
-  "descripcion": "Kit de cobro en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, y cotizador por horas. USD 9, pago único."}
+  "puntos": [
+   "Cuentas de cobro con fecha límite",
+   "Días de atraso de cada cliente",
+   "Lo que apartas para impuestos",
+   "Cotizador por horas"
+  ],
+  "descripcion": "Kit de cobro en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, y cotizador por horas. USD 9, pago único."
+ },
+ {
+  "id": "presupuesto-mensual-d",
+  "pagina": "presupuesto-mensual",
+  "titulo": "¿Cuántos meses te toma salir de la tarjeta? Calcúlalo en Excel",
+  "puntos": [
+   "Pones saldo, tasa y cuota",
+   "Ves el interés de cada mes",
+   "Meses para terminar cada deuda",
+   "Todo en pesos colombianos"
+  ],
+  "descripcion": "Plantilla de presupuesto en Excel con hoja de deudas: calcula el interés del mes y cuántos meses faltan para terminar cada una. USD 7, pago único."
+ },
+ {
+  "id": "inventario-ventas-d",
+  "pagina": "inventario-ventas",
+  "titulo": "¿Cuánto ganas de verdad en tu tienda? Margen por producto en Excel",
+  "puntos": [
+   "Costo y precio de cada producto",
+   "Margen en pesos y en porcentaje",
+   "Aviso REPONER cuando baja el stock",
+   "Resumen de ganancia del mes"
+  ],
+  "descripcion": "Plantilla de inventario y ventas en Excel para negocios pequeños en Colombia: margen por producto, aviso de reponer y ganancia bruta. USD 8, pago único."
+ },
+ {
+  "id": "kit-freelancers-d",
+  "pagina": "kit-freelancers",
+  "titulo": "¿Cuánto cobrar por hora como freelancer? Calcúlalo en Excel",
+  "puntos": [
+   "Escribes cuánto quieres ganar",
+   "Pones tus horas facturables",
+   "Sale tu tarifa por hora",
+   "Cotizador listo para el cliente"
+  ],
+  "descripcion": "Kit en Excel para freelancers en Colombia: calcula tu tarifa por hora, arma cotizaciones y lleva tus cuentas de cobro con días de atraso. USD 9, pago único."
+ }
 ]
