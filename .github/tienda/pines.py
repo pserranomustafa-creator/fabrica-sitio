@@ -148,7 +148,7 @@ def temas(carpeta):
     i, j = s.find("<!-- guia:inicio -->"), s.find("<!-- guia:fin -->")
     cuerpo = s[i:j] if i != -1 and j != -1 else s
     h2 = [" ".join(html.unescape(re.sub(r"<[^>]+>", "", t)).split()) for t in re.findall(r"<h2[^>]*>(.*?)</h2>", cuerpo, re.S)]
-    h2 = [re.sub(r"s*([^)]*)", "", t).strip() for t in h2]
+    h2 = [re.sub(r"\s*\([^)]*\)", "", t).strip() for t in h2]
     return [t for t in h2 if t][:4]
 
 
