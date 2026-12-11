@@ -125,6 +125,33 @@ def pin_guia(titulo, ruta):
     im.save(ruta, optimize=True)
 
 
+def pin_guia_b(titulo, puntos, ruta):
+    """Segundo diseño para la misma guía: fondo azul y los temas que trae (sus h2)."""
+    im = Image.new("RGB", (W, H), AZUL)
+    d = ImageDraw.Draw(im)
+    d.text((70, 90), "GUÍA GRATIS · COLOMBIA", font=fuente(32, True), fill="#c9cefc")
+    y = texto(d, (70, 160), titulo, fuente(78, True), BLANCO, 860, 1.12)
+    y += 50
+    d.rounded_rectangle((70, y, 930, min(y + 90 + 110 * len(puntos), 1250)), 22, fill=BLANCO)
+    y += 45
+    for punto in puntos:
+        if y > 1150:
+            break
+        d.ellipse((110, y + 12, 134, y + 36), fill=AZUL)
+        y = texto(d, (160, y), punto, fuente(38, True), TINTA, 730, 1.2) + 40
+    d.text((70, 1300), "Con ejemplos en pesos · Kit Práctico", font=fuente(40, True), fill=BLANCO)
+    im.save(ruta, optimize=True)
+
+
+def temas(carpeta):
+    s = (RAIZ / carpeta / "index.html").read_text(encoding="utf-8")
+    i, j = s.find("<!-- guia:inicio -->"), s.find("<!-- guia:fin -->")
+    cuerpo = s[i:j] if i != -1 and j != -1 else s
+    h2 = [" ".join(html.unescape(re.sub(r"<[^>]+>", "", t)).split()) for t in re.findall(r"<h2[^>]*>(.*?)</h2>", cuerpo, re.S)]
+    h2 = [re.sub(r"s*([^)]*)", "", t).strip() for t in h2]
+    return [t for t in h2 if t][:4]
+
+
 def guias():
     for f in sorted(RAIZ.glob("*/index.html")):
         carpeta = f.parent.name
@@ -158,6 +185,17 @@ def main():
         if not ruta.exists():
             pin_guia(titulo, ruta)
         items.append((titulo, BASE + carpeta + "/", desc, nombre))
+
+    # segundo diseño de cada guía que tenga temas (h2); va al final para no mover las fechas de lo ya publicado
+    for carpeta, titulo, desc in guias():
+        puntos = temas(carpeta)
+        if len(puntos) < 2:
+            continue
+        nombre = f"guia-{carpeta}-b.png"
+        ruta = RAIZ / "pines" / nombre
+        if not ruta.exists():
+            pin_guia_b(titulo, puntos, ruta)
+        items.append((f"{titulo}: {', '.join(puntos[:3]).lower()}"[:100], BASE + carpeta + "/", desc, nombre))
 
     # fechas fijas por orden: Pinterest publica primero lo más viejo
     partes = []
