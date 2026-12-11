@@ -100,8 +100,9 @@ def revisar_local(sitio: Path):
         errores.append("sitemap.xml falta o está dañado")
         en_mapa = []
     for archivo in sorted(sitio.rglob("*.html")):
-        if any(p.startswith(".") for p in archivo.relative_to(sitio).parts):
-            continue
+        partes_ruta = archivo.relative_to(sitio).parts
+        if any(p.startswith(".") for p in partes_ruta) or partes_ruta[0] in ("assets", "shots"):
+            continue  # carpetas internas: el diseño y las capturas no son páginas
         if re.fullmatch(r"google[0-9a-f]+\.html", archivo.name):
             continue  # archivo de verificación de Google Search Console: no se borra
         url = url_de(sitio, archivo)
@@ -125,7 +126,7 @@ def revisar_local(sitio: Path):
             if href.startswith(("mailto:", "tel:", "#", "data:", "javascript:")):
                 continue
             destino = urljoin(url, href)
-            if "paypal" in destino.lower():
+            if "paypal" in destino.lower() and not destino.startswith(BASE):
                 if not PAYPAL.match(destino):
                     errores.append(f"{nombre}: botón de PayPal mal hecho: {href}")
                 continue

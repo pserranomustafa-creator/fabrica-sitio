@@ -1,0 +1,127 @@
+/* Kit Práctico: lo que va dentro de los visuales (la hoja de Excel, la cuenta de cobro, los logos de pago).
+   Todo lo demás sale de system.css. Las páginas de producto y las guías usan este mismo archivo. */
+
+/* el fondo de la ventana grande de la portada: luz azul suave, nunca oscuro */
+.hero--centred .hero__window.hoja-fondo { background: linear-gradient(180deg, #c7cff3 0%, #dfe3f3 55%, #e9ecf2 100%); }
+.hero__window.hoja-fondo > .hoja { position: absolute; z-index: 1; left: 50%; top: var(--s-6); width: min(880px, calc(100% - 2 * var(--s-6))); transform: translateX(-50%); }
+@media (max-width: 639px) { .hero__window.hoja-fondo > .hoja { top: var(--s-4); width: calc(100% - 2 * var(--s-4)); left: var(--s-4); transform: none; } }
+
+/* la hoja: una ventana de hoja de cálculo con sus celdas, como se ve el archivo abierto */
+.hoja { background: #fff; color: #1d2128; border-radius: var(--r-md); box-shadow: 0 0 0 1px rgb(11 12 14 / .1), 0 24px 48px -24px rgb(11 12 14 / .35);
+  font: 400 14px/1.3 var(--font-text); overflow: hidden; text-align: left; }
+.hoja__bar { display: flex; align-items: center; gap: var(--s-3); height: 40px; padding: 0 var(--s-4); background: #f4f5f7; border-bottom: 1px solid rgb(11 12 14 / .08); font-size: 13px; color: #5d6470; }
+.hoja__bar b { font-weight: 500; color: #1d2128; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hoja__bar .sp { flex: 1; }
+.hoja__dots { display: flex; gap: 6px; } .hoja__dots i { width: 10px; height: 10px; border-radius: 50%; background: #d3d6dc; }
+.hoja__mes { border: 1px solid rgb(11 12 14 / .12); border-radius: var(--r-sm); padding: 2px 8px; }
+.hoja__grid { display: grid; font-variant-numeric: tabular-nums; }
+.hoja__grid--5 { grid-template-columns: 1.4fr repeat(4, 1fr); }
+.hoja__grid--3 { grid-template-columns: 1.5fr 1fr 1fr; }
+.hoja__grid > * { padding: 9px 14px; border-bottom: 1px solid rgb(11 12 14 / .07); border-right: 1px solid rgb(11 12 14 / .05); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.hoja__grid .n { text-align: right; }
+.hoja__h { background: #1f2de6; color: #fff; font-weight: 500; font-size: 13px; }
+.hoja__t { font-weight: 600; background: #f4f5f7; }
+.hoja .neg { color: #b42318; } .hoja .pos { color: #067647; }
+.hoja__tabs { display: flex; gap: 2px; padding: 0 var(--s-3); background: #f4f5f7; border-top: 1px solid rgb(11 12 14 / .08); font-size: 13px; color: #5d6470; overflow: hidden; }
+.hoja__tabs span { padding: 8px 12px; white-space: nowrap; }
+.hoja__tabs .on { background: #fff; color: #1f2de6; font-weight: 500; box-shadow: inset 0 2px 0 #1f2de6; }
+@media (max-width: 639px) {
+  .hoja__grid--5 { grid-template-columns: 1.3fr 1fr 1fr; }
+  .hoja__grid--5 > :nth-child(5n+2), .hoja__grid--5 > :nth-child(5n) { display: none; }
+  .hoja__grid > * { padding: 8px 10px; }
+}
+
+/* la hoja pequeña dentro de las tarjetas: centrada en su panel */
+.panel > .hoja--mini { position: absolute; left: var(--s-5); right: var(--s-5); top: var(--s-5); font-size: 13px; }
+.hoja--mini .hoja__grid > * { padding: 8px 10px; }
+.chip { display: inline-block; font: 500 13px/1 var(--font-text); font-style: normal; padding: 4px 8px; border-radius: var(--r-sm); background: #e6f4ec; color: #067647; }
+.chip--alerta { background: #fdecea; color: #b42318; }
+
+/* los pasos de compra: logos reales y el archivo listo para bajar */
+.logo-pago, .descarga-mini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--s-5); }
+.logo-pago [data-icon], .logo-pago .ic, .logo-pago img, .logo-pago svg { width: 56px; height: 56px; }
+.logo-pago b { font: 500 28px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.descarga-mini { gap: var(--s-3); padding: 0 var(--s-5); font-size: 14px; }
+.descarga-mini > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.descarga-mini [data-icon], .descarga-mini .ic, .descarga-mini img, .descarga-mini svg { width: 32px; height: 32px; flex: none; }
+.descarga-mini .chip { background: #1f2de6; color: #fff; flex: none; }
+
+/* las cifras: cuatro números en dos columnas */
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); }
+.cifras .t-stat { margin: 0 0 var(--s-2); }
+.cifras .t-small { margin: 0; }
+
+/* la cuenta de cobro de muestra: una hoja de papel */
+.cobro { background: #fff; color: #1d2128; border-radius: var(--r-md); padding: var(--s-7) var(--s-7); box-shadow: 0 0 0 1px rgb(11 12 14 / .1), 0 24px 48px -28px rgb(11 12 14 / .35); font-size: 15px; line-height: 1.5; }
+.cobro p { margin: 0 0 var(--s-3); }
+.cobro__fecha { color: #5d6470; text-align: right; font-size: 14px; }
+.cobro__titulo { font: 600 22px/1.2 var(--font-display); text-align: center; margin: var(--s-4) 0 var(--s-5) !important; }
+.cobro__label { font-size: 13px; color: #5d6470; margin-bottom: var(--s-1) !important; }
+.cobro__valor { font: 600 24px/1.2 var(--font-display); color: #1f2de6; }
+@media (max-width: 639px) { .cobro { padding: var(--s-5); } .cifras { gap: var(--s-6) var(--s-5); } }
+
+/* las cifras como última fila de la sección de plantillas: cuatro en línea, 64px bajo las tarjetas */
+.cifras--fila { margin-top: var(--s-8); row-gap: var(--s-6); }
+.cifras--fila .t-stat { margin: 0 0 var(--s-2); } .cifras--fila .t-small { margin: 0; }
+@media (max-width: 1023px) { .cifras--fila > .stat { grid-column: span 6; } }
+@media (max-width: 639px) { .cifras--fila { margin-top: var(--s-7); } }
+.logo-pago img { width: auto; height: 56px; }
+.descarga-mini img { width: 32px; height: 32px; flex: none; }
+
+.cobro__firma { margin-top: var(--s-7) !important; padding-top: var(--s-3); border-top: 1px solid rgb(11 12 14 / .25); width: 60%; }
+@media (max-width: 639px) { .descarga-mini > span:nth-child(2) { display: none; } }
+.hero--centred .hero__lead { color: var(--ink); }
+.hoja__grid--2 { grid-template-columns: 1.4fr 1fr; }
+.panel--faq { --p-h: 300px; }
+.descarga-mini { inset: auto var(--s-5); top: 50%; transform: translateY(-50%); height: 64px; background: #fff; border-radius: var(--r-md); box-shadow: 0 0 0 1px rgb(11 12 14 / .1); color: #1d2128; }
+@media (max-width: 639px) {
+  .hoja__tabs span:nth-child(n+3) { display: none; }
+  .hoja__tabs span { padding: 8px 8px; }
+  .panel--faq { --p-h: 240px; }
+}
+@media (max-width: 639px) { .hoja__tabs { display: none; } }
+
+/* páginas de producto: la hoja grande al lado del texto */
+.hoja-marco { display: flex; align-items: center; padding: var(--s-7) var(--s-6); border-radius: var(--r-lg); background: linear-gradient(180deg, #c7cff3 0%, #dfe3f3 60%, #e9ecf2 100%); }
+.hoja-marco > .hoja { width: 100%; }
+@media (max-width: 639px) { .hoja-marco { padding: var(--s-4); } .hoja-marco .hoja__grid--4 { grid-template-columns: 1.3fr 1fr 1fr; } .hoja-marco .hoja__grid--4 > :nth-child(4n+3) { display: none; } }
+.hoja__grid--4 { grid-template-columns: 1.4fr repeat(3, 1fr); }
+.otros__item { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); text-decoration: none; color: inherit; }
+
+/* guías: texto para leer, con tablas y listas claras */
+.guia { padding-top: calc(var(--nav) + var(--s-8)); }
+/* una guía es un artículo: crece con su texto en vez de ocupar una pantalla fija */
+main > section.guia { height: auto; min-height: 100svh; }
+main > section.guia > .wrap { height: auto; }
+.guia__cuerpo { font-size: 17px; line-height: 1.7; color: var(--ink); max-width: 68ch; }
+.guia__cuerpo h1 { font: var(--display-weight) clamp(32px, 2.2vw + 20px, 48px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-6); }
+.guia__cuerpo h2 { font: var(--display-weight) clamp(22px, .8vw + 18px, 28px)/1.25 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-8) 0 var(--s-4); }
+.guia__cuerpo h3 { font: 500 19px/1.3 var(--font-display); margin: var(--s-6) 0 var(--s-3); }
+.guia__cuerpo p, .guia__cuerpo ul, .guia__cuerpo ol { margin: 0 0 var(--s-4); }
+.guia__cuerpo li { margin-bottom: var(--s-2); }
+.guia__cuerpo a { color: var(--action); text-underline-offset: 3px; }
+.guia__cuerpo small { font-size: 14px; color: var(--muted); }
+.guia__cuerpo table { width: 100%; border-collapse: collapse; margin: var(--s-4) 0 var(--s-6); font-size: 15px; font-variant-numeric: tabular-nums; background: #fff; border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px rgb(11 12 14 / .1); }
+.guia__cuerpo th { background: #1f2de6; color: #fff; font-weight: 500; text-align: left; padding: 10px 12px; }
+.guia__cuerpo td { padding: 10px 12px; border-top: 1px solid rgb(11 12 14 / .08); }
+.guia__cuerpo .caja { background: #fff; border-radius: var(--r-md); padding: var(--s-5); box-shadow: 0 0 0 1px rgb(11 12 14 / .1); margin: var(--s-5) 0; }
+.guia__cuerpo code { font-family: var(--font-mono); font-size: .9em; }
+.guia__cuerpo a.btn { color: var(--action-ink, #fff); }
+.guia__producto { position: sticky; top: calc(var(--nav) + var(--s-6)); display: grid; gap: var(--s-3); }
+.guia__producto .panel { --p-h: 190px; }
+.guia__producto p { margin: 0; }
+.guia__precio { font: 500 22px/1.2 var(--font-display); }
+@media (max-width: 1023px) { .guia__cuerpo { grid-column: 1 / -1; } .guia .start-9 { grid-column: 1 / -1; margin-top: var(--s-8); } .guia__producto { position: static; } }
+
+/* el generador gratis de cuenta de cobro */
+.guia__cuerpo form label { display: block; margin-top: var(--s-4); font-size: 14px; font-weight: 500; }
+.guia__cuerpo form input, .guia__cuerpo form textarea { display: block; width: 100%; min-height: 48px; margin-top: var(--s-2); padding: 10px 12px; font: 16px var(--font-text); border: 1px solid rgb(11 12 14 / .2); border-radius: var(--r-sm); background: #fff; }
+.guia__cuerpo form button, .guia__cuerpo #vista button { margin-top: var(--s-5); min-height: 44px; padding: 0 24px; font: 500 16px var(--font-text); color: #fff; background: var(--action); border: 0; border-radius: var(--r-btn, 4px); cursor: pointer; }
+.guia__cuerpo #vista { display: none; background: #fff; padding: var(--s-7); margin-top: var(--s-6); border-radius: var(--r-md); box-shadow: 0 0 0 1px rgb(11 12 14 / .1); }
+@media print { .nav, .footer, .actionbar, .guia__cuerpo form, .guia__cuerpo h1, .guia__cuerpo .aviso, .guia__cuerpo #vista button, .guia__cuerpo > p:last-of-type { display: none !important; } .guia { padding: 0; } .guia__cuerpo #vista { box-shadow: none; padding: 0; } }
+/* en el celular el botón grande del cierre lleva menos margen a los lados, para que el texto quepa */
+@media (max-width: 639px) { .closing__cta > .btn--xl { padding-inline: var(--s-5); max-width: 100%; } }
+/* el pie usa dos pantallas en computador (g2); en el celular va seguido, sin hueco entre el botón y los enlaces */
+@media (max-width: 639px) { footer.closing.g2 { --h: 1; } footer.closing.g2 > .wrap { grid-template-rows: auto auto; row-gap: var(--s-9); } }
+/* en el celular una tabla ancha se desliza dentro de su caja, sin mover la página de lado */
+@media (max-width: 639px) { .guia__cuerpo table { display: block; overflow-x: auto; font-size: 14px; } .guia__cuerpo th, .guia__cuerpo td { padding: 8px 10px; } }

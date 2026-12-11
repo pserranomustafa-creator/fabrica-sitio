@@ -1,0 +1,419 @@
+"""Arma el sitio de Kit Práctico con el diseño de la tienda.
+
+- Páginas de producto: salen de PRODUCTOS (abajo). Para un producto nuevo, agrega un diccionario y corre esto.
+- Guías, descargas y el generador: el agente escribe solo el contenido (h1, párrafos, listas, tablas) en
+  <carpeta>/index.html, con <title>, <meta name="description"> y canonical; este programa le pone el menú,
+  el diseño, la tarjeta del producto que corresponde y el pie de página. Se puede correr las veces que sea.
+
+Uso (desde la raíz de fabrica-sitio):  python .github/tienda/armar.py
+Solo librería estándar.
+"""
+import html
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+BASE = "https://pserranomustafa-creator.github.io/fabrica-sitio/"
+PAYPAL = "https://paypal.me/empresa707/{precio}USD"
+MARCA_GUIA = "<!-- kit-practico:guia -->"
+FLECHA = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+
+PRODUCTOS = [
+    {
+        "slug": "presupuesto-mensual", "precio": 7, "nombre": "Presupuesto mensual en Excel",
+        "titulo": "Presupuesto mensual en Excel para Colombia (pesos) – USD 7",
+        "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: planeado contra real, deudas con interés y meta de ahorro. USD 7, pago único, descarga al momento.",
+        "h1": "Presupuesto mensual en Excel, en pesos",
+        "lead": "Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta.",
+        "archivo": "presupuesto-mensual-colombia.xlsx",
+        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "tasa", "diciembre"],
+        "hero": {"cols": ["Categoría", "Planeado", "Real", "Diferencia"], "filas": [
+            ["Vivienda", "1.200.000", "1.200.000", "0"], ["Mercado", "800.000", "865.400", "−65.400"],
+            ["Transporte", "300.000", "241.000", "59.000"], ["Servicios", "260.000", "248.900", "11.100"]],
+            "total": ["Total", "2.560.000", "2.555.300", "4.700"], "tabs": ["Presupuesto", "Movimientos", "Deudas", "Meta de ahorro"]},
+        "hojas": [
+            ("Presupuesto con 10 categorías", "Vivienda, mercado, transporte, salud, deudas y más; lo real se suma solo desde tus movimientos.",
+             ["Categoría", "Planeado", "Real"], [["Salud", "150.000", "92.000"], ["Educación", "300.000", "300.000"], ["Deudas", "450.000", "450.000"]], "Presupuesto"),
+            ("Deudas con su interés del mes", "Pones saldo, tasa efectiva anual y cuota; la hoja calcula el interés y los meses para terminar.",
+             ["Deuda", "Saldo", "Meses"], [["Tarjeta", "2.400.000", "14"], ["Crédito moto", "5.900.000", "27"], ["Celular", "680.000", "6"]], "Deudas"),
+            ("Meta de ahorro con fecha", "Escribes la meta y cuánto ahorras al mes; ves cuánto falta y en cuántos meses llegas.",
+             ["Dato", "Valor"], [["Meta", "3.000.000"], ["Ahorro por mes", "250.000"], ["Meses para llegar", "8"]], "Meta de ahorro"),
+        ],
+        "cifra": "500 gastos e ingresos",
+    },
+    {
+        "slug": "inventario-ventas", "precio": 8, "nombre": "Inventario y ventas en Excel",
+        "titulo": "Control de inventario y ventas en Excel para negocio pequeño (pesos) – USD 8",
+        "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único.",
+        "h1": "Inventario y ventas en Excel para tu negocio",
+        "lead": "Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.",
+        "archivo": "control-inventario-ventas.xlsx",
+        "palabras": ["inventario", "precio-de-venta", "equilibrio", "flujo-de-caja", "separar-finanzas"],
+        "hero": {"cols": ["Producto", "Costo", "Precio", "Stock"], "filas": [
+            ["Camiseta talla M", "18.000", "35.000", "3"], ["Gorra negra", "12.500", "28.000", "18"],
+            ["Medias x3", "6.000", "15.000", "2"], ["Termo 500 ml", "21.000", "42.000", "9"]],
+            "total": ["Por reponer", "", "", "2"], "tabs": ["Productos", "Compras", "Ventas", "Resumen"]},
+        "hojas": [
+            ("Productos con su margen", "Costo y precio de cada producto; el margen en pesos y en porcentaje sale solo.",
+             ["Producto", "Margen", "%"], [["Camiseta M", "17.000", "49%"], ["Gorra negra", "15.500", "55%"], ["Termo 500 ml", "21.000", "50%"]], "Productos"),
+            ("Aviso de reponer", "Pones el mínimo de cada producto y la hoja marca REPONER cuando el stock llega ahí.",
+             ["Producto", "Stock", "Mínimo"], [["Camiseta M", "3", "5"], ["Medias x3", "2", "6"], ["Gorra negra", "18", "4"]], "Productos"),
+            ("Resumen de ganancia", "Ventas totales, costo de lo vendido, ganancia bruta y valor del inventario, sin fórmulas tuyas.",
+             ["Concepto", "Valor"], [["Ventas", "4.820.000"], ["Costo vendido", "2.410.000"], ["Ganancia bruta", "2.410.000"]], "Resumen"),
+        ],
+        "cifra": "200 productos",
+    },
+    {
+        "slug": "kit-freelancers", "precio": 9, "nombre": "Kit de cobro para freelancers",
+        "titulo": "Kit de cobro para freelancers en Excel (Colombia) – USD 9",
+        "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y cuánto cobrar por hora. USD 9.",
+        "h1": "Kit de cobro en Excel para freelancers",
+        "lead": "Llevas tus cuentas de cobro con su fecha límite y días de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.",
+        "archivo": "kit-cobro-freelancers.xlsx",
+        "palabras": ["cobro", "cotizacion", "cobrar", "freelance", "contrato", "recordatorio", "seguridad-social", "prima", "cesantias", "vacaciones", "factura"],
+        "hero": {"cols": ["Cliente", "Valor", "Fecha límite", "Atraso"], "filas": [
+            ["Agencia Norte", "1.800.000", "29 nov", "12 días"], ["Café La Loma", "450.000", "15 dic", "0"],
+            ["Tienda Sol", "920.000", "7 dic", "4 días"], ["Estudio Ocre", "1.250.000", "20 dic", "0"]],
+            "total": ["Pendiente", "4.420.000", "", ""], "tabs": ["Cuentas de cobro", "Ingresos y gastos", "Cotizador", "Clientes"]},
+        "hojas": [
+            ("Ingresos, gastos e impuestos", "Hasta 300 movimientos; la hoja aparta el porcentaje que tú eliges para impuestos y ahorro.",
+             ["Concepto", "Valor"], [["Ingresos", "5.200.000"], ["Gastos", "1.340.000"], ["Para impuestos", "520.000"]], "Ingresos y gastos"),
+            ("Cotizador por horas", "Horas por valor, descuento y anticipo; sale el total listo para mandar al cliente.",
+             ["Ítem", "Horas", "Subtotal"], [["Diseño del logo", "12", "960.000"], ["Ajustes", "4", "320.000"], ["Total", "", "1.280.000"]], "Cotizador"),
+            ("Cuánto cobrar por hora", "Escribes cuánto quieres ganar al mes y cuántas horas facturas; la hoja te da tu tarifa.",
+             ["Dato", "Valor"], [["Meta al mes", "4.000.000"], ["Horas facturables", "100"], ["Tarifa por hora", "40.000"]], "Cotizador"),
+        ],
+        "cifra": "100 cuentas de cobro",
+    },
+]
+
+FUENTES = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'''
+
+RAIZ_CSS = ''':root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --ly-scale: 0.98;
+}'''
+
+
+def e(t):
+    return html.escape(str(t), quote=True)
+
+
+def cabeza(titulo, descripcion, canonical, pre, extra="", robots=""):
+    return f'''<!doctype html>
+<html lang="es" data-type="software" data-ground="sky" data-radius="sharp" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(descripcion)}">
+{robots}<meta property="og:type" content="website">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(descripcion)}">
+<meta property="og:image" content="{BASE}share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+{f'<link rel="canonical" href="{e(canonical)}">' if canonical else ''}
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+{FUENTES}
+<link rel="stylesheet" href="{pre}assets/system.css">
+<link rel="stylesheet" href="{pre}assets/ui/cards.css">
+<link rel="stylesheet" href="{pre}assets/motion/motion.css">
+<link rel="stylesheet" href="{pre}assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="{pre}assets/layout/layout.css">
+<link rel="stylesheet" href="{pre}assets/icons/icon.css">
+<style>
+{RAIZ_CSS}
+</style>
+<link rel="stylesheet" href="{pre}assets/tienda.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="{pre}assets/backgrounds/backgrounds.js"></script>
+{extra}</head>
+<body>
+'''
+
+
+def menu(pre, boton_txt, boton_href):
+    return f'''<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="{pre}"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kit Práctico</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="{pre}#plantillas">Plantillas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4"><p class="t-label">Para tu casa</p>
+              <a href="{pre}presupuesto-mensual/">Presupuesto mensual<span>Lo planeado contra lo real</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">Para tu negocio</p>
+              <a href="{pre}inventario-ventas/">Inventario y ventas<span>Stock, reponer y ganancia</span></a>
+              <a href="{pre}kit-freelancers/">Kit de cobro para freelancers<span>Quién te debe y cuánto cobrar</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">Gratis</p>
+              <a href="{pre}cuenta-de-cobro-gratis/">Cuenta de cobro<span>Hecha en tu navegador</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="{pre}#compra">Compra</a></div>
+      <div class="nav__item"><a class="nav__link" href="{pre}#gratis">Gratis</a></div>
+      <div class="nav__item"><a class="nav__link" href="{pre}#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="{boton_href}">{e(boton_txt)}</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+'''
+
+
+def enlaces_pie(pre):
+    """Las columnas del pie salen de la portada, con las rutas ajustadas a la profundidad de la página."""
+    portada = (RAIZ / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<div class="closing__links">.*?</div>\s*</div>\s*</div>\s*</footer>', portada, re.S)
+    bloque = m.group(0).rsplit("</div>", 2)[0]  # hasta el cierre de .closing__links
+    bloque = re.sub(r'href="(?!https?:|#|mailto:)([^"]*)"', lambda x: f'href="{pre}{x.group(1)}"', bloque)
+    bloque = bloque.replace(f'href="{pre}#top"', f'href="{pre}"').replace('href="#top"', f'href="{pre}"')
+    return bloque
+
+
+def pie(pre, h2, linea, boton_txt, boton_href):
+    return f'''<footer class="footer closing footer--statement g2" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">{e(h2)}</h2><p>{e(linea)}</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="{boton_href}">{e(boton_txt)}{FLECHA}</a>
+    </div>
+    {enlaces_pie(pre)}
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Acción rápida"><a class="btn btn--primary" href="{boton_href}">{e(boton_txt)}</a></nav>
+<script type="module" src="{pre}assets/system.js"></script>
+<script type="module" src="{pre}assets/motion/motion.js"></script>
+<script type="module" src="{pre}assets/layout/layout.js"></script>
+</body>
+</html>
+'''
+
+
+def celda_clase(v, col):
+    if col == 0:
+        return ""
+    clase = "n"
+    if v.startswith("−") or "días" in v and v != "0":
+        clase += " neg"
+    return clase
+
+
+def hoja(cols, filas, tabs, activa, total=None, mini=False, archivo=None):
+    n = len(cols)
+    celdas = "".join(f'<span class="hoja__h{" n" if i else ""}">{e(c)}</span>' for i, c in enumerate(cols))
+    for f in filas:
+        celdas += "".join(f'<span class="{celda_clase(v, i)}">{e(v)}</span>' for i, v in enumerate(f))
+    if total:
+        celdas += "".join(f'<span class="hoja__t {celda_clase(v, i)}">{e(v)}</span>' for i, v in enumerate(total))
+    barra = f'<div class="hoja__bar"><span class="hoja__dots"><i></i><i></i><i></i></span><b>{e(archivo)}</b></div>' if archivo else ""
+    pest = "".join(f'<span{" class=\"on\"" if t == activa else ""}>{e(t)}</span>' for t in tabs)
+    return (f'<div class="hoja{" hoja--mini" if mini else ""}" aria-hidden="true">{barra}'
+            f'<div class="hoja__grid hoja__grid--{n}">{celdas}</div><div class="hoja__tabs">{pest}</div></div>')
+
+
+def pagina_producto(p):
+    pre = "../"
+    pago = PAYPAL.format(precio=p["precio"])
+    comprar = f'Comprar por USD {p["precio"]} con PayPal'
+    h = p["hero"]
+    tarjetas = ""
+    for titulo, texto, cols, filas, pest in p["hojas"]:
+        tarjetas += f'''
+        <article class="card card--row card--open span-4">
+          <h3>{e(titulo)}</h3>
+          <p>{e(texto)}</p>
+          <div class="panel" role="img" aria-label="{e(titulo)}: {e(", ".join(cols))}">{hoja(cols, filas, [pest], pest, mini=True)}</div>
+        </article>'''
+    otros = [o for o in PRODUCTOS if o["slug"] != p["slug"]]
+    cuerpo = f'''<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-5">
+          <p class="hero-notice">USD {p["precio"]} · pago único · descarga al momento</p>
+          <h1 id="hero-h">{e(p["h1"])}</h1>
+          <p class="t-lead">{e(p["lead"])}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="{pago}">{e(comprar)}{FLECHA}</a>
+            <a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Precio</dt><dd>USD {p["precio"]}</dd></div>
+            <div><dt>Archivo</dt><dd>.xlsx</dd></div>
+            <div><dt>Abre en</dt><dd>Excel y Google Sheets</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual hoja-marco span-7 start-6" role="img" aria-label="La plantilla {e(p["nombre"])} abierta con datos de ejemplo">
+          {hoja(h["cols"], h["filas"], h["tabs"], h["tabs"][0], total=h["total"], archivo=p["archivo"])}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trae" aria-labelledby="trae-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="trae-h">Lo que trae el archivo. <span class="muted">Escribes en las celdas blancas y el resto se calcula solo.</span></h2></div>
+      <div class="grid">{tarjetas}
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="compra" aria-labelledby="compra-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="compra-h">Tu plantilla en 3 pasos. <span class="muted">Tarda unos dos minutos.</span></h2></div>
+      <div class="grid">
+        <article class="card card--row span-4"><span class="step-num">1</span><h3>Paga con PayPal</h3>
+          <p>El botón abre PayPal con USD {p["precio"]} ya puestos. PayPal cobra y te manda el recibo.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="{pre}assets/icons/paypal.svg" alt="" width="48" height="56"><b>USD {p["precio"]}</b></div></div></article>
+        <article class="card card--row span-4"><span class="step-num">2</span><h3>Abre la página de descarga</h3>
+          <p>Vuelves aquí y pulsas “Ya pagué”. No hay que crear cuenta ni esperar un correo.</p>
+          <div class="panel"><div class="descarga-mini" aria-hidden="true"><img src="{pre}assets/icons/xlsx.svg" alt="" width="32" height="32"><span>{e(p["archivo"])}</span><i class="chip">Descargar</i></div></div></article>
+        <article class="card card--row span-4"><span class="step-num">3</span><h3>Úsala en Excel o Google Sheets</h3>
+          <p>Abres el archivo, escribes tus datos y los totales se calculan solos, también en el celular.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="{pre}assets/icons/xlsx.svg" alt="" width="56" height="56"><img src="{pre}assets/icons/google-sheets.svg" alt="" width="56" height="56"></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="preguntas-h">Preguntas sobre esta plantilla</h2></div>
+      <div class="grid grid--top">
+        <div class="faq span-7">
+          <div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Pagas en PayPal, vuelves a esta página y pulsas “Ya pagué”. Ahí descargas el archivo .xlsx al momento.</p></div>
+          <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son USD {p["precio"]} una sola vez y el archivo queda tuyo.</p></div>
+          <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
+          <div class="faq__item"><h3>¿Esto es asesoría contable?</h3><p>No. Es una herramienta para organizarte; no reemplaza a un contador ni la facturación electrónica.</p></div>
+        </div>
+        <div class="span-5 start-8 stack-4 otros">
+          <p class="t-label muted">Otras plantillas</p>
+          {"".join(f'<a class="card otros__item" href="{pre}{o["slug"]}/"><span class="t-card">{e(o["nombre"])}</span><span class="muted">USD {o["precio"]}</span></a>' for o in otros)}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+'''
+    texto = cabeza(p["titulo"], p["descripcion"], f'{BASE}{p["slug"]}/', pre)
+    texto += f'<!-- deal: igual que la portada (hero split en las páginas de producto) -->\n'
+    texto += menu(pre, comprar, pago) + cuerpo
+    texto += pie(pre, f'{p["nombre"]} por USD {p["precio"]}', "Pago único con PayPal y descarga al momento.", comprar, pago)
+    (RAIZ / p["slug"]).mkdir(exist_ok=True)
+    (RAIZ / p["slug"] / "index.html").write_text(texto, encoding="utf-8")
+
+
+def producto_para(carpeta):
+    for p in PRODUCTOS:
+        if any(w in carpeta for w in p["palabras"]):
+            return p
+    return PRODUCTOS[0]
+
+
+def partes(texto):
+    """Saca título, descripción, canonical, robots y el contenido, sea una guía simple o una ya armada."""
+    def tag(rx):
+        m = re.search(rx, texto, re.S | re.I)
+        return html.unescape(m.group(1)) if m else ""
+    titulo = tag(r"<title>(.*?)</title>")
+    desc = tag(r'<meta name="description" content="(.*?)">')
+    canon = tag(r'<link rel="canonical" href="(.*?)">')
+    robots = '<meta name="robots" content="noindex">\n' if re.search(r'name="robots"[^>]*noindex', texto) else ""
+    if MARCA_GUIA in texto:
+        cuerpo = texto.split("<!-- guia:inicio -->", 1)[1].split("<!-- guia:fin -->", 1)[0]
+        scripts = texto.split("<!-- guia:scripts -->", 1)[1].split("<!-- guia:scripts-fin -->", 1)[0]
+    else:
+        cuerpo = re.search(r"<body[^>]*>(.*)</body>", texto, re.S | re.I).group(1)
+        scripts = "\n".join(re.findall(r"<script\b(?![^>]*src=)[^>]*>.*?</script>", cuerpo, re.S))
+        cuerpo = re.sub(r"<script\b.*?</script>", "", cuerpo, flags=re.S)
+    return titulo, desc, canon, robots, cuerpo.strip(), scripts.strip()
+
+
+def pagina_guia(carpeta: Path):
+    archivo = carpeta / "index.html"
+    rel = archivo.relative_to(RAIZ).as_posix()
+    pre = "../" * (rel.count("/"))
+    titulo, desc, canon, robots, cuerpo, scripts = partes(archivo.read_text(encoding="utf-8"))
+    # el generador ya no vive en la portada
+    cuerpo = re.sub(r'href="\.\./"(>[^<]*generador)', r'href="../cuenta-de-cobro-gratis/"\1', cuerpo)
+    es_descarga = "/descarga/" in "/" + rel
+    p = producto_para(carpeta.as_posix())
+    if es_descarga:
+        p = next(x for x in PRODUCTOS if f"{x['slug']}/descarga" in rel)
+        aside = ""
+        boton = ("Volver a la plantilla", "../")
+    else:
+        pago = PAYPAL.format(precio=p["precio"])
+        aside = f'''<aside class="guia__producto card" aria-label="Plantilla relacionada">
+          <p class="t-label muted">Plantilla en Excel</p>
+          <p class="t-card">{e(p["nombre"])}</p>
+          <p>{e(p["lead"])}</p>
+          <p class="guia__precio">USD {p["precio"]} <span class="muted">pago único</span></p>
+          <a class="link" href="{pre}{p["slug"]}/">Ver la plantilla</a>
+          <div class="panel" role="img" aria-label="Vista de la plantilla {e(p["nombre"])}">{hoja(p["hojas"][0][2], p["hojas"][0][3], [p["hojas"][0][4]], p["hojas"][0][4], mini=True)}</div>
+        </aside>'''
+        boton = (f'Ver {p["nombre"].lower()}', f'{pre}{p["slug"]}/')
+    extra = scripts and f"<!-- guia:scripts -->\n{scripts}\n<!-- guia:scripts-fin -->\n" or "<!-- guia:scripts -->\n<!-- guia:scripts-fin -->\n"
+    texto = cabeza(titulo, desc, canon, pre, robots=robots)
+    texto += MARCA_GUIA + "\n" + menu(pre, boton[0], boton[1])
+    texto += f'''<main id="top">
+  <section class="section guia" aria-label="Guía">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <article class="guia__cuerpo span-7">
+<!-- guia:inicio -->
+{cuerpo}
+<!-- guia:fin -->
+        </article>
+        {f'<div class="span-4 start-9">{aside}</div>' if aside else ''}
+      </div>
+    </div>
+  </section>
+</main>
+'''
+    if es_descarga:
+        cierre = ("Tu archivo está arriba", "Escribe en las celdas blancas; los totales se calculan solos.")
+    else:
+        cierre = (f'{p["nombre"]} por USD {p["precio"]}', "Pago único con PayPal y descarga al momento.")
+    pie_html = pie(pre, cierre[0], cierre[1], boton[0], boton[1])
+    texto += pie_html.replace("</body>", extra + "</body>")
+    archivo.write_text(texto, encoding="utf-8")
+
+
+def main():
+    for p in PRODUCTOS:
+        pagina_producto(p)
+    slugs = {p["slug"] for p in PRODUCTOS}
+    hechas = 0
+    for carpeta in sorted(RAIZ.iterdir()):
+        if not carpeta.is_dir() or carpeta.name.startswith((".", "_")) or carpeta.name in ("assets", "shots"):
+            continue
+        if carpeta.name in slugs:
+            d = carpeta / "descarga"
+            if (d / "index.html").exists():
+                pagina_guia(d); hechas += 1
+            continue
+        if (carpeta / "index.html").exists():
+            pagina_guia(carpeta); hechas += 1
+    print(f"Listo: {len(PRODUCTOS)} páginas de producto y {hechas} guías y páginas armadas.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

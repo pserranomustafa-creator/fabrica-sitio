@@ -1,40 +1,316 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generador gratis de cuenta de cobro</title>
-<meta name="description" content="Crea tu cuenta de cobro en segundos, gratis. Todo pasa en tu navegador: no guardamos tus datos.">
+<html lang="es" data-type="software" data-ground="sky" data-radius="sharp" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit Práctico: plantillas de Excel en pesos para hogares y negocios</title>
+<meta name="description" content="Presupuesto mensual, inventario y ventas, y kit de cobro para freelancers en Excel, hechos para Colombia. Desde USD 7, pago único con PayPal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kit Práctico: plantillas de Excel en pesos">
+<meta property="og:description" content="Tres plantillas de Excel para Colombia, desde USD 7, con descarga al momento.">
+<meta property="og:image" content="https://pserranomustafa-creator.github.io/fabrica-sitio/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<link rel="canonical" href="https://pserranomustafa-creator.github.io/fabrica-sitio/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.5;color:#1a1a1a}
-label{display:block;margin-top:10px;font-weight:600}input,textarea{width:100%;padding:8px;box-sizing:border-box;font:inherit}
-button{margin-top:16px;padding:10px 18px;font:inherit;cursor:pointer}
-#vista{border:1px solid #ccc;padding:20px;margin-top:20px;display:none}
-small{color:#555}
-@media print{form,h1,.aviso,button{display:none}#vista{border:0}}
-</style></head><body>
-<h1>Generador gratis de cuenta de cobro</h1>
-<p class="aviso"><small>Todo se hace en tu navegador: no enviamos ni guardamos tus datos. Es un formato de ayuda, no es asesoría legal ni tributaria. Si no sabes si debes facturar electrónicamente, consulta con un contador o con la DIAN.</small></p>
-<form id="f">
-<label>Tu nombre completo<input name="nombre" required></label>
-<label>Tu cédula o NIT<input name="doc" required></label>
-<label>Ciudad<input name="ciudad"></label>
-<label>A cargo de (persona o empresa)<input name="cliente" required></label>
-<label>NIT o cédula del cliente (opcional)<input name="cdoc"></label>
-<label>Concepto<textarea name="concepto" rows="3" required></textarea></label>
-<label>Valor en pesos (COP)<input name="valor" type="number" min="1" required></label>
-<label>Banco y número de cuenta (opcional)<input name="banco"></label>
-<button type="submit">Crear cuenta de cobro</button>
-</form>
-<div id="vista"></div>
-<p><small>Más: <a href="como-hacer-una-cuenta-de-cobro/">cómo hacer una cuenta de cobro</a> · <a href="kit-freelancers/">kit en Excel para freelancers</a></small> · <small><a href="presupuesto-mensual/">presupuesto mensual en Excel</a></small> · <small><a href="inventario-ventas/">inventario y ventas en Excel</a></small> · <small><a href="como-calcular-precio-de-venta-y-margen/">cómo calcular el precio de venta</a></small> · <small><a href="regla-50-30-20-colombia/">regla 50/30/20</a></small> · <small><a href="como-hacer-una-cotizacion-freelance/">cómo hacer una cotización</a></small>  · <small><a href="cuanto-cobrar-por-hora-freelance-colombia/">cuánto cobrar por hora</a></small> · <small><a href="como-armar-fondo-de-emergencia-colombia/">fondo de emergencia</a></small> · <small><a href="como-salir-de-deudas-bola-de-nieve-avalancha/">salir de deudas</a></small>  · <small><a href="como-separar-finanzas-personales-y-del-negocio/">separar finanzas personales y del negocio</a></small> · <small><a href="presupuesto-de-diciembre-y-gastos-de-fin-de-ano/">presupuesto de diciembre</a></small> · <small><a href="como-calcular-punto-de-equilibrio-negocio/">punto de equilibrio</a></small> · <small><a href="gastos-hormiga-que-son-y-como-controlarlos/">gastos hormiga</a></small> · <small><a href="como-calcular-la-prima-de-servicios-colombia/">prima de servicios</a></small> · <small><a href="como-calcular-cesantias-e-intereses-colombia/">cesantías e intereses</a></small> · <small><a href="como-calcular-vacaciones-colombia/">vacaciones</a></small> · <small><a href="seguridad-social-independientes-colombia/">seguridad social para independientes</a></small> · <small><a href="tasa-efectiva-anual-vs-mensual-colombia/">tasa efectiva anual vs mensual</a></small> · <small><a href="flujo-de-caja-negocio-pequeno/">flujo de caja</a></small>  · <small><a href="contrato-prestacion-de-servicios-freelance-colombia/">contrato de prestación de servicios</a></small> · <small><a href="como-hacer-un-recordatorio-de-pago-cliente-colombia/">recordatorio de pago a un cliente</a></small></p>
-<script>
-const f=document.getElementById('f'),v=document.getElementById('vista');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
-const val=new Intl.NumberFormat('es-CO').format(d.valor);
-const hoy=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
-v.innerHTML=`<p>${esc(d.ciudad||'')}${d.ciudad?', ':''}${hoy}</p><h2>CUENTA DE COBRO</h2>
-<p><b>${esc(d.cliente)}</b>${d.cdoc?'<br>NIT/CC: '+esc(d.cdoc):''}</p><p>DEBE A:</p>
-<p><b>${esc(d.nombre)}</b><br>C.C./NIT: ${esc(d.doc)}</p><p>LA SUMA DE: <b>$${val} COP</b></p>
-<p>POR CONCEPTO DE: ${esc(d.concepto)}</p>${d.banco?'<p>Consignar a: '+esc(d.banco)+'</p>':''}
-<p>Cordialmente,<br><br>______________________<br>${esc(d.nombre)}<br>C.C./NIT ${esc(d.doc)}</p>
-<button onclick="window.print()">Imprimir o guardar en PDF</button>`;v.style.display='block';});
-</script></body></html>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/tienda.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+  #plantillas .panel { --p-h: 260px; }
+  #compra .panel { --p-h: 200px; }
+  @media (max-width: 639px) { #plantillas .panel { --p-h: 170px; } #compra .panel { --p-h: 150px; } }
+</style>
+</head>
+<body>
+<!-- type: software (plantillas de Excel: la herramienta es el producto)
+     deal: hero centred, nav nav-centre, close close-type, footer footer-statement, rhythm surface-pairs, buttons arrow, mark stack, grounds none
+     palette cool-grey-cobalt (gris frío y azul cobalto: el tono sobrio de un banco o una hoja de cálculo, para algo que maneja plata), type plex
+     moments: counter-rolls en #cifras -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kit Práctico</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#plantillas">Plantillas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Para tu casa</p>
+              <a href="presupuesto-mensual/">Presupuesto mensual<span>Lo planeado contra lo real</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Para tu negocio</p>
+              <a href="inventario-ventas/">Inventario y ventas<span>Stock, reponer y ganancia</span></a>
+              <a href="kit-freelancers/">Kit de cobro para freelancers<span>Quién te debe y cuánto cobrar</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Gratis</p>
+              <a href="cuenta-de-cobro-gratis/">Cuenta de cobro<span>Hecha en tu navegador</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#compra">Compra</a></div>
+      <div class="nav__item"><a class="nav__link" href="#gratis">Gratis</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#plantillas">Ver las plantillas</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#plantillas"><span>Desde USD 7</span><span class="muted">Pago único con PayPal</span></a>
+        <h1 id="hero-h">Plantillas de Excel en pesos para Colombia</h1>
+        <p class="hero__lead">Presupuesto para tu casa, inventario para tu negocio y cobros para freelancers, ya armados: escribes tus datos y los totales se calculan solos. Funcionan en Excel y en Google Sheets.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#plantillas">Ver las plantillas<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="cuenta-de-cobro-gratis/">Hacer una cuenta de cobro gratis</a></div>
+      </div>
+      <div class="hero__window hoja-fondo" role="img" aria-label="La plantilla de presupuesto mensual abierta: cada categoría con lo planeado, lo real y la diferencia en pesos">
+        <div class="hoja" aria-hidden="true">
+          <div class="hoja__bar"><span class="hoja__dots"><i></i><i></i><i></i></span><b>presupuesto-mensual-colombia.xlsx</b><span class="sp"></span><span class="hoja__mes">Diciembre</span></div>
+          <div class="hoja__grid hoja__grid--5">
+            <span class="hoja__h">Categoría</span><span class="hoja__h n">Planeado</span><span class="hoja__h n">Real</span><span class="hoja__h n">Diferencia</span><span class="hoja__h n">% del ingreso</span>
+            <span>Vivienda</span><span class="n">1.200.000</span><span class="n">1.200.000</span><span class="n">0</span><span class="n">30%</span>
+            <span>Mercado</span><span class="n">800.000</span><span class="n">865.400</span><span class="n neg">−65.400</span><span class="n">20%</span>
+            <span>Transporte</span><span class="n">300.000</span><span class="n">241.000</span><span class="n pos">59.000</span><span class="n">8%</span>
+            <span class="hoja__t">Total</span><span class="n hoja__t">2.300.000</span><span class="n hoja__t">2.306.400</span><span class="n neg hoja__t">−6.400</span><span class="n hoja__t">58%</span>
+          </div>
+          <div class="hoja__tabs"><span class="on">Presupuesto</span><span>Movimientos</span><span>Deudas</span><span>Meta de ahorro</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="plantillas" style="--hm: 2" aria-labelledby="plantillas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plantillas-h">Tres plantillas de Excel. <span class="muted">Pagas una vez y el archivo es tuyo.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Presupuesto mensual con deudas y ahorro</h3>
+          <p>Presupuesto mensual con 10 categorías, deudas con su interés y tu meta de ahorro. <b>USD 7</b></p>
+          <a class="link" href="presupuesto-mensual/">Ver el presupuesto mensual</a>
+          <div class="panel" role="img" aria-label="Hoja de deudas: saldo, tasa, cuota y meses para pagar"><div class="hoja hoja--mini" aria-hidden="true">
+            <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Deuda</span><span class="hoja__h n">Saldo</span><span class="hoja__h n">Meses</span>
+            <span>Tarjeta</span><span class="n">2.400.000</span><span class="n">14</span>
+            <span>Crédito moto</span><span class="n">5.900.000</span><span class="n">27</span>
+            <span>Celular</span><span class="n">680.000</span><span class="n">6</span></div>
+            <div class="hoja__tabs"><span>Presupuesto</span><span class="on">Deudas</span></div>
+          </div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Inventario y ventas con aviso de reponer</h3>
+          <p>Inventario y ventas para 200 productos: el stock baja con cada venta y ves tu ganancia. <b>USD 8</b></p>
+          <a class="link" href="inventario-ventas/">Ver inventario y ventas</a>
+          <div class="panel" role="img" aria-label="Hoja de productos: stock de cada producto y aviso de reponer"><div class="hoja hoja--mini" aria-hidden="true">
+            <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Producto</span><span class="hoja__h n">Stock</span><span class="hoja__h">Estado</span>
+            <span>Camiseta talla M</span><span class="n">3</span><span><i class="chip chip--alerta">REPONER</i></span>
+            <span>Gorra negra</span><span class="n">18</span><span><i class="chip">OK</i></span>
+            <span>Medias x3</span><span class="n">2</span><span><i class="chip chip--alerta">REPONER</i></span></div>
+            <div class="hoja__tabs"><span class="on">Productos</span><span>Ventas</span><span>Resumen</span></div>
+          </div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Kit de cobro con días de atraso</h3>
+          <p>Kit para freelancers: cuentas de cobro con días de atraso, ingresos, gastos y cotizador. <b>USD 9</b></p>
+          <a class="link" href="kit-freelancers/">Ver el kit para freelancers</a>
+          <div class="panel" role="img" aria-label="Hoja de cuentas de cobro: cliente, valor y días de atraso"><div class="hoja hoja--mini" aria-hidden="true">
+            <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Cliente</span><span class="hoja__h n">Valor</span><span class="hoja__h n">Atraso</span>
+            <span>Agencia Norte</span><span class="n">1.800.000</span><span class="n neg">12 días</span>
+            <span>Café La Loma</span><span class="n">450.000</span><span class="n">0</span>
+            <span>Tienda Sol</span><span class="n">920.000</span><span class="n neg">4 días</span></div>
+            <div class="hoja__tabs"><span class="on">Cuentas de cobro</span><span>Cotizador</span></div>
+          </div></div>
+        </article>
+      </div>
+      <div class="grid cifras--fila" data-moment="counter-rolls">
+          <div class="stat span-3"><p class="t-stat">500</p><p class="t-small muted">gastos e ingresos en el presupuesto mensual</p></div>
+          <div class="stat span-3"><p class="t-stat">200</p><p class="t-small muted">productos en el inventario, con su margen</p></div>
+          <div class="stat span-3"><p class="t-stat">100</p><p class="t-small muted">cuentas de cobro en el kit para freelancers</p></div>
+          <div class="stat span-3"><p class="t-stat">USD 7</p><p class="t-small muted">el precio más bajo, pagado una sola vez</p></div>
+        </div>
+    </div>
+  </section>
+
+
+  <section class="section ground-surface" id="compra" aria-labelledby="compra-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="compra-h">Tu plantilla en 3 pasos. <span class="muted">Tarda unos dos minutos.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="step-num">1</span>
+          <h3>Paga con PayPal</h3>
+          <p>El botón abre PayPal con el precio ya puesto. PayPal cobra y te manda el recibo.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="assets/icons/paypal.svg" alt="PayPal" width="48" height="56"><b>USD 7</b></div></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">2</span>
+          <h3>Abre la página de descarga</h3>
+          <p>Vuelves a la plantilla y pulsas “Ya pagué”. No hay que crear cuenta ni esperar un correo.</p>
+          <div class="panel"><div class="descarga-mini" aria-hidden="true"><img src="assets/icons/xlsx.svg" alt="Excel" width="56" height="56"><span>presupuesto-mensual-colombia.xlsx</span><i class="chip">Descargar</i></div></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">3</span>
+          <h3>Úsala en Excel o Google Sheets</h3>
+          <p>Abres el archivo, escribes en las celdas blancas y los totales se calculan solos.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="assets/icons/xlsx.svg" alt="Excel" width="56" height="56"><img src="assets/icons/google-sheets.svg" alt="Google Sheets" width="56" height="56"></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gratis" aria-labelledby="gratis-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="section-head span-5">
+          <h2 id="gratis-h">Generador gratis de cuenta de cobro. <span class="muted">Se hace en tu navegador.</span></h2>
+          <p>Escribes tus datos, los del cliente y el valor, y sale lista para imprimir o guardar en PDF. No guardamos lo que escribes.</p>
+          <p><a class="link" href="cuenta-de-cobro-gratis/">Abrir el generador de cuenta de cobro</a></p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="cobro" role="img" aria-label="Una cuenta de cobro hecha con el generador: cliente, valor en pesos y concepto">
+            <p class="cobro__fecha">Medellín, 11 de diciembre de 2026</p>
+            <p class="cobro__titulo">Cuenta de cobro</p>
+            <p><b>Café La Loma S.A.S.</b><br>NIT 900.123.456</p>
+            <p class="cobro__label">Debe a</p>
+            <p><b>Laura Gómez</b><br>C.C. 1.020.345.678</p>
+            <p class="cobro__label">La suma de</p>
+            <p class="cobro__valor">$450.000 COP</p>
+            <p class="cobro__label">Por concepto de</p>
+            <p>Diseño de la carta del menú de diciembre</p>
+            <p class="cobro__label">Consignar a</p>
+            <p>Cuenta de ahorros Bancolombia 123-456789-00</p>
+            <p class="cobro__firma">Laura Gómez<br>C.C. 1.020.345.678</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="preguntas-h">Preguntas sobre la compra y el archivo</h2></div>
+      <div class="grid grid--top">
+      <div class="faq span-7">
+        <div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Después de pagar en PayPal, vuelves a la página de la plantilla y pulsas “Ya pagué”. Ahí descargas el archivo .xlsx al momento.</p></div>
+        <div class="faq__item"><h3>¿Sirve en Google Sheets o en el celular?</h3><p>Sí. Se abre en Excel, en Google Sheets y en la app de Google Sheets del celular, con las fórmulas funcionando.</p></div>
+        <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Es un pago único y el archivo queda tuyo para usarlo los meses que quieras.</p></div>
+        <div class="faq__item"><h3>¿Esto reemplaza a un contador?</h3><p>No. Son herramientas para organizar tu plata, no asesoría contable, tributaria ni facturación electrónica.</p></div>
+      </div>
+      <div class="span-5 start-8 panel panel--faq" role="img" aria-label="Hoja de meta de ahorro: la meta, lo ahorrado y los meses que faltan"><div class="hoja hoja--mini" aria-hidden="true">
+        <div class="hoja__grid hoja__grid--2"><span class="hoja__h">Dato</span><span class="hoja__h n">Valor</span>
+        <span>Meta</span><span class="n">3.000.000</span>
+        <span>Ya ahorrado</span><span class="n">1.150.000</span>
+        <span>Ahorro por mes</span><span class="n">250.000</span>
+        <span class="hoja__t">Meses para llegar</span><span class="n hoja__t pos">8</span></div>
+        <div class="hoja__tabs"><span class="on">Meta de ahorro</span></div>
+      </div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement g2" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Elige tu plantilla desde USD 7</h2>
+        <p>Pago único con PayPal y descarga al momento.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#plantillas">Ver las plantillas<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-3 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kit Práctico</a>
+          <p class="footer__lede">Plantillas de Excel en pesos y guías gratis sobre plata, para Colombia.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Plata personal</h3><ul>
+          <li><a href="como-hacer-un-presupuesto-mensual/">Presupuesto mensual</a></li>
+          <li><a href="regla-50-30-20-colombia/">Regla 50/30/20</a></li>
+          <li><a href="como-armar-fondo-de-emergencia-colombia/">Fondo de emergencia</a></li>
+          <li><a href="como-salir-de-deudas-bola-de-nieve-avalancha/">Salir de deudas</a></li>
+          <li><a href="gastos-hormiga-que-son-y-como-controlarlos/">Gastos hormiga</a></li>
+          <li><a href="presupuesto-de-diciembre-y-gastos-de-fin-de-ano/">Presupuesto de diciembre</a></li>
+          <li><a href="tasa-efectiva-anual-vs-mensual-colombia/">Tasa efectiva anual</a></li>
+        </ul></div>
+        <div class="span-3 footer__col"><h3>Trabajo y freelance</h3><ul>
+          <li><a href="como-hacer-una-cuenta-de-cobro/">Cuenta de cobro</a></li>
+          <li><a href="cuenta-de-cobro-o-factura/">Cuenta de cobro o factura</a></li>
+          <li><a href="como-hacer-una-cotizacion-freelance/">Cotización</a></li>
+          <li><a href="cuanto-cobrar-por-hora-freelance-colombia/">Cuánto cobrar por hora</a></li>
+          <li><a href="contrato-prestacion-de-servicios-freelance-colombia/">Contrato de servicios</a></li>
+          <li><a href="como-hacer-un-recordatorio-de-pago-cliente-colombia/">Recordatorio de pago</a></li>
+          <li><a href="como-cobrar-a-un-cliente-freelance/">Cobrar a un cliente</a></li>
+          <li><a href="seguridad-social-independientes-colombia/">Seguridad social</a></li>
+          <li><a href="como-calcular-la-prima-de-servicios-colombia/">Prima de servicios</a></li>
+          <li><a href="como-calcular-cesantias-e-intereses-colombia/">Cesantías</a></li>
+          <li><a href="como-calcular-vacaciones-colombia/">Vacaciones</a></li>
+        </ul></div>
+        <div class="span-3 footer__col"><h3>Negocio pequeño</h3><ul>
+          <li><a href="como-llevar-inventario-negocio-pequeno/">Llevar el inventario</a></li>
+          <li><a href="como-calcular-precio-de-venta-y-margen/">Precio de venta y margen</a></li>
+          <li><a href="como-calcular-punto-de-equilibrio-negocio/">Punto de equilibrio</a></li>
+          <li><a href="flujo-de-caja-negocio-pequeno/">Flujo de caja</a></li>
+          <li><a href="como-separar-finanzas-personales-y-del-negocio/">Separar las finanzas</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Kit Práctico</span>
+        <span>Los nombres y logos de productos son marcas de sus dueños.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acción rápida">
+  <a class="btn btn--primary" href="#plantillas">Ver las plantillas</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
