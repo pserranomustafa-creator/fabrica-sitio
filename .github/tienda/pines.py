@@ -174,13 +174,20 @@ def main():
             f"    <enclosure url=\"{img}\" type=\"image/png\" length=\"{(RAIZ / 'pines' / nombre).stat().st_size}\"/>\n"
             f"    <media:content url=\"{img}\" medium=\"image\" type=\"image/png\"/>\n"
             "  </item>")
-    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n'
-            "  <title>Kit Práctico</title>\n"
-            f"  <link>{BASE}</link>\n"
-            "  <description>Plantillas de Excel en pesos y guías gratis sobre plata, para Colombia.</description>\n"
-            "  <language>es-co</language>\n" + "\n".join(partes) + "\n</channel>\n</rss>\n")
-    (RAIZ / "feed.xml").write_text(feed, encoding="utf-8")
+    def escribir(archivo, trozos):
+        feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n'
+                "  <title>Kit Práctico</title>\n"
+                f"  <link>{BASE}</link>\n"
+                "  <description>Plantillas de Excel en pesos y guías gratis sobre plata, para Colombia.</description>\n"
+                "  <language>es-co</language>\n" + "\n".join(trozos) + "\n</channel>\n</rss>\n")
+        (RAIZ / archivo).write_text(feed, encoding="utf-8")
+
+    # Pinterest lee feed-plantillas.xml (tablero "Plantillas de Excel en pesos")
+    # y feed-guias.xml (tablero "Finanzas personales en Colombia"). feed.xml tiene todo.
+    escribir("feed.xml", partes)
+    escribir("feed-plantillas.xml", [t for t in partes if "/pines/guia-" not in t])
+    escribir("feed-guias.xml", [t for t in partes if "/pines/guia-" in t])
     print(f"Listo: {len(items)} pines en pines/ y feed.xml")
 
 
