@@ -125,3 +125,6 @@ main > section.guia > .wrap { height: auto; }
 @media (max-width: 639px) { footer.closing.g2 { --h: 1; } footer.closing.g2 > .wrap { grid-template-rows: auto auto; row-gap: var(--s-9); } }
 /* en el celular una tabla ancha se desliza dentro de su caja, sin mover la página de lado */
 @media (max-width: 639px) { .guia__cuerpo table { display: block; overflow-x: auto; font-size: 14px; } .guia__cuerpo th, .guia__cuerpo td { padding: 8px 10px; } }
+/* la columna del artículo no se estira por una tabla ancha: la tabla se desliza dentro */
+.guia__cuerpo, .guia .grid > * { min-width: 0; }
+.guia__cuerpo table { max-width: 100%; }

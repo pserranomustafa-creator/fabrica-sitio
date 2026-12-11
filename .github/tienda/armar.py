@@ -369,7 +369,7 @@ def pagina_guia(carpeta: Path):
           <a class="link" href="{pre}{p["slug"]}/">Ver la plantilla</a>
           <div class="panel" role="img" aria-label="Vista de la plantilla {e(p["nombre"])}">{hoja(p["hojas"][0][2], p["hojas"][0][3], [p["hojas"][0][4]], p["hojas"][0][4], mini=True)}</div>
         </aside>'''
-        boton = (f'Ver {p["nombre"].lower()}', f'{pre}{p["slug"]}/')
+        boton = ('Ver la plantilla', f'{pre}{p["slug"]}/')
     extra = scripts and f"<!-- guia:scripts -->\n{scripts}\n<!-- guia:scripts-fin -->\n" or "<!-- guia:scripts -->\n<!-- guia:scripts-fin -->\n"
     texto = cabeza(titulo, desc, canon, pre, robots=robots)
     texto += MARCA_GUIA + "\n" + menu(pre, boton[0], boton[1])
