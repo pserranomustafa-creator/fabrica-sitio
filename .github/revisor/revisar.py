@@ -102,6 +102,8 @@ def revisar_local(sitio: Path):
     for archivo in sorted(sitio.rglob("*.html")):
         if any(p.startswith(".") for p in archivo.relative_to(sitio).parts):
             continue
+        if re.fullmatch(r"google[0-9a-f]+\.html", archivo.name):
+            continue  # archivo de verificación de Google Search Console: no se borra
         url = url_de(sitio, archivo)
         paginas.append(url)
         p = Pagina()
