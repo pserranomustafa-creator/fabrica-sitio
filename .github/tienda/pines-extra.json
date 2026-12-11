@@ -1,0 +1,14 @@
+[
+ {"id": "presupuesto-mensual-c", "pagina": "presupuesto-mensual",
+  "titulo": "¿En qué se te va el sueldo? Presupuesto en Excel, en pesos",
+  "puntos": ["Planeado contra real en 10 categorías", "El interés del mes de cada deuda", "Tu meta de ahorro con fecha", "Sirve en Excel y en Google Sheets"],
+  "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: ves cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta. USD 7, pago único."},
+ {"id": "inventario-ventas-c", "pagina": "inventario-ventas",
+  "titulo": "Inventario de tu tienda en Excel, sin perder la cuenta",
+  "puntos": ["Stock de hasta 200 productos", "Aviso de reponer en cada producto", "Margen en pesos y en porcentaje", "La ganancia del mes, sola"],
+  "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único."},
+ {"id": "kit-freelancers-c", "pagina": "kit-freelancers",
+  "titulo": "Freelancer en Colombia: cobra a tiempo con esta hoja de Excel",
+  "puntos": ["Cuentas de cobro con fecha límite", "Días de atraso de cada cliente", "Lo que apartas para impuestos", "Cotizador por horas"],
+  "descripcion": "Kit de cobro en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, y cotizador por horas. USD 9, pago único."}
+]

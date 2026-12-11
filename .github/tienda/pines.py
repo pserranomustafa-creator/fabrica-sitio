@@ -125,11 +125,11 @@ def pin_guia(titulo, ruta):
     im.save(ruta, optimize=True)
 
 
-def pin_guia_b(titulo, puntos, ruta):
+def pin_guia_b(titulo, puntos, ruta, etiqueta="GUÍA GRATIS · COLOMBIA"):
     """Segundo diseño para la misma guía: fondo azul y los temas que trae (sus h2)."""
     im = Image.new("RGB", (W, H), AZUL)
     d = ImageDraw.Draw(im)
-    d.text((70, 90), "GUÍA GRATIS · COLOMBIA", font=fuente(32, True), fill="#c9cefc")
+    d.text((70, 90), etiqueta, font=fuente(32, True), fill="#c9cefc")
     y = texto(d, (70, 160), titulo, fuente(78, True), BLANCO, 860, 1.12)
     y += 50
     d.rounded_rectangle((70, y, 930, min(y + 90 + 110 * len(puntos), 1250)), 22, fill=BLANCO)
@@ -197,6 +197,20 @@ def main():
             pin_guia_b(titulo, puntos, ruta)
         items.append((f"{titulo}: {', '.join(puntos[:3]).lower()}"[:100], BASE + carpeta + "/", desc, nombre))
 
+    # pines extra que escriben los agentes en .github/tienda/pines-extra.json, en orden (los nuevos al final):
+    # [{"id": "presupuesto-mensual-c", "pagina": "presupuesto-mensual", "titulo": "...", "puntos": ["...", "..."], "descripcion": "..."}]
+    extra = RAIZ / ".github" / "tienda" / "pines-extra.json"
+    if extra.exists():
+        import json
+        for e in json.loads(extra.read_text(encoding="utf-8")):
+            nombre = f"extra-{e['id']}.png"
+            ruta = RAIZ / "pines" / nombre
+            if not ruta.exists():
+                prod = next((p for p in PRODUCTOS if p["slug"] == e["pagina"].strip("/")), None)
+                etiqueta = f"PLANTILLA DE EXCEL · USD {prod['precio']}" if prod else "GUÍA GRATIS · COLOMBIA"
+                pin_guia_b(e["titulo"], e["puntos"][:4], ruta, etiqueta)
+            items.append((e["titulo"][:100], BASE + e["pagina"].strip("/") + "/", e.get("descripcion", e["titulo"]), nombre))
+
     # fechas fijas por orden: Pinterest publica primero lo más viejo
     partes = []
     for i, (titulo, enlace, desc, nombre) in enumerate(items):
@@ -224,8 +238,9 @@ def main():
     # Pinterest lee feed-plantillas.xml (tablero "Plantillas de Excel en pesos")
     # y feed-guias.xml (tablero "Finanzas personales en Colombia"). feed.xml tiene todo.
     escribir("feed.xml", partes)
-    escribir("feed-plantillas.xml", [t for t in partes if "/pines/guia-" not in t])
-    escribir("feed-guias.xml", [t for t in partes if "/pines/guia-" in t])
+    de_producto = tuple(f"<link>{BASE}{p['slug']}/</link>" for p in PRODUCTOS)
+    escribir("feed-plantillas.xml", [t for t in partes if any(x in t for x in de_producto)])
+    escribir("feed-guias.xml", [t for t in partes if not any(x in t for x in de_producto)])
     print(f"Listo: {len(items)} pines en pines/ y feed.xml")
 
 
