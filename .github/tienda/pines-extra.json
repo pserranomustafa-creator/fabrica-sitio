@@ -694,5 +694,77 @@
    "Vacaciones: salario × días sin tomar ÷ 720"
   ],
   "descripcion": "Las fórmulas de prima, cesantías, intereses y vacaciones para tu liquidación en Colombia."
+ },
+ {
+  "id": "abonar-acortar-plazo",
+  "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
+  "titulo": "¿Abonar a capital y acortar el plazo o bajar la cuota?",
+  "puntos": [
+   "Ejemplo: crédito de $10.000.000, 60 meses, 24% E.A.",
+   "Abono de $2.000.000 en el mes 12",
+   "Acortar plazo ahorra ≈ $2.153.000 de intereses",
+   "Bajar la cuota ahorra ≈ $1.009.000"
+  ],
+  "descripcion": "Con el mismo abono, acortar el plazo ahorra más del doble de intereses. Cifras de ejemplo."
+ },
+ {
+  "id": "abonar-antes-de-abonar",
+  "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
+  "titulo": "Antes de abonar a capital a tu crédito, revisa esto",
+  "puntos": [
+   "Pregunta si hay penalización por pago anticipado",
+   "Pide por escrito que se aplique a capital",
+   "No abones si te quedas sin colchón",
+   "Arma primero tu fondo de emergencia"
+  ],
+  "descripcion": "Qué revisar antes de hacer un abono extra a tu crédito en Colombia."
+ },
+ {
+  "id": "margen-40-ejemplo",
+  "pagina": "como-calcular-precio-de-venta-y-margen",
+  "titulo": "¿Margen del 40%? Puede que solo ganes 28,6%",
+  "puntos": [
+   "Costo: $13.500",
+   "Markup 40% → precio $18.900",
+   "Margen 40% sobre el precio → $22.500",
+   "Un 40% sobre el costo deja 28,6% sobre el precio"
+  ],
+  "descripcion": "No confundas markup con margen: cómo calcular el precio de venta con ejemplos."
+ },
+ {
+  "id": "deudas-que-pagar-primero",
+  "pagina": "como-salir-de-deudas-bola-de-nieve-avalancha",
+  "titulo": "¿Qué deuda pagar primero? Bola de nieve o avalancha",
+  "puntos": [
+   "Bola de nieve: el extra va a la deuda más pequeña",
+   "Avalancha: el extra va a la de interés más alto",
+   "Paga siempre el mínimo de todas",
+   "El mejor método es el que sí vas a seguir"
+  ],
+  "descripcion": "Guía para salir de deudas en Colombia con los dos métodos y un ejemplo."
+ },
+ {
+  "id": "tasa-28-ea-a-mensual",
+  "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
+  "titulo": "28% E.A. no es 2,33% mensual: así se convierte",
+  "puntos": [
+   "Mensual = (1 + E.A.)^(1/12) − 1",
+   "28% E.A. ≈ 2,08% mensual",
+   "2,1% mensual ≈ 28,3% E.A., no 25,2%",
+   "En Excel: =(1+0,28)^(1/12)-1"
+  ],
+  "descripcion": "Cómo pasar de tasa efectiva anual a mensual y al revés, con ejemplo."
+ },
+ {
+  "id": "contrato-servicios-checklist",
+  "pagina": "contrato-prestacion-de-servicios-freelance-colombia",
+  "titulo": "¿Qué debe tener un contrato de servicios freelance?",
+  "puntos": [
+   "Quiénes son las partes",
+   "Qué se entrega y en qué plazo",
+   "Valor y forma de pago",
+   "Cómo se termina el contrato"
+  ],
+  "descripcion": "Guía con las partes de un contrato de prestación de servicios para freelancers en Colombia."
  }
 ]
