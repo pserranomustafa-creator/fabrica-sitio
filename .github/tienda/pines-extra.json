@@ -202,5 +202,17 @@
    "Cómo meterlo en tu tarifa"
   ],
   "descripcion": "Cuánto pagar de salud, pensión y ARL siendo independiente en Colombia, con un ejemplo en pesos y cómo incluirlo en tu tarifa."
+ },
+ {
+  "id": "calculadora-liquidacion",
+  "pagina": "calculadora-liquidacion-laboral-colombia",
+  "titulo": "Calculadora gratis de liquidación laboral (Colombia)",
+  "puntos": [
+   "Prima, cesantías e intereses",
+   "Vacaciones que no tomaste",
+   "Días de salario pendientes",
+   "Todo en pesos, sin registrarte"
+  ],
+  "descripcion": "Calcula tu liquidación al terminar el contrato en Colombia: prima, cesantías, intereses, vacaciones y salario pendiente. Calculadora gratis con ejemplo."
  }
 ]
