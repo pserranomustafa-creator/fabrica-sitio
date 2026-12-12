@@ -94,8 +94,7 @@ def marca(d):
 def pin_producto(p, hoja, ruta, n=1):
     im = Image.new("RGB", (W, H), FONDO)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((70, 80, 70 + 420, 140), 30, fill=BLANCO, outline=LINEA, width=2)
-    d.text((95, 92), f"Plantilla de Excel · USD {p['precio']}", font=fuente(30, True), fill=AZUL)
+    pildora(d, f"Plantilla de Excel · USD {p['precio']}")
     titulo = p["h1"] if n == 1 else (hoja[0] if "Excel" in hoja[0] else hoja[0] + " en Excel")
     y = texto(d, (70, 190), titulo, fuente(80, True), TINTA, 860, 1.12)
     y = texto(d, (70, y + 28), hoja[1], fuente(38), GRIS, 840, 1.35)
@@ -110,11 +109,17 @@ def pin_producto(p, hoja, ruta, n=1):
     im.save(ruta, optimize=True)
 
 
+def pildora(d, t):
+    """Óvalo de arriba, del ancho de su texto (la fuente cambia entre la laptop y la nube)."""
+    f = fuente(30, True)
+    d.rounded_rectangle((70, 80, 70 + d.textlength(t, font=f) + 50, 140), 30, fill=BLANCO, outline=LINEA, width=2)
+    d.text((95, 92), t, font=f, fill=AZUL)
+
+
 def pin_guia(titulo, ruta):
     im = Image.new("RGB", (W, H), FONDO)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((70, 80, 70 + 380, 140), 30, fill=BLANCO, outline=LINEA, width=2)
-    d.text((95, 92), "Guía gratis · Colombia", font=fuente(30, True), fill=AZUL)
+    pildora(d, "Guía gratis · Colombia")
     y = texto(d, (70, 220), titulo, fuente(84, True), TINTA, 860, 1.12)
     texto(d, (70, y + 40), "Explicada paso a paso, con ejemplos en pesos.", fuente(40), GRIS, 860, 1.3)
     d.rounded_rectangle((70, 1180, 930, 1290), 18, fill=AZUL)
