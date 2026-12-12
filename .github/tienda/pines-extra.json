@@ -238,5 +238,29 @@
    "El IVA no es ganancia tuya"
   ],
   "descripcion": "Cómo poner el precio de venta con IVA en un negocio pequeño de Colombia, con un ejemplo en pesos y cuándo no aplica el 19 %."
+ },
+ {
+  "id": "4x1000-cuanto-te-cobran",
+  "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+  "titulo": "4x1000: ¿cuánto te cobra el banco por mover tu plata?",
+  "puntos": [
+   "4x1000 = movimiento × 0,004",
+   "$1.000.000 de retiro → $4.000",
+   "Se cobra sobre lo que sale",
+   "Tabla con ejemplos en pesos"
+  ],
+  "descripcion": "Cómo calcular el 4x1000 (GMF) en Colombia con ejemplos en pesos y cuánto puede costarte al año."
+ },
+ {
+  "id": "4x1000-cuenta-exenta",
+  "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+  "titulo": "Cuenta exenta del 4x1000: cómo marcarla en tu banco",
+  "puntos": [
+   "Una sola cuenta por persona",
+   "Hay que marcarla con el banco",
+   "Tiene un tope mensual en UVT",
+   "Evita pasar plata de cuenta en cuenta"
+  ],
+  "descripcion": "Cómo funciona la cuenta exenta del 4x1000 en Colombia y qué hacer para no pagar el impuesto de más."
  }
 ]
