@@ -478,5 +478,77 @@
       "Revisa una vez al mes"
     ],
     "descripcion": "5 pasos para ordenar tus finanzas si vendes o trabajas por tu cuenta, sin necesidad de cuenta empresarial."
+  },
+  {
+    "id": "cobrar-6-pasos",
+    "pagina": "como-cobrar-a-un-cliente-freelance",
+    "titulo": "¿Cómo cobrar a un cliente freelance sin que se haga el loco?",
+    "puntos": [
+      "Cotiza por escrito con revisiones incluidas",
+      "Pide un anticipo (muchos piden 30% a 50%)",
+      "Envía la cuenta de cobro el mismo día",
+      "Anota la fecha límite y haz seguimiento"
+    ],
+    "descripcion": "6 pasos para cobrar bien como independiente en Colombia, desde la cotización hasta el seguimiento del pago."
+  },
+  {
+    "id": "cobrar-anticipo",
+    "pagina": "como-cobrar-a-un-cliente-freelance",
+    "titulo": "¿Pides anticipo a tus clientes? Así se hace",
+    "puntos": [
+      "Muchos independientes piden 30% a 50% al empezar",
+      "En proyectos largos, divide el pago por entregas",
+      "Numera tus cuentas de cobro",
+      "Registra quién te debe en una hoja"
+    ],
+    "descripcion": "Guía gratis para freelancers en Colombia: anticipo, entregas por partes y seguimiento de pagos."
+  },
+  {
+    "id": "recordatorio-3-mensajes",
+    "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
+    "titulo": "3 mensajes para recordar un pago sin pelear",
+    "puntos": [
+      "Aviso suave un día o dos antes del vencimiento",
+      "Recordatorio el día siguiente con número y valor",
+      "Mensaje firme a los 7 días con nueva fecha",
+      "Todo por escrito, por el mismo medio"
+    ],
+    "descripcion": "Textos listos para adaptar cuando un cliente no paga a tiempo tu cuenta de cobro."
+  },
+  {
+    "id": "recordatorio-cuando",
+    "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
+    "titulo": "¿Cuándo escribirle a un cliente que no te ha pagado?",
+    "puntos": [
+      "Antes del vencimiento: aviso suave",
+      "Un día después: recordatorio con los datos",
+      "A los 7 días: mensaje más firme",
+      "A los 15 días o más: llamada y revisar el contrato"
+    ],
+    "descripcion": "Un calendario sencillo para cobrar sin perder al cliente."
+  },
+  {
+    "id": "contrato-clausulas",
+    "pagina": "contrato-prestacion-de-servicios-freelance-colombia",
+    "titulo": "¿Qué debe llevar tu contrato de prestación de servicios?",
+    "puntos": [
+      "Partes, objeto, entregables y fechas",
+      "Valor, anticipo y forma de pago",
+      "Qué pasa si piden más trabajo",
+      "Terminación, propiedad y confidencialidad"
+    ],
+    "descripcion": "Lista de cláusulas básicas para freelancers en Colombia. Guía informativa, no es asesoría legal."
+  },
+  {
+    "id": "tasa-ea-mensual",
+    "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
+    "titulo": "Tasa E.A. vs mensual: no se dividen entre 12",
+    "puntos": [
+      "De E.A. a mensual: (1 + E.A.)^(1/12) − 1",
+      "28% E.A. equivale a cerca de 2,08% mensual",
+      "2,1% mensual no es 25,2% anual: es cerca de 28,3% E.A.",
+      "Compara créditos siempre con la misma tasa"
+    ],
+    "descripcion": "Cómo convertir la tasa efectiva anual a mensual y al revés, con ejemplo en pesos."
   }
 ]
