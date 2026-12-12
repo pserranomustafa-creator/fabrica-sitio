@@ -934,5 +934,77 @@
    "Actualiza tu presupuesto con el neto"
   ],
   "descripcion": "Cómo saber qué porcentaje subió tu sueldo, con ejemplo en pesos."
+ },
+ {
+  "id": "inventario-stock-formula",
+  "pagina": "como-llevar-inventario-negocio-pequeno",
+  "titulo": "¿Cómo calcular el stock de tu negocio en Excel?",
+  "puntos": [
+   "Stock = inicial + compras − ventas",
+   "Anota cada movimiento el mismo día",
+   "Cuenta lo físico una vez al mes",
+   "Un código corto por producto"
+  ],
+  "descripcion": "Cómo llevar el inventario de un negocio pequeño en una hoja de cálculo."
+ },
+ {
+  "id": "inventario-minimo-reponer",
+  "pagina": "como-llevar-inventario-negocio-pequeno",
+  "titulo": "¿Cuándo reponer mercancía? El mínimo de inventario",
+  "puntos": [
+   "Vendes 2 al día, el proveedor tarda 5",
+   "Mínimo = 10 unidades + un colchón",
+   "Cuenta el transporte en el costo",
+   "Margen = (precio − costo) ÷ precio"
+  ],
+  "descripcion": "Cómo definir el mínimo para reponer inventario en un negocio pequeño."
+ },
+ {
+  "id": "presupuesto-50-30-20",
+  "pagina": "como-hacer-un-presupuesto-mensual",
+  "titulo": "Regla 50/30/20: ejemplo con $3.000.000",
+  "puntos": [
+   "Necesidades 50 % = $1.500.000",
+   "Gustos 30 % = $900.000",
+   "Ahorro o deudas 20 % = $600.000",
+   "Si hoy solo puedes 5 %, empieza con 5 %"
+  ],
+  "descripcion": "Cómo armar un presupuesto mensual paso a paso con la regla 50/30/20."
+ },
+ {
+  "id": "presupuesto-ingresos-variables",
+  "pagina": "como-hacer-un-presupuesto-mensual",
+  "titulo": "¿Ingresos que cambian? Cómo hacer tu presupuesto",
+  "puntos": [
+   "Usa el promedio de los últimos 3 meses",
+   "O el mes más bajo, si prefieres prudencia",
+   "Aparta primero el ahorro",
+   "Revisa lo gastado cada semana"
+  ],
+  "descripcion": "Presupuesto mensual cuando tus ingresos no son fijos."
+ },
+ {
+  "id": "cuenta-cobro-datos",
+  "pagina": "como-hacer-una-cuenta-de-cobro",
+  "titulo": "¿Qué datos lleva una cuenta de cobro en Colombia?",
+  "puntos": [
+   "Ciudad y fecha",
+   "Nombre y NIT o cédula de quien cobra y de quien paga",
+   "Valor en números y en letras",
+   "Concepto claro y forma de pago"
+  ],
+  "descripcion": "Qué debe llevar una cuenta de cobro, paso a paso."
+ },
+ {
+  "id": "cuenta-cobro-errores",
+  "pagina": "como-hacer-una-cuenta-de-cobro",
+  "titulo": "3 errores al hacer tu cuenta de cobro",
+  "puntos": [
+   "Concepto vago: describe el trabajo y las fechas",
+   "Olvidar la fecha o la cédula",
+   "No numerarlas ni llevar registro",
+   "Pregunta a un contador si debes facturar"
+  ],
+  "descripcion": "Errores comunes al hacer una cuenta de cobro y cómo evitarlos."
  }
 ]
