@@ -363,6 +363,8 @@ def pagina_producto(p):
         <div class="faq span-7">
           {faq_recibo}
           <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son {precio}{" COP" if pesos else ""} una sola vez y el archivo queda tuyo.</p></div>
+          <div class="faq__item"><h3>¿Qué hago con los datos de ejemplo?</h3><p>Los borras y escribes los tuyos en las celdas blancas. El resto de la hoja se calcula solo con lo que escribas.</p></div>
+          <div class="faq__item"><h3>¿Sirve en Google Sheets?</h3><p>Sí. Sube el archivo a tu Google Drive y ábrelo con Hojas de cálculo, o ábrelo directo en Excel.</p></div>
           <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
           <div class="faq__item"><h3>¿Esto es asesoría contable?</h3><p>No. Es una herramienta para organizarte; no reemplaza a un contador ni la facturación electrónica.</p></div>
         </div>
