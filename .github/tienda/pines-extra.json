@@ -1054,5 +1054,29 @@
    "Tu ganancia baja a $15.000"
   ],
   "descripcion": "Por qué la comisión se mira contra tu margen y no contra el precio. Ejemplo inventado en pesos."
+ },
+ {
+  "id": "interes-compuesto-diez-anos",
+  "pagina": "interes-simple-vs-compuesto-ejemplos-colombia",
+  "titulo": "Interés simple vs compuesto: $1.000.000 a 10 años",
+  "puntos": [
+   "Al 12 % anual, interés simple: $2.200.000",
+   "Interés compuesto: $3.105.848",
+   "Diferencia: $905.848",
+   "Ejemplo con cuentas, no es una oferta"
+  ],
+  "descripcion": "La diferencia entre interés simple y compuesto con ejemplos en pesos."
+ },
+ {
+  "id": "regla-del-72-duplicar",
+  "pagina": "interes-simple-vs-compuesto-ejemplos-colombia",
+  "titulo": "Regla del 72: ¿en cuántos años se duplica tu plata?",
+  "puntos": [
+   "Divide 72 entre la tasa anual",
+   "Con 12 %: 72 ÷ 12 = 6 años",
+   "Es una aproximación",
+   "Sirve también para deudas"
+  ],
+  "descripcion": "Cómo estimar rápido cuánto tarda en duplicarse una plata con interés compuesto."
  }
 ]

@@ -98,7 +98,7 @@ PRODUCTOS = [
         "h1": "Simulador de crédito en Excel, en pesos",
         "lead": "Escribes cuánto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cuánto ahorras si abonas extra.",
         "archivo": "prestamo-amortizacion-colombia.xlsx",
-        "palabras": ["tasa-efectiva", "credito", "prestamo", "amortizacion"],
+        "palabras": ["tasa-efectiva", "interes-simple", "credito", "prestamo", "amortizacion"],
         "hero": {"cols": ["Mes", "Cuota", "Intereses", "Saldo"], "filas": [
             ["1", "517.326", "180.876", "9.663.549"], ["2", "517.326", "174.790", "9.321.013"],
             ["3", "517.326", "168.600", "8.972.287"], ["4", "517.326", "162.289", "8.617.250"]],
