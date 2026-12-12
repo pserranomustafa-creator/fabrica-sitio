@@ -1078,5 +1078,29 @@
    "Sirve también para deudas"
   ],
   "descripcion": "Cómo estimar rápido cuánto tarda en duplicarse una plata con interés compuesto."
+ },
+ {
+  "id": "porcentaje-truco-diez",
+  "pagina": "como-sacar-un-porcentaje-de-una-cantidad",
+  "titulo": "Cómo sacar el 10 %, 5 % y 20 % de cualquier precio",
+  "puntos": [
+   "10 %: corre la coma un lugar",
+   "5 %: la mitad del 10 %",
+   "20 %: el doble del 10 %",
+   "El 10 % de $85.000 es $8.500"
+  ],
+  "descripcion": "Trucos para sacar porcentajes de cabeza, con ejemplos en pesos."
+ },
+ {
+  "id": "porcentaje-sumar-restar",
+  "pagina": "como-sacar-un-porcentaje-de-una-cantidad",
+  "titulo": "¿Sumar 20 % y restar 20 % te deja igual? No",
+  "puntos": [
+   "$100.000 + 20 % = $120.000",
+   "$120.000 − 20 % = $96.000",
+   "El segundo 20 % sale de una cantidad mayor",
+   "Para volver: divide entre 1,20"
+  ],
+  "descripcion": "El error común al sumar y restar el mismo porcentaje, con cuentas en pesos."
  }
 ]
