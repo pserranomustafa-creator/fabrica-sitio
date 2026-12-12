@@ -1006,5 +1006,29 @@
    "Pregunta a un contador si debes facturar"
   ],
   "descripcion": "Errores comunes al hacer una cuenta de cobro y cómo evitarlos."
+ },
+ {
+  "id": "descuento-precio-final",
+  "pagina": "como-calcular-descuento-porcentaje-precio-final",
+  "titulo": "¿Cuánto pagas con un descuento del 25 %? La cuenta",
+  "puntos": [
+   "Precio × (1 − 0,25) = precio × 0,75",
+   "$80.000 con 25 % → $60.000",
+   "Te ahorras $20.000",
+   "Dos descuentos seguidos no se suman"
+  ],
+  "descripcion": "Cómo calcular el precio final con descuento, con ejemplos en pesos."
+ },
+ {
+  "id": "descuento-cuanto-pierde-vendedor",
+  "pagina": "como-calcular-descuento-porcentaje-precio-final",
+  "titulo": "Si haces 20 % de descuento, ¿cuánto ganas de verdad?",
+  "puntos": [
+   "Precio $50.000, costo $30.000: ganas $20.000",
+   "Con 20 % de descuento ganas $10.000",
+   "La ganancia cae a la mitad",
+   "Revisa tu margen antes de la oferta"
+  ],
+  "descripcion": "Cuánto le cuesta a un negocio pequeño regalar un descuento, con ejemplo inventado en pesos."
  }
 ]
