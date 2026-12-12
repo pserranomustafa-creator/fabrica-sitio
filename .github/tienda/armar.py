@@ -32,7 +32,7 @@ PRODUCTOS = [
         "h1": "Presupuesto mensual en Excel, en pesos",
         "lead": "Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta.",
         "archivo": "presupuesto-mensual-colombia.xlsx",
-        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "cuatro-por-mil", "diciembre", "prima", "cesantias", "vacaciones"],
+        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "cuatro-por-mil", "diciembre", "prima", "cesantias", "vacaciones", "horas-extra"],
         "hero": {"cols": ["Categoría", "Planeado", "Real", "Diferencia"], "filas": [
             ["Vivienda", "1.200.000", "1.200.000", "0"], ["Mercado", "800.000", "865.400", "−65.400"],
             ["Transporte", "300.000", "241.000", "59.000"], ["Servicios", "260.000", "248.900", "11.100"]],

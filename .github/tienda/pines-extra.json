@@ -766,5 +766,29 @@
    "Cómo se termina el contrato"
   ],
   "descripcion": "Guía con las partes de un contrato de prestación de servicios para freelancers en Colombia."
+ },
+ {
+  "id": "horas-extra-porcentajes",
+  "pagina": "como-calcular-horas-extra-y-recargos-colombia",
+  "titulo": "¿Cuánto te pagan la hora extra en Colombia? Porcentajes",
+  "puntos": [
+   "Extra diurna: +25 %",
+   "Recargo nocturno: +35 %",
+   "Extra nocturna: +75 %",
+   "Domingo o festivo: +90 % desde julio de 2026"
+  ],
+  "descripcion": "Guía con los porcentajes de horas extra y recargos en Colombia y un ejemplo en pesos."
+ },
+ {
+  "id": "horas-extra-valor-hora",
+  "pagina": "como-calcular-horas-extra-y-recargos-colombia",
+  "titulo": "Cómo sacar el valor de tu hora de trabajo (jornada de 42 horas)",
+  "puntos": [
+   "Valor de la hora = sueldo ÷ 210",
+   "$2.000.000 ÷ 210 = $9.524",
+   "Extra diurna: $11.905",
+   "Extra nocturna: $16.667"
+  ],
+  "descripcion": "Cómo calcular el valor de la hora y de las horas extra con la jornada de 42 horas, con ejemplo."
  }
 ]
