@@ -166,5 +166,41 @@
    "Gratis, sin registrarte"
   ],
   "descripcion": "Calcula cuántos días de vacaciones llevas y cuánto te pagan por ellos en Colombia. Calculadora gratis en pesos con la fórmula."
+ },
+ {
+  "id": "margen-vs-markup",
+  "pagina": "como-calcular-precio-de-venta-y-margen",
+  "titulo": "Margen vs markup: el error que te hace perder plata",
+  "puntos": [
+   "Un 40% sobre el costo no es 40% de ganancia",
+   "Con costo de $13.500 el precio correcto cambia",
+   "Fórmula paso a paso con ejemplo en pesos",
+   "Gratis, sin registrarte"
+  ],
+  "descripcion": "Aprende a calcular el precio de venta y la diferencia entre margen y markup, con ejemplos en pesos colombianos y el punto de equilibrio."
+ },
+ {
+  "id": "fondo-emergencia-meses",
+  "pagina": "como-armar-fondo-de-emergencia-colombia",
+  "titulo": "¿Cuántos meses de gastos debe tener tu fondo de emergencia?",
+  "puntos": [
+   "Empleado: 3 meses de gastos fijos",
+   "Independiente: 6 meses",
+   "Empieza con solo 1 mes si es mucho",
+   "Ejemplo en pesos colombianos"
+  ],
+  "descripcion": "Cómo armar un fondo de emergencia en Colombia: cuánto ahorrar, qué meta fijar y dónde guardarlo. Ejemplo con cifras en pesos."
+ },
+ {
+  "id": "seguridad-social-independiente",
+  "pagina": "seguridad-social-independientes-colombia",
+  "titulo": "¿Cuánto paga un independiente de seguridad social? (ejemplo)",
+  "puntos": [
+   "Base: 40% de tus ingresos del mes",
+   "Salud 12,5% y pensión 16% del IBC",
+   "ARL según el riesgo de tu trabajo",
+   "Cómo meterlo en tu tarifa"
+  ],
+  "descripcion": "Cuánto pagar de salud, pensión y ARL siendo independiente en Colombia, con un ejemplo en pesos y cómo incluirlo en tu tarifa."
  }
 ]
