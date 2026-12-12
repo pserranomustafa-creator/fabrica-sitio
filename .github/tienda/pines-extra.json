@@ -406,5 +406,77 @@
       "Avalancha: la de mayor interés primero"
     ],
     "descripcion": "Los dos métodos para salir de deudas explicados con un ejemplo en pesos colombianos. Cifras de ejemplo."
+  },
+  {
+    "id": "hormiga-230000",
+    "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
+    "titulo": "Gastos hormiga: ¿cuánto se te va al mes sin darte cuenta?",
+    "puntos": [
+      "Tinto, snack, domicilio y suscripciones",
+      "Ejemplo: $230.000 al mes",
+      "Son unos $2.760.000 al año",
+      "Anótalos 30 días y recorta uno o dos"
+    ],
+    "descripcion": "Qué son los gastos hormiga y cómo controlarlos en 4 pasos, con un ejemplo en pesos colombianos. Cifras de ejemplo."
+  },
+  {
+    "id": "hormiga-4-pasos",
+    "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
+    "titulo": "4 pasos para controlar los gastos hormiga",
+    "puntos": [
+      "1. Anota todo durante 30 días",
+      "2. Sepáralos por tipo",
+      "3. Recorta uno o dos, no todos",
+      "4. Mueve ese ahorro el día de pago"
+    ],
+    "descripcion": "Un método sencillo para controlar las compras pequeñas que se te van de las manos, con ideas que sí funcionan."
+  },
+  {
+    "id": "flujo-ganancia-no-es-caja",
+    "pagina": "flujo-de-caja-negocio-pequeno",
+    "titulo": "Vendes bien y te quedas sin plata: el flujo de caja",
+    "puntos": [
+      "Ganancia no es lo mismo que caja",
+      "Anota la plata cuando llega, no cuando vendes",
+      "Saldo final = inicial + entradas − salidas",
+      "Si sale negativo, lo sabes con tiempo"
+    ],
+    "descripcion": "Cómo hacer el flujo de caja de un negocio pequeño paso a paso, con un ejemplo en pesos (cifras inventadas para explicar)."
+  },
+  {
+    "id": "flujo-mes-en-rojo",
+    "pagina": "flujo-de-caja-negocio-pequeno",
+    "titulo": "¿Cómo saber si el próximo mes te falta plata?",
+    "puntos": [
+      "Saldo inicial del mes",
+      "Entradas cobradas y salidas",
+      "El saldo final es el inicial del siguiente",
+      "Cobra antes, compra menos o paga después"
+    ],
+    "descripcion": "Una tabla simple de flujo de caja para ver con tiempo si un mes se va a quedar en rojo. Ejemplo con cifras inventadas."
+  },
+  {
+    "id": "separar-sueldo-fijo",
+    "pagina": "como-separar-finanzas-personales-y-del-negocio",
+    "titulo": "Págate un sueldo fijo desde tu negocio",
+    "puntos": [
+      "No saques plata cada vez que la necesites",
+      "Define un valor fijo al mes",
+      "Lo demás se queda en el negocio",
+      "Si no alcanza, sube precios o baja costos"
+    ],
+    "descripcion": "Cómo separar las finanzas personales de las del negocio en Colombia, con un ejemplo del mes (cifras de ejemplo)."
+  },
+  {
+    "id": "separar-cuentas",
+    "pagina": "como-separar-finanzas-personales-y-del-negocio",
+    "titulo": "¿Mezclas la plata de la casa con la del negocio?",
+    "puntos": [
+      "Usa una cuenta solo para el negocio",
+      "Basta una cuenta de ahorros adicional",
+      "Anota cada ingreso y gasto el mismo día",
+      "Revisa una vez al mes"
+    ],
+    "descripcion": "5 pasos para ordenar tus finanzas si vendes o trabajas por tu cuenta, sin necesidad de cuenta empresarial."
   }
 ]
