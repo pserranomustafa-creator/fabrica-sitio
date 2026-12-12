@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from armar import PRODUCTOS  # noqa: E402
+from armar import PRODUCTOS, precio_txt  # noqa: E402
 
 BASE = "https://pserranomustafa-creator.github.io/fabrica-sitio/"
 W, H = 1000, 1500
@@ -94,7 +94,7 @@ def marca(d):
 def pin_producto(p, hoja, ruta, n=1):
     im = Image.new("RGB", (W, H), FONDO)
     d = ImageDraw.Draw(im)
-    pildora(d, f"Plantilla de Excel · USD {p['precio']}")
+    pildora(d, f"Plantilla de Excel · {precio_txt(p)}")
     titulo = p["h1"] if n == 1 else (hoja[0] if "Excel" in hoja[0] else hoja[0] + " en Excel")
     y = texto(d, (70, 190), titulo, fuente(80, True), TINTA, 860, 1.12)
     y = texto(d, (70, y + 28), hoja[1], fuente(38), GRIS, 840, 1.35)
@@ -182,7 +182,7 @@ def main():
             ruta = RAIZ / "pines" / nombre
             if not ruta.exists():
                 pin_producto(p, hoja, ruta, n)
-            titulo = f"{hoja[0]} – {p['nombre']} (USD {p['precio']})"
+            titulo = f"{hoja[0]} – {p['nombre']} ({precio_txt(p)})"
             items.append((titulo, BASE + p["slug"] + "/", f"{hoja[1]} {p['descripcion']}", nombre))
     for carpeta, titulo, desc in guias():
         nombre = f"guia-{carpeta}.png"
@@ -212,7 +212,7 @@ def main():
             ruta = RAIZ / "pines" / nombre
             if not ruta.exists():
                 prod = next((p for p in PRODUCTOS if p["slug"] == e["pagina"].strip("/")), None)
-                etiqueta = f"PLANTILLA DE EXCEL · USD {prod['precio']}" if prod else "GUÍA GRATIS · COLOMBIA"
+                etiqueta = f"PLANTILLA DE EXCEL · {precio_txt(prod)}" if prod else "GUÍA GRATIS · COLOMBIA"
                 pin_guia_b(e["titulo"], e["puntos"][:4], ruta, etiqueta)
             items.append((e["titulo"][:100], BASE + e["pagina"].strip("/") + "/", e.get("descripcion", e["titulo"]), nombre))
 
