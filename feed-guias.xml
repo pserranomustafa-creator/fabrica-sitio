@@ -33,7 +33,7 @@
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-como-calcular-cesantias-e-intereses-colombia.png" medium="image" type="image/png"/>
   </item>
   <item>
-    <title>Cómo calcular la prima de servicios en Colombia</title>
+    <title>Cómo calcular la prima de servicios en Colombia (con calculadora)</title>
     <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-la-prima-de-servicios-colombia/</link>
     <guid isPermaLink="false">guia-como-calcular-la-prima-de-servicios-colombia.png</guid>
     <pubDate>Fri, 11 Dec 2026 12:15:00 +0000</pubDate>
@@ -249,7 +249,7 @@
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-como-armar-fondo-de-emergencia-colombia-b.png" medium="image" type="image/png"/>
   </item>
   <item>
-    <title>Cómo calcular las cesantías y sus intereses en Colombia: las fórmulas, ejemplo en pesos, fechas impo</title>
+    <title>Cómo calcular las cesantías y sus intereses en Colombia: calcula tus cesantías y sus intereses, las </title>
     <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-cesantias-e-intereses-colombia/</link>
     <guid isPermaLink="false">guia-como-calcular-cesantias-e-intereses-colombia-b.png</guid>
     <pubDate>Fri, 11 Dec 2026 12:39:00 +0000</pubDate>
@@ -258,7 +258,7 @@
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-como-calcular-cesantias-e-intereses-colombia-b.png" medium="image" type="image/png"/>
   </item>
   <item>
-    <title>Cómo calcular la prima de servicios en Colombia: la fórmula, ejemplo en pesos, si tu sueldo cambia o</title>
+    <title>Cómo calcular la prima de servicios en Colombia (con calculadora): calcula tu prima, la fórmula, eje</title>
     <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-la-prima-de-servicios-colombia/</link>
     <guid isPermaLink="false">guia-como-calcular-la-prima-de-servicios-colombia-b.png</guid>
     <pubDate>Fri, 11 Dec 2026 12:40:00 +0000</pubDate>
@@ -285,7 +285,7 @@
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-como-calcular-punto-de-equilibrio-negocio-b.png" medium="image" type="image/png"/>
   </item>
   <item>
-    <title>Cómo calcular las vacaciones en Colombia: la fórmula, ejemplo en pesos, ¿se pueden pagar en dinero?</title>
+    <title>Cómo calcular las vacaciones en Colombia: calcula tus vacaciones, la fórmula, ejemplo en pesos</title>
     <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-vacaciones-colombia/</link>
     <guid isPermaLink="false">guia-como-calcular-vacaciones-colombia-b.png</guid>
     <pubDate>Fri, 11 Dec 2026 12:43:00 +0000</pubDate>
@@ -445,6 +445,33 @@
     <description>Qué es la tasa efectiva anual (E.A.) y la tasa mensual, cómo pasar de una a otra con un ejemplo en pesos y cuánto pagas de intereses en una tarjeta de crédito.</description>
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-tasa-efectiva-anual-vs-mensual-colombia-b.png" type="image/png" length="58079"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-tasa-efectiva-anual-vs-mensual-colombia-b.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Calculadora gratis de la prima de diciembre (Colombia)</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-la-prima-de-servicios-colombia/</link>
+    <guid isPermaLink="false">extra-calculadora-prima.png</guid>
+    <pubDate>Fri, 11 Dec 2026 13:12:00 +0000</pubDate>
+    <description>Calcula tu prima de servicios en Colombia: salario × días trabajados ÷ 360. Calculadora gratis en pesos, con la fórmula y un ejemplo.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-calculadora-prima.png" type="image/png" length="67760"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-calculadora-prima.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Calculadora gratis de cesantías e intereses (Colombia)</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-cesantias-e-intereses-colombia/</link>
+    <guid isPermaLink="false">extra-calculadora-cesantias.png</guid>
+    <pubDate>Fri, 11 Dec 2026 13:13:00 +0000</pubDate>
+    <description>Calcula tus cesantías y los intereses sobre cesantías en Colombia con tu salario y los días trabajados. Calculadora gratis con la fórmula explicada.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-calculadora-cesantias.png" type="image/png" length="66936"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-calculadora-cesantias.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Calculadora gratis de vacaciones (Colombia)</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-vacaciones-colombia/</link>
+    <guid isPermaLink="false">extra-calculadora-vacaciones.png</guid>
+    <pubDate>Fri, 11 Dec 2026 13:14:00 +0000</pubDate>
+    <description>Calcula cuántos días de vacaciones llevas y cuánto te pagan por ellos en Colombia. Calculadora gratis en pesos con la fórmula.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-calculadora-vacaciones.png" type="image/png" length="63803"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-calculadora-vacaciones.png" medium="image" type="image/png"/>
   </item>
 </channel>
 </rss>

@@ -130,5 +130,41 @@
    "Compara dos ofertas de crédito"
   ],
   "descripcion": "Plantilla en Excel con abonos extra y comparador de dos créditos, en pesos colombianos. Mira cuánto interés ahorras antes de decidir. USD 6, pago único."
+ },
+ {
+  "id": "calculadora-prima",
+  "pagina": "como-calcular-la-prima-de-servicios-colombia",
+  "titulo": "Calculadora gratis de la prima de diciembre (Colombia)",
+  "puntos": [
+   "Pones tu salario y los días trabajados",
+   "Te da la prima en pesos al instante",
+   "Se paga a más tardar el 20 de diciembre",
+   "Gratis, sin registrarte"
+  ],
+  "descripcion": "Calcula tu prima de servicios en Colombia: salario × días trabajados ÷ 360. Calculadora gratis en pesos, con la fórmula y un ejemplo."
+ },
+ {
+  "id": "calculadora-cesantias",
+  "pagina": "como-calcular-cesantias-e-intereses-colombia",
+  "titulo": "Calculadora gratis de cesantías e intereses (Colombia)",
+  "puntos": [
+   "Tus cesantías del año en pesos",
+   "Los intereses del 12% que te pagan a ti",
+   "Para año completo o días sueltos",
+   "Gratis, sin registrarte"
+  ],
+  "descripcion": "Calcula tus cesantías y los intereses sobre cesantías en Colombia con tu salario y los días trabajados. Calculadora gratis con la fórmula explicada."
+ },
+ {
+  "id": "calculadora-vacaciones",
+  "pagina": "como-calcular-vacaciones-colombia",
+  "titulo": "Calculadora gratis de vacaciones (Colombia)",
+  "puntos": [
+   "Cuántos días de vacaciones llevas",
+   "Cuánto te pagan por esos días",
+   "15 días hábiles por año trabajado",
+   "Gratis, sin registrarte"
+  ],
+  "descripcion": "Calcula cuántos días de vacaciones llevas y cuánto te pagan por ellos en Colombia. Calculadora gratis en pesos con la fórmula."
  }
 ]

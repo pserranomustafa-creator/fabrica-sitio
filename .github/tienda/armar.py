@@ -33,7 +33,7 @@ PRODUCTOS = [
         "h1": "Presupuesto mensual en Excel, en pesos",
         "lead": "Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta.",
         "archivo": "presupuesto-mensual-colombia.xlsx",
-        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "diciembre"],
+        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "diciembre", "prima", "cesantias", "vacaciones"],
         "hero": {"cols": ["Categoría", "Planeado", "Real", "Diferencia"], "filas": [
             ["Vivienda", "1.200.000", "1.200.000", "0"], ["Mercado", "800.000", "865.400", "−65.400"],
             ["Transporte", "300.000", "241.000", "59.000"], ["Servicios", "260.000", "248.900", "11.100"]],
@@ -77,7 +77,7 @@ PRODUCTOS = [
         "h1": "Kit de cobro en Excel para freelancers",
         "lead": "Llevas tus cuentas de cobro con su fecha límite y días de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.",
         "archivo": "kit-cobro-freelancers.xlsx",
-        "palabras": ["cobro", "cotizacion", "cobrar", "freelance", "contrato", "recordatorio", "seguridad-social", "prima", "cesantias", "vacaciones", "factura"],
+        "palabras": ["cobro", "cotizacion", "cobrar", "freelance", "contrato", "recordatorio", "seguridad-social", "factura"],
         "hero": {"cols": ["Cliente", "Valor", "Fecha límite", "Atraso"], "filas": [
             ["Agencia Norte", "1.800.000", "29 nov", "12 días"], ["Café La Loma", "450.000", "15 dic", "0"],
             ["Tienda Sol", "920.000", "7 dic", "4 días"], ["Estudio Ocre", "1.250.000", "20 dic", "0"]],
