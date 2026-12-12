@@ -70,5 +70,41 @@
    "Cotizador listo para el cliente"
   ],
   "descripcion": "Kit en Excel para freelancers en Colombia: calcula tu tarifa por hora, arma cotizaciones y lleva tus cuentas de cobro con días de atraso. USD 9, pago único."
+ },
+ {
+  "id": "presupuesto-mensual-e",
+  "pagina": "presupuesto-mensual",
+  "titulo": "¿Cuánto ahorras al mes? Meta de ahorro con fecha en Excel",
+  "puntos": [
+   "Pones tu meta y cuánto ahorras por mes",
+   "Te dice en cuántos meses llegas",
+   "Presupuesto con 10 categorías",
+   "Hoja de deudas con interés"
+  ],
+  "descripcion": "Plantilla de presupuesto mensual en Excel, en pesos colombianos: planeado vs real por categoría, deudas y meta de ahorro con fecha. USD 7, pago único."
+ },
+ {
+  "id": "inventario-ventas-e",
+  "pagina": "inventario-ventas",
+  "titulo": "¿Qué te toca reponer? Inventario en Excel para tu emprendimiento",
+  "puntos": [
+   "Stock de hasta 200 productos",
+   "Pones el mínimo de cada uno",
+   "Marca REPONER cuando llega al mínimo",
+   "Resumen de ventas y ganancia"
+  ],
+  "descripcion": "Plantilla de inventario y ventas en Excel para negocios pequeños: la hoja marca qué reponer y muestra la ganancia bruta del mes. USD 8, pago único."
+ },
+ {
+  "id": "kit-freelancers-e",
+  "pagina": "kit-freelancers",
+  "titulo": "¿Quién te debe plata? Cuentas de cobro con días de atraso en Excel",
+  "puntos": [
+   "Lista de clientes y valores pendientes",
+   "Días de atraso calculados",
+   "Ingresos y gastos con apartado para impuestos",
+   "Cotizador por horas"
+  ],
+  "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y tarifa por hora. USD 9, pago único."
  }
 ]
