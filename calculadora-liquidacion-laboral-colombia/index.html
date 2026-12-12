@@ -79,13 +79,12 @@
         <article class="guia__cuerpo span-7">
 <!-- guia:inicio -->
 <h1>Calculadora de liquidación laboral en Colombia</h1>
-<p>Cuando termina un contrato laboral, el empleador te paga lo que te debe hasta ese día: la prima, las cesantías y sus intereses, las vacaciones que no tomaste y los días de salario que falten. Pon tus datos y ves cada parte en pesos.</p>
-<h2>Calcula tu liquidación</h2>
+<p>Pon tus datos y ves en pesos la prima, las cesantías, sus intereses, las vacaciones y el salario pendiente.</p>
 <form id="calc">
 <label>Salario mensual en pesos<input name="s" type="number" min="1" inputmode="numeric" required></label>
-<label>Auxilio de transporte mensual en pesos (escribe 0 si no te lo pagan)<input name="a" type="number" min="0" value="0" inputmode="numeric" required></label>
-<label>Días trabajados este año, desde el 1 de enero o desde que entraste (máximo 360)<input name="da" type="number" min="0" max="360" required></label>
-<label>Días trabajados este semestre, desde el 1 de enero o el 1 de julio (máximo 180)<input name="ds" type="number" min="0" max="180" required></label>
+<label>Auxilio de transporte mensual (0 si no te lo pagan)<input name="a" type="number" min="0" value="0" inputmode="numeric" required></label>
+<label>Días trabajados este año (máximo 360)<input name="da" type="number" min="0" max="360" required></label>
+<label>Días trabajados este semestre (máximo 180)<input name="ds" type="number" min="0" max="180" required></label>
 <label>Días trabajados sin tomar vacaciones<input name="dv" type="number" min="0" value="0" required></label>
 <label>Días de salario que todavía no te pagan<input name="dp" type="number" min="0" max="30" value="0" required></label>
 <button type="submit">Calcular mi liquidación</button>
