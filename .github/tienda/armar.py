@@ -258,17 +258,32 @@ def hoja(cols, filas, tabs, activa, total=None, mini=False, archivo=None):
             f'<div class="hoja__grid hoja__grid--{n}">{celdas}</div><div class="hoja__tabs">{pest}</div></div>')
 
 
+def en_pesos(p):
+    """El producto se cobra primero en pesos con Hotmart (aprobado y encendido)."""
+    return bool(HOTMART_ACTIVO and p.get("hotmart"))
+
+
+def precio_txt(p):
+    return f'${p["precio_cop"]}' if en_pesos(p) else f'USD {p["precio"]}'
+
+
 def hotmart_linea(p):
-    if not (HOTMART_ACTIVO and p.get("hotmart")):
+    if not en_pesos(p):
         return ""
-    return (f'\n          <p class="muted">¿Prefieres pagar en pesos? <a href="{p["hotmart"]}">Paga ${p["precio_cop"]} COP con Hotmart</a>; '
-            'Hotmart te manda el archivo a tu correo.</p>')
+    return (f'\n          <p class="muted">¿Pagas desde fuera de Colombia? <a href="{PAYPAL.format(precio=p["precio"])}">Paga USD {p["precio"]} con PayPal</a> '
+            'y luego baja el archivo en <a href="descarga/">la página de descarga</a>.</p>')
 
 
 def pagina_producto(p):
     pre = "../"
-    pago = PAYPAL.format(precio=p["precio"])
-    comprar = f'Comprar por USD {p["precio"]} con PayPal'
+    pesos = en_pesos(p)
+    if pesos:
+        pago = p["hotmart"]
+        comprar = f'Comprar por ${p["precio_cop"]} con Hotmart'
+    else:
+        pago = PAYPAL.format(precio=p["precio"])
+        comprar = f'Comprar por USD {p["precio"]} con PayPal'
+    precio = precio_txt(p)
     h = p["hero"]
     tarjetas = ""
     for titulo, texto, cols, filas, pest in p["hojas"]:
@@ -279,20 +294,36 @@ def pagina_producto(p):
           <div class="panel" role="img" aria-label="{e(titulo)}: {e(", ".join(cols))}">{hoja(cols, filas, [pest], pest, mini=True)}</div>
         </article>'''
     otros = [o for o in PRODUCTOS if o["slug"] != p["slug"]]
+    if pesos:
+        paso1 = (f'''<article class="card card--row span-4"><span class="step-num">1</span><h3>Paga en pesos con Hotmart</h3>
+          <p>El botón abre el pago de Hotmart con ${p["precio_cop"]} COP. Con tarjeta de crédito también puedes pagar en cuotas.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><b>${p["precio_cop"]} COP</b></div></div></article>''')
+        paso2 = ('''<article class="card card--row span-4"><span class="step-num">2</span><h3>Recibe el archivo en tu correo</h3>
+          <p>Hotmart te manda el acceso al correo que pongas al pagar. Ahí descargas el archivo .xlsx.</p>''')
+        faq_recibo = ('<div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Pagas en Hotmart y te llega el acceso a tu correo. '
+                      'Si pagaste con PayPal desde fuera de Colombia, lo bajas en <a href="descarga/">la página de descarga</a>.</p></div>')
+    else:
+        paso1 = (f'''<article class="card card--row span-4"><span class="step-num">1</span><h3>Paga con PayPal</h3>
+          <p>El botón abre PayPal con USD {p["precio"]} ya puestos. PayPal cobra y te manda el recibo.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="{pre}assets/icons/paypal.svg" alt="" width="48" height="56"><b>USD {p["precio"]}</b></div></div></article>''')
+        paso2 = ('''<article class="card card--row span-4"><span class="step-num">2</span><h3>Abre la página de descarga</h3>
+          <p>Vuelves aquí y pulsas “Ya pagué”. No hay que crear cuenta ni esperar un correo.</p>''')
+        faq_recibo = ('<div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Pagas en PayPal, vuelves a esta página y pulsas “Ya pagué”. '
+                      'Ahí descargas el archivo .xlsx al momento.</p></div>')
     cuerpo = f'''<main id="top">
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-5">
-          <p class="hero-notice">USD {p["precio"]} · pago único · descarga al momento</p>
+          <p class="hero-notice">{precio}{" COP · pago único · el archivo llega a tu correo" if pesos else " · pago único · descarga al momento"}</p>
           <h1 id="hero-h">{e(p["h1"])}</h1>
           <p class="t-lead">{e(p["lead"])}</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="{pago}">{e(comprar)}{FLECHA}</a>
-            <a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>
+            {"" if pesos else '<a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>'}
           </div>{hotmart_linea(p)}
           <dl class="hero-facts">
-            <div><dt>Precio</dt><dd>USD {p["precio"]}</dd></div>
+            <div><dt>Precio</dt><dd>{precio}{" COP" if pesos else ""}</dd></div>
             <div><dt>Archivo</dt><dd>.xlsx</dd></div>
             <div><dt>Abre en</dt><dd>Excel y Google Sheets</dd></div>
           </dl>
@@ -316,11 +347,8 @@ def pagina_producto(p):
     <div class="wrap">
       <div class="section-head"><h2 id="compra-h">Tu plantilla en 3 pasos. <span class="muted">Tarda unos dos minutos.</span></h2></div>
       <div class="grid">
-        <article class="card card--row span-4"><span class="step-num">1</span><h3>Paga con PayPal</h3>
-          <p>El botón abre PayPal con USD {p["precio"]} ya puestos. PayPal cobra y te manda el recibo.</p>
-          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="{pre}assets/icons/paypal.svg" alt="" width="48" height="56"><b>USD {p["precio"]}</b></div></div></article>
-        <article class="card card--row span-4"><span class="step-num">2</span><h3>Abre la página de descarga</h3>
-          <p>Vuelves aquí y pulsas “Ya pagué”. No hay que crear cuenta ni esperar un correo.</p>
+        {paso1}
+        {paso2}
           <div class="panel"><div class="descarga-mini" aria-hidden="true"><img src="{pre}assets/icons/xlsx.svg" alt="" width="32" height="32"><span>{e(p["archivo"])}</span><i class="chip">Descargar</i></div></div></article>
         <article class="card card--row span-4"><span class="step-num">3</span><h3>Úsala en Excel o Google Sheets</h3>
           <p>Abres el archivo, escribes tus datos y los totales se calculan solos, también en el celular.</p>
@@ -334,24 +362,28 @@ def pagina_producto(p):
       <div class="section-head"><h2 id="preguntas-h">Preguntas sobre esta plantilla</h2></div>
       <div class="grid grid--top">
         <div class="faq span-7">
-          <div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Pagas en PayPal, vuelves a esta página y pulsas “Ya pagué”. Ahí descargas el archivo .xlsx al momento.</p></div>
-          <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son USD {p["precio"]} una sola vez y el archivo queda tuyo.</p></div>
+          {faq_recibo}
+          <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son {precio}{" COP" if pesos else ""} una sola vez y el archivo queda tuyo.</p></div>
           <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
           <div class="faq__item"><h3>¿Esto es asesoría contable?</h3><p>No. Es una herramienta para organizarte; no reemplaza a un contador ni la facturación electrónica.</p></div>
         </div>
         <div class="span-5 start-8 stack-4 otros">
           <p class="t-label muted">Otras plantillas</p>
-          {"".join(f'<a class="card otros__item" href="{pre}{o["slug"]}/"><span class="t-card">{e(o["nombre"])}</span><span class="muted">USD {o["precio"]}</span></a>' for o in otros)}
+          {"".join(f'<a class="card otros__item" href="{pre}{o["slug"]}/"><span class="t-card">{e(o["nombre"])}</span><span class="muted">{precio_txt(o)}</span></a>' for o in otros)}
         </div>
       </div>
     </div>
   </section>
 </main>
 '''
-    texto = cabeza(p["titulo"], p["descripcion"], f'{BASE}{p["slug"]}/', pre)
+    usd = f'USD {p["precio"]}'
+    titulo = p["titulo"].replace(usd, precio) if pesos else p["titulo"]
+    desc = p["descripcion"].replace(usd, f'{precio} COP') if pesos else p["descripcion"]
+    texto = cabeza(titulo, desc, f'{BASE}{p["slug"]}/', pre)
     texto += f'<!-- deal: igual que la portada (hero split en las páginas de producto) -->\n'
     texto += menu(pre, comprar, pago) + cuerpo
-    texto += pie(pre, f'{p["nombre"]} por USD {p["precio"]}', "Pago único con PayPal y descarga al momento.", comprar, pago)
+    linea = "Pago único en pesos con Hotmart; el archivo llega a tu correo." if pesos else "Pago único con PayPal y descarga al momento."
+    texto += pie(pre, f'{p["nombre"]} por {precio}', linea, comprar, pago)
     (RAIZ / p["slug"]).mkdir(exist_ok=True)
     (RAIZ / p["slug"] / "index.html").write_text(texto, encoding="utf-8")
 
@@ -401,7 +433,7 @@ def pagina_guia(carpeta: Path):
           <p class="t-label muted">Plantilla en Excel</p>
           <p class="t-card">{e(p["nombre"])}</p>
           <p>{e(p["lead"])}</p>
-          <p class="guia__precio">USD {p["precio"]} <span class="muted">pago único</span></p>
+          <p class="guia__precio">{precio_txt(p)} <span class="muted">{"COP, " if en_pesos(p) else ""}pago único</span></p>
           <a class="link" href="{pre}{p["slug"]}/">Ver la plantilla</a>
           <div class="panel" role="img" aria-label="Vista de la plantilla {e(p["nombre"])}">{hoja(p["hojas"][0][2], p["hojas"][0][3], [p["hojas"][0][4]], p["hojas"][0][4], mini=True)}</div>
         </aside>'''
@@ -427,7 +459,7 @@ def pagina_guia(carpeta: Path):
     if es_descarga:
         cierre = ("Tu archivo está arriba", "Escribe en las celdas blancas; los totales se calculan solos.")
     else:
-        cierre = (f'{p["nombre"]} por USD {p["precio"]}', "Pago único con PayPal y descarga al momento.")
+        cierre = (f'{p["nombre"]} por {precio_txt(p)}', "Pago único en pesos con Hotmart; el archivo llega a tu correo." if en_pesos(p) else "Pago único con PayPal y descarga al momento.")
     pie_html = pie(pre, cierre[0], cierre[1], boton[0], boton[1])
     texto += pie_html.replace("</body>", extra + "</body>")
     archivo.write_text(texto, encoding="utf-8")
