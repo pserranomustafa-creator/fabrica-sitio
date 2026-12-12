@@ -19,8 +19,7 @@ PAYPAL = "https://paypal.me/empresa707/{precio}USD"
 # Hotmart (pago en pesos). Se enciende cuando Hotmart aprueba los productos:
 # el agente prueba https://pay.hotmart.com/<codigo> y, si ya no lleva a /error, pone True.
 # Encendido el 2026-12-11 (presupuesto, inventario y freelancers aprobados).
-# Simulador de crédito (ID 9232320): en revisión. Cuando https://pay.hotmart.com/Y108920787A
-# ya no lleve a /error, agrega a su producto: "hotmart": "https://pay.hotmart.com/Y108920787A", "precio_cop": "23.900".
+# Simulador de crédito (ID 9232320): aprobado y encendido el 2026-12-11.
 HOTMART_ACTIVO = True
 MARCA_GUIA = "<!-- kit-practico:guia -->"
 FLECHA = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
@@ -93,7 +92,7 @@ PRODUCTOS = [
         "cifra": "100 cuentas de cobro",
     },
     {
-        "slug": "prestamo-amortizacion", "precio": 6, "nombre": "Simulador de crédito y tabla de amortización en Excel",
+        "slug": "prestamo-amortizacion", "hotmart": "https://pay.hotmart.com/Y108920787A", "precio_cop": "23.900", "precio": 6, "nombre": "Simulador de crédito y tabla de amortización en Excel",
         "titulo": "Simulador de crédito y tabla de amortización en Excel (Colombia, pesos) – USD 6",
         "descripcion": "Plantilla en Excel para calcular la cuota, los intereses y la tabla de amortización de un crédito en pesos colombianos, con abonos extra y comparador de dos ofertas. USD 6.",
         "h1": "Simulador de crédito en Excel, en pesos",
