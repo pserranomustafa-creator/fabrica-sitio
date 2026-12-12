@@ -622,5 +622,77 @@
    "Si termina el contrato, las pendientes se pagan en dinero"
   ],
   "descripcion": "Cuántos días de vacaciones llevas y cuándo se pueden pagar en dinero en Colombia."
+ },
+ {
+  "id": "fondo-emergencia-meta",
+  "pagina": "como-armar-fondo-de-emergencia-colombia",
+  "titulo": "¿Cuánto debe tener tu fondo de emergencia? Meta y ejemplo",
+  "puntos": [
+   "Empleado con sueldo fijo: 3 meses de gastos fijos",
+   "Independiente o ingresos variables: 6 meses",
+   "Con gastos de $2.000.000, la meta de 3 meses es $6.000.000",
+   "Ahorrando $250.000 al mes llegas en 24 meses (ejemplo)"
+  ],
+  "descripcion": "Cuánto ahorrar para un fondo de emergencia en Colombia, con ejemplo en pesos."
+ },
+ {
+  "id": "fondo-emergencia-donde",
+  "pagina": "como-armar-fondo-de-emergencia-colombia",
+  "titulo": "¿Dónde guardar el fondo de emergencia? 3 reglas",
+  "puntos": [
+   "Que puedas sacarlo en pocos días sin perder plata",
+   "Que sea seguro: entidad vigilada por la Superfinanciera",
+   "Que no sea tu cuenta del día a día",
+   "Si 24 meses es mucho, empieza con 1 mes de gastos"
+  ],
+  "descripcion": "Dónde guardar tu fondo de emergencia en Colombia y cómo empezar con poco."
+ },
+ {
+  "id": "seguridad-social-ibc",
+  "pagina": "seguridad-social-independientes-colombia",
+  "titulo": "Seguridad social de independientes: cómo se calcula el IBC",
+  "puntos": [
+   "El IBC es en general el 40% de tus ingresos del mes",
+   "Nunca menos de un salario mínimo",
+   "Salud 12,5% y pensión 16% del IBC; ARL aparte",
+   "Ejemplo: ingresos de $6.000.000, pagas cerca de $696.500"
+  ],
+  "descripcion": "Cómo calcular salud, pensión y ARL siendo independiente en Colombia, con ejemplo."
+ },
+ {
+  "id": "seguridad-social-tarifa",
+  "pagina": "seguridad-social-independientes-colombia",
+  "titulo": "Freelance en Colombia: mete la seguridad social en tu tarifa",
+  "puntos": [
+   "Tú pagas salud, pensión y ARL por tu cuenta",
+   "No tienes prima, cesantías ni vacaciones pagadas",
+   "Súmalo a lo que necesitas ganar al mes",
+   "Guarda los comprobantes: muchos clientes los piden"
+  ],
+  "descripcion": "Cómo incluir seguridad social en lo que cobras como independiente en Colombia."
+ },
+ {
+  "id": "liquidacion-ejemplo",
+  "pagina": "calculadora-liquidacion-laboral-colombia",
+  "titulo": "Calculadora de liquidación laboral Colombia: ejemplo en pesos",
+  "puntos": [
+   "Prima + cesantías + intereses + vacaciones",
+   "Con salario de $2.000.000 y 270 días, el ejemplo da $2.885.000",
+   "Calculadora gratis: la cuenta se hace en tu navegador",
+   "No incluye indemnización por despido sin justa causa"
+  ],
+  "descripcion": "Calcula tu liquidación laboral en Colombia con una calculadora gratis y un ejemplo."
+ },
+ {
+  "id": "liquidacion-formulas",
+  "pagina": "calculadora-liquidacion-laboral-colombia",
+  "titulo": "Fórmulas de la liquidación laboral en Colombia",
+  "puntos": [
+   "Prima: (salario + auxilio) × días del semestre ÷ 360",
+   "Cesantías: (salario + auxilio) × días del año ÷ 360",
+   "Intereses: cesantías × días × 12% ÷ 360",
+   "Vacaciones: salario × días sin tomar ÷ 720"
+  ],
+  "descripcion": "Las fórmulas de prima, cesantías, intereses y vacaciones para tu liquidación en Colombia."
  }
 ]
