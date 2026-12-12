@@ -80,6 +80,14 @@
 <!-- guia:inicio -->
 <h1>Cómo calcular las vacaciones en Colombia</h1>
 <p>Los trabajadores con contrato laboral tienen derecho a 15 días hábiles de vacaciones remuneradas por cada año de servicio. Aquí ves cómo se calcula el pago, con un ejemplo.</p>
+<h2>Calcula tus vacaciones</h2>
+<form id="calc">
+<label>Salario básico mensual en pesos (sin el auxilio de transporte)<input name="s" type="number" min="1" inputmode="numeric" required></label>
+<label>Días trabajados desde tus últimas vacaciones (360 = un año)<input name="d" type="number" min="1" value="360" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un cálculo aproximado; no es asesoría laboral.</small></p>
 <h2>La fórmula</h2>
 <div class="caja"><b>Pago de vacaciones = (salario mensual ÷ 30) × días de vacaciones</b><br><b>Días que se causan = días trabajados × 15 ÷ 360</b></div>
 <p>Para las vacaciones se usa el salario básico; el auxilio de transporte no se incluye.</p>
@@ -174,6 +182,11 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const s=+f.s.value,d=+f.d.value;const dias=d*15/360,p=s/30*dias;
+v.innerHTML=`<p class="t-label muted">Días de vacaciones que llevas</p><p class="t-stat">${dias.toLocaleString('es-CO',{maximumFractionDigits:1})} días</p><p>Pago aproximado por esos días: <b>${$(p)}</b> (${$(s/30)} por día).</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
 </body>
 </html>

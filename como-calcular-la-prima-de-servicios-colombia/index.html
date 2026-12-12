@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cómo calcular la prima de servicios en Colombia (con ejemplo)</title>
+<title>Calculadora de prima de servicios en Colombia: cómo calcularla (con ejemplo)</title>
 <meta name="description" content="Cómo se calcula la prima de servicios de diciembre en Colombia: fórmula, ejemplo en pesos y qué hacer con ese dinero para que rinda.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cómo calcular la prima de servicios en Colombia (con ejemplo)">
+<meta property="og:title" content="Calculadora de prima de servicios en Colombia: cómo calcularla (con ejemplo)">
 <meta property="og:description" content="Cómo se calcula la prima de servicios de diciembre en Colombia: fórmula, ejemplo en pesos y qué hacer con ese dinero para que rinda.">
 <meta property="og:image" content="https://pserranomustafa-creator.github.io/fabrica-sitio/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,8 +78,16 @@
       <div class="grid grid--top">
         <article class="guia__cuerpo span-7">
 <!-- guia:inicio -->
-<h1>Cómo calcular la prima de servicios en Colombia</h1>
+<h1>Cómo calcular la prima de servicios en Colombia (con calculadora)</h1>
 <p>La prima de servicios es un pago que la ley colombiana ordena a los empleadores para los trabajadores con contrato laboral. Se paga en dos partes: la primera a más tardar el 30 de junio y la segunda a más tardar el 20 de diciembre. Aquí tienes la cuenta explicada paso a paso.</p>
+<h2>Calcula tu prima</h2>
+<form id="calc">
+<label>Salario mensual en pesos (súmale el auxilio de transporte si te lo pagan)<input name="s" type="number" min="1" inputmode="numeric" required></label>
+<label>Días trabajados en el semestre (180 si estuviste todo el semestre)<input name="d" type="number" min="1" max="180" value="180" required></label>
+<button type="submit">Calcular mi prima</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un cálculo aproximado; no es asesoría laboral.</small></p>
 <h2>La fórmula</h2>
 <div class="caja"><b>Prima = (salario mensual × días trabajados en el semestre) ÷ 360</b></div>
 <p>El salario base incluye el sueldo y, si te lo pagan, el auxilio de transporte. Un semestre completo son 180 días, así que con el semestre completo la prima es, en la práctica, la mitad de un mes de salario.</p>
@@ -175,6 +183,11 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const s=+f.s.value,d=Math.min(+f.d.value,180);const p=s*d/360;
+v.innerHTML=`<p class="t-label muted">Tu prima de este semestre</p><p class="t-stat">${$(p)}</p><p>${$(s)} × ${d} días ÷ 360. Se paga a más tardar el 20 de diciembre (y el 30 de junio la del primer semestre).</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
 </body>
 </html>
