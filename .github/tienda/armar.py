@@ -16,12 +16,15 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = "https://pserranomustafa-creator.github.io/fabrica-sitio/"
 PAYPAL = "https://paypal.me/empresa707/{precio}USD"
+# Hotmart (pago en pesos). Se enciende cuando Hotmart aprueba los productos:
+# el agente prueba https://pay.hotmart.com/<codigo> y, si ya no lleva a /error, pone True.
+HOTMART_ACTIVO = False
 MARCA_GUIA = "<!-- kit-practico:guia -->"
 FLECHA = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 
 PRODUCTOS = [
     {
-        "slug": "presupuesto-mensual", "precio": 7, "nombre": "Presupuesto mensual en Excel",
+        "slug": "presupuesto-mensual", "hotmart": "https://pay.hotmart.com/Q108919916J", "precio_cop": "27.900", "precio": 7, "nombre": "Presupuesto mensual en Excel",
         "titulo": "Presupuesto mensual en Excel para Colombia (pesos) – USD 7",
         "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: planeado contra real, deudas con interés y meta de ahorro. USD 7, pago único, descarga al momento.",
         "h1": "Presupuesto mensual en Excel, en pesos",
@@ -43,7 +46,7 @@ PRODUCTOS = [
         "cifra": "500 gastos e ingresos",
     },
     {
-        "slug": "inventario-ventas", "precio": 8, "nombre": "Inventario y ventas en Excel",
+        "slug": "inventario-ventas", "hotmart": "https://pay.hotmart.com/K108919975P", "precio_cop": "31.900", "precio": 8, "nombre": "Inventario y ventas en Excel",
         "titulo": "Control de inventario y ventas en Excel para negocio pequeño (pesos) – USD 8",
         "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único.",
         "h1": "Inventario y ventas en Excel para tu negocio",
@@ -65,7 +68,7 @@ PRODUCTOS = [
         "cifra": "200 productos",
     },
     {
-        "slug": "kit-freelancers", "precio": 9, "nombre": "Kit de cobro para freelancers",
+        "slug": "kit-freelancers", "hotmart": "https://pay.hotmart.com/O108920008U", "precio_cop": "35.900", "precio": 9, "nombre": "Kit de cobro para freelancers",
         "titulo": "Kit de cobro para freelancers en Excel (Colombia) – USD 9",
         "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y cuánto cobrar por hora. USD 9.",
         "h1": "Kit de cobro en Excel para freelancers",
@@ -252,6 +255,13 @@ def hoja(cols, filas, tabs, activa, total=None, mini=False, archivo=None):
             f'<div class="hoja__grid hoja__grid--{n}">{celdas}</div><div class="hoja__tabs">{pest}</div></div>')
 
 
+def hotmart_linea(p):
+    if not (HOTMART_ACTIVO and p.get("hotmart")):
+        return ""
+    return (f'\n          <p class="muted">¿Prefieres pagar en pesos? <a href="{p["hotmart"]}">Paga ${p["precio_cop"]} COP con Hotmart</a>; '
+            'Hotmart te manda el archivo a tu correo.</p>')
+
+
 def pagina_producto(p):
     pre = "../"
     pago = PAYPAL.format(precio=p["precio"])
@@ -277,7 +287,7 @@ def pagina_producto(p):
           <div class="btn-row">
             <a class="btn btn--primary" href="{pago}">{e(comprar)}{FLECHA}</a>
             <a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>
-          </div>
+          </div>{hotmart_linea(p)}
           <dl class="hero-facts">
             <div><dt>Precio</dt><dd>USD {p["precio"]}</dd></div>
             <div><dt>Archivo</dt><dd>.xlsx</dd></div>
