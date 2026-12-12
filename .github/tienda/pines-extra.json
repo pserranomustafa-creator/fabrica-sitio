@@ -262,5 +262,77 @@
    "Evita pasar plata de cuenta en cuenta"
   ],
   "descripcion": "Cómo funciona la cuenta exenta del 4x1000 en Colombia y qué hacer para no pagar el impuesto de más."
+ },
+ {
+  "id": "equilibrio-cuantos-vender",
+  "pagina": "como-calcular-punto-de-equilibrio-negocio",
+  "titulo": "¿Cuánto tienes que vender al mes para no perder plata?",
+  "puntos": [
+   "Punto de equilibrio = costos fijos ÷ margen",
+   "Ejemplo: $1.500.000 ÷ $4.000 = 375 unidades",
+   "Por encima de ese número, ganas",
+   "Cifras de ejemplo: usa las tuyas"
+  ],
+  "descripcion": "Cómo calcular el punto de equilibrio de un negocio pequeño, con un ejemplo paso a paso en pesos."
+ },
+ {
+  "id": "equilibrio-en-pesos",
+  "pagina": "como-calcular-punto-de-equilibrio-negocio",
+  "titulo": "Punto de equilibrio en pesos: cuánto debes facturar al mes",
+  "puntos": [
+   "Margen % = margen ÷ precio",
+   "Ejemplo: 4.000 ÷ 7.000 = 57 %",
+   "Costos fijos ÷ 0,57 ≈ $2.630.000",
+   "Sirve si vendes varios productos"
+  ],
+  "descripcion": "Cómo pasar el punto de equilibrio de unidades a pesos cuando vendes varios productos."
+ },
+ {
+  "id": "cotizacion-que-incluir",
+  "pagina": "como-hacer-una-cotizacion-freelance",
+  "titulo": "Cotización para un cliente: qué debe incluir (freelance Colombia)",
+  "puntos": [
+   "Datos tuyos y del cliente, y número",
+   "Qué entregas y qué NO incluye",
+   "Precio, tiempo y forma de pago",
+   "Vigencia: 15 días es común"
+  ],
+  "descripcion": "Qué debe tener una cotización freelance en Colombia para que el cliente decida rápido y no haya malentendidos."
+ },
+ {
+  "id": "cotizacion-colchon",
+  "pagina": "como-hacer-una-cotizacion-freelance",
+  "titulo": "¿Cómo calcular el precio de un proyecto freelance?",
+  "puntos": [
+   "Horas estimadas × tu valor por hora",
+   "Suma un colchón de 15 % a 20 %",
+   "Ejemplo: 14 horas a $40.000 + colchón",
+   "Al cliente preséntale solo el total"
+  ],
+  "descripcion": "Cómo calcular el precio de un proyecto freelance con un colchón para imprevistos, con ejemplo en pesos."
+ },
+ {
+  "id": "cobro-o-factura-difer",
+  "pagina": "cuenta-de-cobro-o-factura",
+  "titulo": "Cuenta de cobro o factura: ¿cuál es la diferencia?",
+  "puntos": [
+   "Cuenta de cobro: solicitud de pago",
+   "Factura: tiene requisitos de la DIAN",
+   "Cuál te toca depende de tu caso",
+   "Numera y guarda copia de cada una"
+  ],
+  "descripcion": "Diferencias básicas entre cuenta de cobro y factura en Colombia. Guía informativa: consulta a un contador."
+ },
+ {
+  "id": "cobro-o-factura-consejo",
+  "pagina": "cuenta-de-cobro-o-factura",
+  "titulo": "¿Te toca facturar o puedes cobrar con cuenta de cobro?",
+  "puntos": [
+   "Depende de tu situación tributaria",
+   "Mira si eres responsable de IVA",
+   "Consulta a un contador o a la DIAN",
+   "Mientras, numera todo y guarda copia"
+  ],
+  "descripcion": "Cómo saber qué documento usar para cobrar como independiente en Colombia. No es asesoría tributaria."
  }
 ]
