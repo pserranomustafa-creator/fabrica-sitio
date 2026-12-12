@@ -910,5 +910,29 @@
    "Haz tu presupuesto con el neto"
   ],
   "descripcion": "Cómo calcular el sueldo que de verdad llega a tu cuenta."
+ },
+ {
+  "id": "aumento-sueldo-formula",
+  "pagina": "como-calcular-aumento-de-sueldo-porcentaje-colombia",
+  "titulo": "¿Cuánto es un aumento de sueldo del 8 %? La cuenta",
+  "puntos": [
+   "Sueldo × 1,08",
+   "$2.000.000 → $2.160.000",
+   "Suben $160.000 al mes",
+   "Te llega cerca del 92 % (salud y pensión)"
+  ],
+  "descripcion": "Cómo calcular tu nuevo sueldo con un porcentaje de aumento, con ejemplo en pesos."
+ },
+ {
+  "id": "aumento-sueldo-porcentaje",
+  "pagina": "como-calcular-aumento-de-sueldo-porcentaje-colombia",
+  "titulo": "¿Qué porcentaje fue tu aumento de sueldo?",
+  "puntos": [
+   "(Nuevo − actual) ÷ actual × 100",
+   "$2.000.000 a $2.200.000 = 10 %",
+   "Compáralo con la inflación del DANE",
+   "Actualiza tu presupuesto con el neto"
+  ],
+  "descripcion": "Cómo saber qué porcentaje subió tu sueldo, con ejemplo en pesos."
  }
 ]
