@@ -886,5 +886,29 @@
    "Queda: $150.000"
   ],
   "descripcion": "Ejemplo en pesos de cómo calcular la ganancia real de un negocio pequeño."
+ },
+ {
+  "id": "salario-neto-2millones",
+  "pagina": "salario-neto-descuentos-salud-pension-colombia",
+  "titulo": "Ganas $2.000.000: ¿cuánto te llega de verdad?",
+  "puntos": [
+   "Salud 4 %: $80.000",
+   "Pensión 4 %: $80.000",
+   "Total descuentos: $160.000",
+   "Te llegan: $1.840.000"
+  ],
+  "descripcion": "Ejemplo en pesos de cómo pasar del salario bruto al neto en Colombia."
+ },
+ {
+  "id": "salario-neto-formula",
+  "pagina": "salario-neto-descuentos-salud-pension-colombia",
+  "titulo": "Salario neto en Colombia: la cuenta en una línea",
+  "puntos": [
+   "Bruto − 4 % salud − 4 % pensión",
+   "Es igual a bruto × 0,92",
+   "4 salarios mínimos o más: 1 % extra",
+   "Haz tu presupuesto con el neto"
+  ],
+  "descripcion": "Cómo calcular el sueldo que de verdad llega a tu cuenta."
  }
 ]
