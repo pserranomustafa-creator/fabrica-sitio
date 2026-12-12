@@ -1,794 +1,866 @@
 [
- {
-  "id": "presupuesto-mensual-c",
-  "pagina": "presupuesto-mensual",
-  "titulo": "¿En qué se te va el sueldo? Presupuesto en Excel, en pesos",
-  "puntos": [
-   "Planeado contra real en 10 categorías",
-   "El interés del mes de cada deuda",
-   "Tu meta de ahorro con fecha",
-   "Sirve en Excel y en Google Sheets"
-  ],
-  "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: ves cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta. USD 7, pago único."
- },
- {
-  "id": "inventario-ventas-c",
-  "pagina": "inventario-ventas",
-  "titulo": "Inventario de tu tienda en Excel, sin perder la cuenta",
-  "puntos": [
-   "Stock de hasta 200 productos",
-   "Aviso de reponer en cada producto",
-   "Margen en pesos y en porcentaje",
-   "La ganancia del mes, sola"
-  ],
-  "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único."
- },
- {
-  "id": "kit-freelancers-c",
-  "pagina": "kit-freelancers",
-  "titulo": "Freelancer en Colombia: cobra a tiempo con esta hoja de Excel",
-  "puntos": [
-   "Cuentas de cobro con fecha límite",
-   "Días de atraso de cada cliente",
-   "Lo que apartas para impuestos",
-   "Cotizador por horas"
-  ],
-  "descripcion": "Kit de cobro en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, y cotizador por horas. USD 9, pago único."
- },
- {
-  "id": "presupuesto-mensual-d",
-  "pagina": "presupuesto-mensual",
-  "titulo": "¿Cuántos meses te toma salir de la tarjeta? Calcúlalo en Excel",
-  "puntos": [
-   "Pones saldo, tasa y cuota",
-   "Ves el interés de cada mes",
-   "Meses para terminar cada deuda",
-   "Todo en pesos colombianos"
-  ],
-  "descripcion": "Plantilla de presupuesto en Excel con hoja de deudas: calcula el interés del mes y cuántos meses faltan para terminar cada una. USD 7, pago único."
- },
- {
-  "id": "inventario-ventas-d",
-  "pagina": "inventario-ventas",
-  "titulo": "¿Cuánto ganas de verdad en tu tienda? Margen por producto en Excel",
-  "puntos": [
-   "Costo y precio de cada producto",
-   "Margen en pesos y en porcentaje",
-   "Aviso REPONER cuando baja el stock",
-   "Resumen de ganancia del mes"
-  ],
-  "descripcion": "Plantilla de inventario y ventas en Excel para negocios pequeños en Colombia: margen por producto, aviso de reponer y ganancia bruta. USD 8, pago único."
- },
- {
-  "id": "kit-freelancers-d",
-  "pagina": "kit-freelancers",
-  "titulo": "¿Cuánto cobrar por hora como freelancer? Calcúlalo en Excel",
-  "puntos": [
-   "Escribes cuánto quieres ganar",
-   "Pones tus horas facturables",
-   "Sale tu tarifa por hora",
-   "Cotizador listo para el cliente"
-  ],
-  "descripcion": "Kit en Excel para freelancers en Colombia: calcula tu tarifa por hora, arma cotizaciones y lleva tus cuentas de cobro con días de atraso. USD 9, pago único."
- },
- {
-  "id": "presupuesto-mensual-e",
-  "pagina": "presupuesto-mensual",
-  "titulo": "¿Cuánto ahorras al mes? Meta de ahorro con fecha en Excel",
-  "puntos": [
-   "Pones tu meta y cuánto ahorras por mes",
-   "Te dice en cuántos meses llegas",
-   "Presupuesto con 10 categorías",
-   "Hoja de deudas con interés"
-  ],
-  "descripcion": "Plantilla de presupuesto mensual en Excel, en pesos colombianos: planeado vs real por categoría, deudas y meta de ahorro con fecha. USD 7, pago único."
- },
- {
-  "id": "inventario-ventas-e",
-  "pagina": "inventario-ventas",
-  "titulo": "¿Qué te toca reponer? Inventario en Excel para tu emprendimiento",
-  "puntos": [
-   "Stock de hasta 200 productos",
-   "Pones el mínimo de cada uno",
-   "Marca REPONER cuando llega al mínimo",
-   "Resumen de ventas y ganancia"
-  ],
-  "descripcion": "Plantilla de inventario y ventas en Excel para negocios pequeños: la hoja marca qué reponer y muestra la ganancia bruta del mes. USD 8, pago único."
- },
- {
-  "id": "kit-freelancers-e",
-  "pagina": "kit-freelancers",
-  "titulo": "¿Quién te debe plata? Cuentas de cobro con días de atraso en Excel",
-  "puntos": [
-   "Lista de clientes y valores pendientes",
-   "Días de atraso calculados",
-   "Ingresos y gastos con apartado para impuestos",
-   "Cotizador por horas"
-  ],
-  "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y tarifa por hora. USD 9, pago único."
- },
- {
-  "id": "prestamo-amortizacion-c",
-  "pagina": "prestamo-amortizacion",
-  "titulo": "¿Cuánto pagas de intereses por tu crédito? Calcúlalo en Excel",
-  "puntos": [
-   "Cuota mensual con tu tasa efectiva anual",
-   "Intereses totales de todo el crédito",
-   "Tabla mes a mes hasta 120 meses",
-   "Sirve en Excel y en Google Sheets"
-  ],
-  "descripcion": "Simulador de crédito en pesos colombianos: escribes valor, tasa E.A. y meses, y ves la cuota, los intereses y la tabla de amortización. USD 6, pago único."
- },
- {
-  "id": "prestamo-amortizacion-d",
-  "pagina": "prestamo-amortizacion",
-  "titulo": "¿Vale la pena abonar extra a tu crédito? Mira cuánto ahorras",
-  "puntos": [
-   "Anota un abono extra en cualquier mes",
-   "La cuota sigue igual y terminas antes",
-   "Ves los intereses que te ahorras",
-   "Compara dos ofertas de crédito"
-  ],
-  "descripcion": "Plantilla en Excel con abonos extra y comparador de dos créditos, en pesos colombianos. Mira cuánto interés ahorras antes de decidir. USD 6, pago único."
- },
- {
-  "id": "calculadora-prima",
-  "pagina": "como-calcular-la-prima-de-servicios-colombia",
-  "titulo": "Calculadora gratis de la prima de diciembre (Colombia)",
-  "puntos": [
-   "Pones tu salario y los días trabajados",
-   "Te da la prima en pesos al instante",
-   "Se paga a más tardar el 20 de diciembre",
-   "Gratis, sin registrarte"
-  ],
-  "descripcion": "Calcula tu prima de servicios en Colombia: salario × días trabajados ÷ 360. Calculadora gratis en pesos, con la fórmula y un ejemplo."
- },
- {
-  "id": "calculadora-cesantias",
-  "pagina": "como-calcular-cesantias-e-intereses-colombia",
-  "titulo": "Calculadora gratis de cesantías e intereses (Colombia)",
-  "puntos": [
-   "Tus cesantías del año en pesos",
-   "Los intereses del 12% que te pagan a ti",
-   "Para año completo o días sueltos",
-   "Gratis, sin registrarte"
-  ],
-  "descripcion": "Calcula tus cesantías y los intereses sobre cesantías en Colombia con tu salario y los días trabajados. Calculadora gratis con la fórmula explicada."
- },
- {
-  "id": "calculadora-vacaciones",
-  "pagina": "como-calcular-vacaciones-colombia",
-  "titulo": "Calculadora gratis de vacaciones (Colombia)",
-  "puntos": [
-   "Cuántos días de vacaciones llevas",
-   "Cuánto te pagan por esos días",
-   "15 días hábiles por año trabajado",
-   "Gratis, sin registrarte"
-  ],
-  "descripcion": "Calcula cuántos días de vacaciones llevas y cuánto te pagan por ellos en Colombia. Calculadora gratis en pesos con la fórmula."
- },
- {
-  "id": "margen-vs-markup",
-  "pagina": "como-calcular-precio-de-venta-y-margen",
-  "titulo": "Margen vs markup: el error que te hace perder plata",
-  "puntos": [
-   "Un 40% sobre el costo no es 40% de ganancia",
-   "Con costo de $13.500 el precio correcto cambia",
-   "Fórmula paso a paso con ejemplo en pesos",
-   "Gratis, sin registrarte"
-  ],
-  "descripcion": "Aprende a calcular el precio de venta y la diferencia entre margen y markup, con ejemplos en pesos colombianos y el punto de equilibrio."
- },
- {
-  "id": "fondo-emergencia-meses",
-  "pagina": "como-armar-fondo-de-emergencia-colombia",
-  "titulo": "¿Cuántos meses de gastos debe tener tu fondo de emergencia?",
-  "puntos": [
-   "Empleado: 3 meses de gastos fijos",
-   "Independiente: 6 meses",
-   "Empieza con solo 1 mes si es mucho",
-   "Ejemplo en pesos colombianos"
-  ],
-  "descripcion": "Cómo armar un fondo de emergencia en Colombia: cuánto ahorrar, qué meta fijar y dónde guardarlo. Ejemplo con cifras en pesos."
- },
- {
-  "id": "seguridad-social-independiente",
-  "pagina": "seguridad-social-independientes-colombia",
-  "titulo": "¿Cuánto paga un independiente de seguridad social? (ejemplo)",
-  "puntos": [
-   "Base: 40% de tus ingresos del mes",
-   "Salud 12,5% y pensión 16% del IBC",
-   "ARL según el riesgo de tu trabajo",
-   "Cómo meterlo en tu tarifa"
-  ],
-  "descripcion": "Cuánto pagar de salud, pensión y ARL siendo independiente en Colombia, con un ejemplo en pesos y cómo incluirlo en tu tarifa."
- },
- {
-  "id": "calculadora-liquidacion",
-  "pagina": "calculadora-liquidacion-laboral-colombia",
-  "titulo": "Calculadora gratis de liquidación laboral (Colombia)",
-  "puntos": [
-   "Prima, cesantías e intereses",
-   "Vacaciones que no tomaste",
-   "Días de salario pendientes",
-   "Todo en pesos, sin registrarte"
-  ],
-  "descripcion": "Calcula tu liquidación al terminar el contrato en Colombia: prima, cesantías, intereses, vacaciones y salario pendiente. Calculadora gratis con ejemplo."
- },
- {
-  "id": "iva-sacar-del-total",
-  "pagina": "como-sacar-el-iva-de-un-precio-colombia",
-  "titulo": "¿Cómo quitar el IVA de un total? (el error de restar 19 %)",
-  "puntos": [
-   "Precio sin IVA = total ÷ 1,19",
-   "No se resta el 19 % del total",
-   "$119.000 → base $100.000 + IVA $19.000",
-   "Tabla con ejemplos en pesos"
-  ],
-  "descripcion": "Cómo sacar el IVA del 19 % de un precio en Colombia, con fórmulas y una tabla de ejemplos. Incluye el error más común al quitar el IVA."
- },
- {
-  "id": "iva-precio-de-venta",
-  "pagina": "como-sacar-el-iva-de-un-precio-colombia",
-  "titulo": "Cómo sumar el IVA a tu precio de venta (19 %) en Colombia",
-  "puntos": [
-   "Total con IVA = precio × 1,19",
-   "Costo y precio siempre sin IVA",
-   "Ejemplo: $60.000 pasa a $71.400",
-   "El IVA no es ganancia tuya"
-  ],
-  "descripcion": "Cómo poner el precio de venta con IVA en un negocio pequeño de Colombia, con un ejemplo en pesos y cuándo no aplica el 19 %."
- },
- {
-  "id": "4x1000-cuanto-te-cobran",
-  "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
-  "titulo": "4x1000: ¿cuánto te cobra el banco por mover tu plata?",
-  "puntos": [
-   "4x1000 = movimiento × 0,004",
-   "$1.000.000 de retiro → $4.000",
-   "Se cobra sobre lo que sale",
-   "Tabla con ejemplos en pesos"
-  ],
-  "descripcion": "Cómo calcular el 4x1000 (GMF) en Colombia con ejemplos en pesos y cuánto puede costarte al año."
- },
- {
-  "id": "4x1000-cuenta-exenta",
-  "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
-  "titulo": "Cuenta exenta del 4x1000: cómo marcarla en tu banco",
-  "puntos": [
-   "Una sola cuenta por persona",
-   "Hay que marcarla con el banco",
-   "Tiene un tope mensual en UVT",
-   "Evita pasar plata de cuenta en cuenta"
-  ],
-  "descripcion": "Cómo funciona la cuenta exenta del 4x1000 en Colombia y qué hacer para no pagar el impuesto de más."
- },
- {
-  "id": "equilibrio-cuantos-vender",
-  "pagina": "como-calcular-punto-de-equilibrio-negocio",
-  "titulo": "¿Cuánto tienes que vender al mes para no perder plata?",
-  "puntos": [
-   "Punto de equilibrio = costos fijos ÷ margen",
-   "Ejemplo: $1.500.000 ÷ $4.000 = 375 unidades",
-   "Por encima de ese número, ganas",
-   "Cifras de ejemplo: usa las tuyas"
-  ],
-  "descripcion": "Cómo calcular el punto de equilibrio de un negocio pequeño, con un ejemplo paso a paso en pesos."
- },
- {
-  "id": "equilibrio-en-pesos",
-  "pagina": "como-calcular-punto-de-equilibrio-negocio",
-  "titulo": "Punto de equilibrio en pesos: cuánto debes facturar al mes",
-  "puntos": [
-   "Margen % = margen ÷ precio",
-   "Ejemplo: 4.000 ÷ 7.000 = 57 %",
-   "Costos fijos ÷ 0,57 ≈ $2.630.000",
-   "Sirve si vendes varios productos"
-  ],
-  "descripcion": "Cómo pasar el punto de equilibrio de unidades a pesos cuando vendes varios productos."
- },
- {
-  "id": "cotizacion-que-incluir",
-  "pagina": "como-hacer-una-cotizacion-freelance",
-  "titulo": "Cotización para un cliente: qué debe incluir (freelance Colombia)",
-  "puntos": [
-   "Datos tuyos y del cliente, y número",
-   "Qué entregas y qué NO incluye",
-   "Precio, tiempo y forma de pago",
-   "Vigencia: 15 días es común"
-  ],
-  "descripcion": "Qué debe tener una cotización freelance en Colombia para que el cliente decida rápido y no haya malentendidos."
- },
- {
-  "id": "cotizacion-colchon",
-  "pagina": "como-hacer-una-cotizacion-freelance",
-  "titulo": "¿Cómo calcular el precio de un proyecto freelance?",
-  "puntos": [
-   "Horas estimadas × tu valor por hora",
-   "Suma un colchón de 15 % a 20 %",
-   "Ejemplo: 14 horas a $40.000 + colchón",
-   "Al cliente preséntale solo el total"
-  ],
-  "descripcion": "Cómo calcular el precio de un proyecto freelance con un colchón para imprevistos, con ejemplo en pesos."
- },
- {
-  "id": "cobro-o-factura-difer",
-  "pagina": "cuenta-de-cobro-o-factura",
-  "titulo": "Cuenta de cobro o factura: ¿cuál es la diferencia?",
-  "puntos": [
-   "Cuenta de cobro: solicitud de pago",
-   "Factura: tiene requisitos de la DIAN",
-   "Cuál te toca depende de tu caso",
-   "Numera y guarda copia de cada una"
-  ],
-  "descripcion": "Diferencias básicas entre cuenta de cobro y factura en Colombia. Guía informativa: consulta a un contador."
- },
- {
-  "id": "cobro-o-factura-consejo",
-  "pagina": "cuenta-de-cobro-o-factura",
-  "titulo": "¿Te toca facturar o puedes cobrar con cuenta de cobro?",
-  "puntos": [
-   "Depende de tu situación tributaria",
-   "Mira si eres responsable de IVA",
-   "Consulta a un contador o a la DIAN",
-   "Mientras, numera todo y guarda copia"
-  ],
-  "descripcion": "Cómo saber qué documento usar para cobrar como independiente en Colombia. No es asesoría tributaria."
- },
- {
-  "id": "tarifa-hora-formula",
-  "pagina": "cuanto-cobrar-por-hora-freelance-colombia",
-  "titulo": "Cuánto cobrar por hora como freelance en Colombia (fórmula)",
-  "puntos": [
-   "Suma lo que necesitas ganar al mes",
-   "Cuenta 80 a 100 horas cobrables, no 160",
-   "Divide: ganancia necesaria ÷ horas",
-   "Incluye seguridad social y un fondo"
-  ],
-  "descripcion": "Calcula tu tarifa por hora con tus propios números en 3 pasos. El ejemplo de la guía usa cifras inventadas: cámbialas por las tuyas."
- },
- {
-  "id": "tarifa-horas-cobrables",
-  "pagina": "cuanto-cobrar-por-hora-freelance-colombia",
-  "titulo": "¿Por qué cobras de menos? Te faltó contar las horas que no se pagan",
-  "puntos": [
-   "Buscar clientes y cotizar no se paga",
-   "Un mes no son 160 horas cobrables",
-   "Cuenta 80 a 100 si trabajas solo",
-   "Redondea tu tarifa hacia arriba"
-  ],
-  "descripcion": "Guía para independientes en Colombia: cómo sacar tu tarifa por hora partiendo de lo que necesitas ganar."
- },
- {
-  "id": "regla-50-30-20-ejemplos",
-  "pagina": "regla-50-30-20-colombia",
-  "titulo": "Regla 50/30/20: reparte tu sueldo con ejemplos en pesos",
-  "puntos": [
-   "50% necesidades, 30% gustos, 20% ahorro",
-   "Usa tu ingreso neto, ya sin descuentos",
-   "Las cuotas de tarjeta cuentan como necesidades",
-   "Pasa el 20% a una cuenta aparte primero"
-  ],
-  "descripcion": "Cómo aplicar la regla 50/30/20 en Colombia con tablas para ingresos de $1.500.000, $2.500.000 y $4.000.000."
- },
- {
-  "id": "regla-50-30-20-arriendo",
-  "pagina": "regla-50-30-20-colombia",
-  "titulo": "¿El arriendo se come más del 50%? Prueba 60/20/20",
-  "puntos": [
-   "En ciudades grandes pasa mucho",
-   "Prueba 60/20/20 o 60/10/30",
-   "Ve mejorando mes a mes",
-   "Es una guía, no una regla fija"
-  ],
-  "descripcion": "Qué hacer cuando tus necesidades pasan del 50% de tu ingreso, con la regla 50/30/20 adaptada a Colombia."
- },
- {
-  "id": "diciembre-topes",
-  "pagina": "presupuesto-de-diciembre-y-gastos-de-fin-de-ano",
-  "titulo": "Presupuesto de diciembre: ponle tope a cada gasto",
-  "puntos": [
-   "Primero lo fijo, después la fiesta",
-   "Separa ya la plata de enero",
-   "Lista de regalos con valor máximo",
-   "Que la suma de topes no pase lo que tienes"
-  ],
-  "descripcion": "Cómo disfrutar fin de año sin endeudarte, con un ejemplo de topes (cifras inventadas, cámbialas por las tuyas)."
- },
- {
-  "id": "deudas-bola-nieve-avalancha",
-  "pagina": "como-salir-de-deudas-bola-de-nieve-avalancha",
-  "titulo": "Bola de nieve o avalancha: ¿qué deuda pagas primero?",
-  "puntos": [
-   "Haz la lista: deuda, interés, cuota",
-   "Paga el mínimo de todas",
-   "Bola de nieve: la más pequeña primero",
-   "Avalancha: la de mayor interés primero"
-  ],
-  "descripcion": "Los dos métodos para salir de deudas explicados con un ejemplo en pesos colombianos. Cifras de ejemplo."
- },
- {
-  "id": "hormiga-230000",
-  "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
-  "titulo": "Gastos hormiga: ¿cuánto se te va al mes sin darte cuenta?",
-  "puntos": [
-   "Tinto, snack, domicilio y suscripciones",
-   "Ejemplo: $230.000 al mes",
-   "Son unos $2.760.000 al año",
-   "Anótalos 30 días y recorta uno o dos"
-  ],
-  "descripcion": "Qué son los gastos hormiga y cómo controlarlos en 4 pasos, con un ejemplo en pesos colombianos. Cifras de ejemplo."
- },
- {
-  "id": "hormiga-4-pasos",
-  "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
-  "titulo": "4 pasos para controlar los gastos hormiga",
-  "puntos": [
-   "1. Anota todo durante 30 días",
-   "2. Sepáralos por tipo",
-   "3. Recorta uno o dos, no todos",
-   "4. Mueve ese ahorro el día de pago"
-  ],
-  "descripcion": "Un método sencillo para controlar las compras pequeñas que se te van de las manos, con ideas que sí funcionan."
- },
- {
-  "id": "flujo-ganancia-no-es-caja",
-  "pagina": "flujo-de-caja-negocio-pequeno",
-  "titulo": "Vendes bien y te quedas sin plata: el flujo de caja",
-  "puntos": [
-   "Ganancia no es lo mismo que caja",
-   "Anota la plata cuando llega, no cuando vendes",
-   "Saldo final = inicial + entradas − salidas",
-   "Si sale negativo, lo sabes con tiempo"
-  ],
-  "descripcion": "Cómo hacer el flujo de caja de un negocio pequeño paso a paso, con un ejemplo en pesos (cifras inventadas para explicar)."
- },
- {
-  "id": "flujo-mes-en-rojo",
-  "pagina": "flujo-de-caja-negocio-pequeno",
-  "titulo": "¿Cómo saber si el próximo mes te falta plata?",
-  "puntos": [
-   "Saldo inicial del mes",
-   "Entradas cobradas y salidas",
-   "El saldo final es el inicial del siguiente",
-   "Cobra antes, compra menos o paga después"
-  ],
-  "descripcion": "Una tabla simple de flujo de caja para ver con tiempo si un mes se va a quedar en rojo. Ejemplo con cifras inventadas."
- },
- {
-  "id": "separar-sueldo-fijo",
-  "pagina": "como-separar-finanzas-personales-y-del-negocio",
-  "titulo": "Págate un sueldo fijo desde tu negocio",
-  "puntos": [
-   "No saques plata cada vez que la necesites",
-   "Define un valor fijo al mes",
-   "Lo demás se queda en el negocio",
-   "Si no alcanza, sube precios o baja costos"
-  ],
-  "descripcion": "Cómo separar las finanzas personales de las del negocio en Colombia, con un ejemplo del mes (cifras de ejemplo)."
- },
- {
-  "id": "separar-cuentas",
-  "pagina": "como-separar-finanzas-personales-y-del-negocio",
-  "titulo": "¿Mezclas la plata de la casa con la del negocio?",
-  "puntos": [
-   "Usa una cuenta solo para el negocio",
-   "Basta una cuenta de ahorros adicional",
-   "Anota cada ingreso y gasto el mismo día",
-   "Revisa una vez al mes"
-  ],
-  "descripcion": "5 pasos para ordenar tus finanzas si vendes o trabajas por tu cuenta, sin necesidad de cuenta empresarial."
- },
- {
-  "id": "cobrar-6-pasos",
-  "pagina": "como-cobrar-a-un-cliente-freelance",
-  "titulo": "¿Cómo cobrar a un cliente freelance sin que se haga el loco?",
-  "puntos": [
-   "Cotiza por escrito con revisiones incluidas",
-   "Pide un anticipo (muchos piden 30% a 50%)",
-   "Envía la cuenta de cobro el mismo día",
-   "Anota la fecha límite y haz seguimiento"
-  ],
-  "descripcion": "6 pasos para cobrar bien como independiente en Colombia, desde la cotización hasta el seguimiento del pago."
- },
- {
-  "id": "cobrar-anticipo",
-  "pagina": "como-cobrar-a-un-cliente-freelance",
-  "titulo": "¿Pides anticipo a tus clientes? Así se hace",
-  "puntos": [
-   "Muchos independientes piden 30% a 50% al empezar",
-   "En proyectos largos, divide el pago por entregas",
-   "Numera tus cuentas de cobro",
-   "Registra quién te debe en una hoja"
-  ],
-  "descripcion": "Guía gratis para freelancers en Colombia: anticipo, entregas por partes y seguimiento de pagos."
- },
- {
-  "id": "recordatorio-3-mensajes",
-  "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
-  "titulo": "3 mensajes para recordar un pago sin pelear",
-  "puntos": [
-   "Aviso suave un día o dos antes del vencimiento",
-   "Recordatorio el día siguiente con número y valor",
-   "Mensaje firme a los 7 días con nueva fecha",
-   "Todo por escrito, por el mismo medio"
-  ],
-  "descripcion": "Textos listos para adaptar cuando un cliente no paga a tiempo tu cuenta de cobro."
- },
- {
-  "id": "recordatorio-cuando",
-  "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
-  "titulo": "¿Cuándo escribirle a un cliente que no te ha pagado?",
-  "puntos": [
-   "Antes del vencimiento: aviso suave",
-   "Un día después: recordatorio con los datos",
-   "A los 7 días: mensaje más firme",
-   "A los 15 días o más: llamada y revisar el contrato"
-  ],
-  "descripcion": "Un calendario sencillo para cobrar sin perder al cliente."
- },
- {
-  "id": "contrato-clausulas",
-  "pagina": "contrato-prestacion-de-servicios-freelance-colombia",
-  "titulo": "¿Qué debe llevar tu contrato de prestación de servicios?",
-  "puntos": [
-   "Partes, objeto, entregables y fechas",
-   "Valor, anticipo y forma de pago",
-   "Qué pasa si piden más trabajo",
-   "Terminación, propiedad y confidencialidad"
-  ],
-  "descripcion": "Lista de cláusulas básicas para freelancers en Colombia. Guía informativa, no es asesoría legal."
- },
- {
-  "id": "tasa-ea-mensual",
-  "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
-  "titulo": "Tasa E.A. vs mensual: no se dividen entre 12",
-  "puntos": [
-   "De E.A. a mensual: (1 + E.A.)^(1/12) − 1",
-   "28% E.A. equivale a cerca de 2,08% mensual",
-   "2,1% mensual no es 25,2% anual: es cerca de 28,3% E.A.",
-   "Compara créditos siempre con la misma tasa"
-  ],
-  "descripcion": "Cómo convertir la tasa efectiva anual a mensual y al revés, con ejemplo en pesos."
- },
- {
-  "id": "prima-formula-calculo",
-  "pagina": "como-calcular-la-prima-de-servicios-colombia",
-  "titulo": "¿Cuánto te toca de prima de servicios? La cuenta paso a paso",
-  "puntos": [
-   "Prima = (salario × días del semestre) ÷ 360",
-   "Con 180 días es medio mes de salario",
-   "Si el salario incluye auxilio de transporte, súmalo",
-   "Ejemplo: $2.000.000 con 180 días = $1.000.000"
-  ],
-  "descripcion": "Calculadora y fórmula de la prima de servicios en Colombia, con ejemplo en pesos."
- },
- {
-  "id": "prima-fechas-medio-semestre",
-  "pagina": "como-calcular-la-prima-de-servicios-colombia",
-  "titulo": "Prima de servicios: ¿y si entraste a mitad del semestre?",
-  "puntos": [
-   "Solo cuentas los días que trabajaste",
-   "Con 90 días y $2.000.000: $500.000",
-   "La prima se paga a más tardar el 30 de junio y el 20 de diciembre",
-   "Si facturas con cuenta de cobro, no te corresponde"
-  ],
-  "descripcion": "Cómo se calcula la prima cuando no trabajaste todo el semestre, con ejemplo."
- },
- {
-  "id": "cesantias-formula-intereses",
-  "pagina": "como-calcular-cesantias-e-intereses-colombia",
-  "titulo": "Cesantías e intereses: calcula cuánto te deben",
-  "puntos": [
-   "Cesantías = (salario × días del año) ÷ 360",
-   "Intereses = cesantías × días × 12% ÷ 360",
-   "Con $2.000.000 y 360 días: cesantías $2.000.000 e intereses $240.000",
-   "Intereses se pagan al trabajador a más tardar el 31 de enero"
-  ],
-  "descripcion": "Fórmulas y ejemplo en pesos para calcular las cesantías y sus intereses en Colombia."
- },
- {
-  "id": "cesantias-fechas-retiro",
-  "pagina": "como-calcular-cesantias-e-intereses-colombia",
-  "titulo": "Cesantías: fechas clave y cuándo se pueden retirar",
-  "puntos": [
-   "El empleador las consigna al fondo a más tardar el 14 de febrero",
-   "Los intereses van directo a ti, a más tardar el 31 de enero",
-   "Solo se retiran en casos permitidos: vivienda, educación o fin del contrato",
-   "Con 180 días y $2.000.000: cesantías $1.000.000"
-  ],
-  "descripcion": "Las fechas importantes de cesantías e intereses en Colombia y qué hacer con ese dinero."
- },
- {
-  "id": "vacaciones-formula-pago",
-  "pagina": "como-calcular-vacaciones-colombia",
-  "titulo": "¿Cuánto te pagan de vacaciones? Fórmula y ejemplo",
-  "puntos": [
-   "Pago = (salario ÷ 30) × días de vacaciones",
-   "Se usa el salario básico, sin auxilio de transporte",
-   "Con $2.000.000 un día vale $66.667",
-   "15 días hábiles = $1.000.000 en el ejemplo"
-  ],
-  "descripcion": "Cómo calcular el pago de vacaciones en Colombia con ejemplo en pesos."
- },
- {
-  "id": "vacaciones-dias-causados",
-  "pagina": "como-calcular-vacaciones-colombia",
-  "titulo": "¿Cuántos días de vacaciones llevas causados?",
-  "puntos": [
-   "Días causados = días trabajados × 15 ÷ 360",
-   "Con 180 días trabajados llevas 7,5 días",
-   "Se puede compensar en dinero hasta la mitad por acuerdo",
-   "Si termina el contrato, las pendientes se pagan en dinero"
-  ],
-  "descripcion": "Cuántos días de vacaciones llevas y cuándo se pueden pagar en dinero en Colombia."
- },
- {
-  "id": "fondo-emergencia-meta",
-  "pagina": "como-armar-fondo-de-emergencia-colombia",
-  "titulo": "¿Cuánto debe tener tu fondo de emergencia? Meta y ejemplo",
-  "puntos": [
-   "Empleado con sueldo fijo: 3 meses de gastos fijos",
-   "Independiente o ingresos variables: 6 meses",
-   "Con gastos de $2.000.000, la meta de 3 meses es $6.000.000",
-   "Ahorrando $250.000 al mes llegas en 24 meses (ejemplo)"
-  ],
-  "descripcion": "Cuánto ahorrar para un fondo de emergencia en Colombia, con ejemplo en pesos."
- },
- {
-  "id": "fondo-emergencia-donde",
-  "pagina": "como-armar-fondo-de-emergencia-colombia",
-  "titulo": "¿Dónde guardar el fondo de emergencia? 3 reglas",
-  "puntos": [
-   "Que puedas sacarlo en pocos días sin perder plata",
-   "Que sea seguro: entidad vigilada por la Superfinanciera",
-   "Que no sea tu cuenta del día a día",
-   "Si 24 meses es mucho, empieza con 1 mes de gastos"
-  ],
-  "descripcion": "Dónde guardar tu fondo de emergencia en Colombia y cómo empezar con poco."
- },
- {
-  "id": "seguridad-social-ibc",
-  "pagina": "seguridad-social-independientes-colombia",
-  "titulo": "Seguridad social de independientes: cómo se calcula el IBC",
-  "puntos": [
-   "El IBC es en general el 40% de tus ingresos del mes",
-   "Nunca menos de un salario mínimo",
-   "Salud 12,5% y pensión 16% del IBC; ARL aparte",
-   "Ejemplo: ingresos de $6.000.000, pagas cerca de $696.500"
-  ],
-  "descripcion": "Cómo calcular salud, pensión y ARL siendo independiente en Colombia, con ejemplo."
- },
- {
-  "id": "seguridad-social-tarifa",
-  "pagina": "seguridad-social-independientes-colombia",
-  "titulo": "Freelance en Colombia: mete la seguridad social en tu tarifa",
-  "puntos": [
-   "Tú pagas salud, pensión y ARL por tu cuenta",
-   "No tienes prima, cesantías ni vacaciones pagadas",
-   "Súmalo a lo que necesitas ganar al mes",
-   "Guarda los comprobantes: muchos clientes los piden"
-  ],
-  "descripcion": "Cómo incluir seguridad social en lo que cobras como independiente en Colombia."
- },
- {
-  "id": "liquidacion-ejemplo",
-  "pagina": "calculadora-liquidacion-laboral-colombia",
-  "titulo": "Calculadora de liquidación laboral Colombia: ejemplo en pesos",
-  "puntos": [
-   "Prima + cesantías + intereses + vacaciones",
-   "Con salario de $2.000.000 y 270 días, el ejemplo da $2.885.000",
-   "Calculadora gratis: la cuenta se hace en tu navegador",
-   "No incluye indemnización por despido sin justa causa"
-  ],
-  "descripcion": "Calcula tu liquidación laboral en Colombia con una calculadora gratis y un ejemplo."
- },
- {
-  "id": "liquidacion-formulas",
-  "pagina": "calculadora-liquidacion-laboral-colombia",
-  "titulo": "Fórmulas de la liquidación laboral en Colombia",
-  "puntos": [
-   "Prima: (salario + auxilio) × días del semestre ÷ 360",
-   "Cesantías: (salario + auxilio) × días del año ÷ 360",
-   "Intereses: cesantías × días × 12% ÷ 360",
-   "Vacaciones: salario × días sin tomar ÷ 720"
-  ],
-  "descripcion": "Las fórmulas de prima, cesantías, intereses y vacaciones para tu liquidación en Colombia."
- },
- {
-  "id": "abonar-acortar-plazo",
-  "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
-  "titulo": "¿Abonar a capital y acortar el plazo o bajar la cuota?",
-  "puntos": [
-   "Ejemplo: crédito de $10.000.000, 60 meses, 24% E.A.",
-   "Abono de $2.000.000 en el mes 12",
-   "Acortar plazo ahorra ≈ $2.153.000 de intereses",
-   "Bajar la cuota ahorra ≈ $1.009.000"
-  ],
-  "descripcion": "Con el mismo abono, acortar el plazo ahorra más del doble de intereses. Cifras de ejemplo."
- },
- {
-  "id": "abonar-antes-de-abonar",
-  "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
-  "titulo": "Antes de abonar a capital a tu crédito, revisa esto",
-  "puntos": [
-   "Pregunta si hay penalización por pago anticipado",
-   "Pide por escrito que se aplique a capital",
-   "No abones si te quedas sin colchón",
-   "Arma primero tu fondo de emergencia"
-  ],
-  "descripcion": "Qué revisar antes de hacer un abono extra a tu crédito en Colombia."
- },
- {
-  "id": "margen-40-ejemplo",
-  "pagina": "como-calcular-precio-de-venta-y-margen",
-  "titulo": "¿Margen del 40%? Puede que solo ganes 28,6%",
-  "puntos": [
-   "Costo: $13.500",
-   "Markup 40% → precio $18.900",
-   "Margen 40% sobre el precio → $22.500",
-   "Un 40% sobre el costo deja 28,6% sobre el precio"
-  ],
-  "descripcion": "No confundas markup con margen: cómo calcular el precio de venta con ejemplos."
- },
- {
-  "id": "deudas-que-pagar-primero",
-  "pagina": "como-salir-de-deudas-bola-de-nieve-avalancha",
-  "titulo": "¿Qué deuda pagar primero? Bola de nieve o avalancha",
-  "puntos": [
-   "Bola de nieve: el extra va a la deuda más pequeña",
-   "Avalancha: el extra va a la de interés más alto",
-   "Paga siempre el mínimo de todas",
-   "El mejor método es el que sí vas a seguir"
-  ],
-  "descripcion": "Guía para salir de deudas en Colombia con los dos métodos y un ejemplo."
- },
- {
-  "id": "tasa-28-ea-a-mensual",
-  "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
-  "titulo": "28% E.A. no es 2,33% mensual: así se convierte",
-  "puntos": [
-   "Mensual = (1 + E.A.)^(1/12) − 1",
-   "28% E.A. ≈ 2,08% mensual",
-   "2,1% mensual ≈ 28,3% E.A., no 25,2%",
-   "En Excel: =(1+0,28)^(1/12)-1"
-  ],
-  "descripcion": "Cómo pasar de tasa efectiva anual a mensual y al revés, con ejemplo."
- },
- {
-  "id": "contrato-servicios-checklist",
-  "pagina": "contrato-prestacion-de-servicios-freelance-colombia",
-  "titulo": "¿Qué debe tener un contrato de servicios freelance?",
-  "puntos": [
-   "Quiénes son las partes",
-   "Qué se entrega y en qué plazo",
-   "Valor y forma de pago",
-   "Cómo se termina el contrato"
-  ],
-  "descripcion": "Guía con las partes de un contrato de prestación de servicios para freelancers en Colombia."
- },
- {
-  "id": "horas-extra-porcentajes",
-  "pagina": "como-calcular-horas-extra-y-recargos-colombia",
-  "titulo": "¿Cuánto te pagan la hora extra en Colombia? Porcentajes",
-  "puntos": [
-   "Extra diurna: +25 %",
-   "Recargo nocturno: +35 %",
-   "Extra nocturna: +75 %",
-   "Domingo o festivo: +90 % desde julio de 2026"
-  ],
-  "descripcion": "Guía con los porcentajes de horas extra y recargos en Colombia y un ejemplo en pesos."
- },
- {
-  "id": "horas-extra-valor-hora",
-  "pagina": "como-calcular-horas-extra-y-recargos-colombia",
-  "titulo": "Cómo sacar el valor de tu hora de trabajo (jornada de 42 horas)",
-  "puntos": [
-   "Valor de la hora = sueldo ÷ 210",
-   "$2.000.000 ÷ 210 = $9.524",
-   "Extra diurna: $11.905",
-   "Extra nocturna: $16.667"
-  ],
-  "descripcion": "Cómo calcular el valor de la hora y de las horas extra con la jornada de 42 horas, con ejemplo."
- }
+  {
+    "id": "presupuesto-mensual-c",
+    "pagina": "presupuesto-mensual",
+    "titulo": "¿En qué se te va el sueldo? Presupuesto en Excel, en pesos",
+    "puntos": [
+      "Planeado contra real en 10 categorías",
+      "El interés del mes de cada deuda",
+      "Tu meta de ahorro con fecha",
+      "Sirve en Excel y en Google Sheets"
+    ],
+    "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: ves cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta. USD 7, pago único."
+  },
+  {
+    "id": "inventario-ventas-c",
+    "pagina": "inventario-ventas",
+    "titulo": "Inventario de tu tienda en Excel, sin perder la cuenta",
+    "puntos": [
+      "Stock de hasta 200 productos",
+      "Aviso de reponer en cada producto",
+      "Margen en pesos y en porcentaje",
+      "La ganancia del mes, sola"
+    ],
+    "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único."
+  },
+  {
+    "id": "kit-freelancers-c",
+    "pagina": "kit-freelancers",
+    "titulo": "Freelancer en Colombia: cobra a tiempo con esta hoja de Excel",
+    "puntos": [
+      "Cuentas de cobro con fecha límite",
+      "Días de atraso de cada cliente",
+      "Lo que apartas para impuestos",
+      "Cotizador por horas"
+    ],
+    "descripcion": "Kit de cobro en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, y cotizador por horas. USD 9, pago único."
+  },
+  {
+    "id": "presupuesto-mensual-d",
+    "pagina": "presupuesto-mensual",
+    "titulo": "¿Cuántos meses te toma salir de la tarjeta? Calcúlalo en Excel",
+    "puntos": [
+      "Pones saldo, tasa y cuota",
+      "Ves el interés de cada mes",
+      "Meses para terminar cada deuda",
+      "Todo en pesos colombianos"
+    ],
+    "descripcion": "Plantilla de presupuesto en Excel con hoja de deudas: calcula el interés del mes y cuántos meses faltan para terminar cada una. USD 7, pago único."
+  },
+  {
+    "id": "inventario-ventas-d",
+    "pagina": "inventario-ventas",
+    "titulo": "¿Cuánto ganas de verdad en tu tienda? Margen por producto en Excel",
+    "puntos": [
+      "Costo y precio de cada producto",
+      "Margen en pesos y en porcentaje",
+      "Aviso REPONER cuando baja el stock",
+      "Resumen de ganancia del mes"
+    ],
+    "descripcion": "Plantilla de inventario y ventas en Excel para negocios pequeños en Colombia: margen por producto, aviso de reponer y ganancia bruta. USD 8, pago único."
+  },
+  {
+    "id": "kit-freelancers-d",
+    "pagina": "kit-freelancers",
+    "titulo": "¿Cuánto cobrar por hora como freelancer? Calcúlalo en Excel",
+    "puntos": [
+      "Escribes cuánto quieres ganar",
+      "Pones tus horas facturables",
+      "Sale tu tarifa por hora",
+      "Cotizador listo para el cliente"
+    ],
+    "descripcion": "Kit en Excel para freelancers en Colombia: calcula tu tarifa por hora, arma cotizaciones y lleva tus cuentas de cobro con días de atraso. USD 9, pago único."
+  },
+  {
+    "id": "presupuesto-mensual-e",
+    "pagina": "presupuesto-mensual",
+    "titulo": "¿Cuánto ahorras al mes? Meta de ahorro con fecha en Excel",
+    "puntos": [
+      "Pones tu meta y cuánto ahorras por mes",
+      "Te dice en cuántos meses llegas",
+      "Presupuesto con 10 categorías",
+      "Hoja de deudas con interés"
+    ],
+    "descripcion": "Plantilla de presupuesto mensual en Excel, en pesos colombianos: planeado vs real por categoría, deudas y meta de ahorro con fecha. USD 7, pago único."
+  },
+  {
+    "id": "inventario-ventas-e",
+    "pagina": "inventario-ventas",
+    "titulo": "¿Qué te toca reponer? Inventario en Excel para tu emprendimiento",
+    "puntos": [
+      "Stock de hasta 200 productos",
+      "Pones el mínimo de cada uno",
+      "Marca REPONER cuando llega al mínimo",
+      "Resumen de ventas y ganancia"
+    ],
+    "descripcion": "Plantilla de inventario y ventas en Excel para negocios pequeños: la hoja marca qué reponer y muestra la ganancia bruta del mes. USD 8, pago único."
+  },
+  {
+    "id": "kit-freelancers-e",
+    "pagina": "kit-freelancers",
+    "titulo": "¿Quién te debe plata? Cuentas de cobro con días de atraso en Excel",
+    "puntos": [
+      "Lista de clientes y valores pendientes",
+      "Días de atraso calculados",
+      "Ingresos y gastos con apartado para impuestos",
+      "Cotizador por horas"
+    ],
+    "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y tarifa por hora. USD 9, pago único."
+  },
+  {
+    "id": "prestamo-amortizacion-c",
+    "pagina": "prestamo-amortizacion",
+    "titulo": "¿Cuánto pagas de intereses por tu crédito? Calcúlalo en Excel",
+    "puntos": [
+      "Cuota mensual con tu tasa efectiva anual",
+      "Intereses totales de todo el crédito",
+      "Tabla mes a mes hasta 120 meses",
+      "Sirve en Excel y en Google Sheets"
+    ],
+    "descripcion": "Simulador de crédito en pesos colombianos: escribes valor, tasa E.A. y meses, y ves la cuota, los intereses y la tabla de amortización. USD 6, pago único."
+  },
+  {
+    "id": "prestamo-amortizacion-d",
+    "pagina": "prestamo-amortizacion",
+    "titulo": "¿Vale la pena abonar extra a tu crédito? Mira cuánto ahorras",
+    "puntos": [
+      "Anota un abono extra en cualquier mes",
+      "La cuota sigue igual y terminas antes",
+      "Ves los intereses que te ahorras",
+      "Compara dos ofertas de crédito"
+    ],
+    "descripcion": "Plantilla en Excel con abonos extra y comparador de dos créditos, en pesos colombianos. Mira cuánto interés ahorras antes de decidir. USD 6, pago único."
+  },
+  {
+    "id": "calculadora-prima",
+    "pagina": "como-calcular-la-prima-de-servicios-colombia",
+    "titulo": "Calculadora gratis de la prima de diciembre (Colombia)",
+    "puntos": [
+      "Pones tu salario y los días trabajados",
+      "Te da la prima en pesos al instante",
+      "Se paga a más tardar el 20 de diciembre",
+      "Gratis, sin registrarte"
+    ],
+    "descripcion": "Calcula tu prima de servicios en Colombia: salario × días trabajados ÷ 360. Calculadora gratis en pesos, con la fórmula y un ejemplo."
+  },
+  {
+    "id": "calculadora-cesantias",
+    "pagina": "como-calcular-cesantias-e-intereses-colombia",
+    "titulo": "Calculadora gratis de cesantías e intereses (Colombia)",
+    "puntos": [
+      "Tus cesantías del año en pesos",
+      "Los intereses del 12% que te pagan a ti",
+      "Para año completo o días sueltos",
+      "Gratis, sin registrarte"
+    ],
+    "descripcion": "Calcula tus cesantías y los intereses sobre cesantías en Colombia con tu salario y los días trabajados. Calculadora gratis con la fórmula explicada."
+  },
+  {
+    "id": "calculadora-vacaciones",
+    "pagina": "como-calcular-vacaciones-colombia",
+    "titulo": "Calculadora gratis de vacaciones (Colombia)",
+    "puntos": [
+      "Cuántos días de vacaciones llevas",
+      "Cuánto te pagan por esos días",
+      "15 días hábiles por año trabajado",
+      "Gratis, sin registrarte"
+    ],
+    "descripcion": "Calcula cuántos días de vacaciones llevas y cuánto te pagan por ellos en Colombia. Calculadora gratis en pesos con la fórmula."
+  },
+  {
+    "id": "margen-vs-markup",
+    "pagina": "como-calcular-precio-de-venta-y-margen",
+    "titulo": "Margen vs markup: el error que te hace perder plata",
+    "puntos": [
+      "Un 40% sobre el costo no es 40% de ganancia",
+      "Con costo de $13.500 el precio correcto cambia",
+      "Fórmula paso a paso con ejemplo en pesos",
+      "Gratis, sin registrarte"
+    ],
+    "descripcion": "Aprende a calcular el precio de venta y la diferencia entre margen y markup, con ejemplos en pesos colombianos y el punto de equilibrio."
+  },
+  {
+    "id": "fondo-emergencia-meses",
+    "pagina": "como-armar-fondo-de-emergencia-colombia",
+    "titulo": "¿Cuántos meses de gastos debe tener tu fondo de emergencia?",
+    "puntos": [
+      "Empleado: 3 meses de gastos fijos",
+      "Independiente: 6 meses",
+      "Empieza con solo 1 mes si es mucho",
+      "Ejemplo en pesos colombianos"
+    ],
+    "descripcion": "Cómo armar un fondo de emergencia en Colombia: cuánto ahorrar, qué meta fijar y dónde guardarlo. Ejemplo con cifras en pesos."
+  },
+  {
+    "id": "seguridad-social-independiente",
+    "pagina": "seguridad-social-independientes-colombia",
+    "titulo": "¿Cuánto paga un independiente de seguridad social? (ejemplo)",
+    "puntos": [
+      "Base: 40% de tus ingresos del mes",
+      "Salud 12,5% y pensión 16% del IBC",
+      "ARL según el riesgo de tu trabajo",
+      "Cómo meterlo en tu tarifa"
+    ],
+    "descripcion": "Cuánto pagar de salud, pensión y ARL siendo independiente en Colombia, con un ejemplo en pesos y cómo incluirlo en tu tarifa."
+  },
+  {
+    "id": "calculadora-liquidacion",
+    "pagina": "calculadora-liquidacion-laboral-colombia",
+    "titulo": "Calculadora gratis de liquidación laboral (Colombia)",
+    "puntos": [
+      "Prima, cesantías e intereses",
+      "Vacaciones que no tomaste",
+      "Días de salario pendientes",
+      "Todo en pesos, sin registrarte"
+    ],
+    "descripcion": "Calcula tu liquidación al terminar el contrato en Colombia: prima, cesantías, intereses, vacaciones y salario pendiente. Calculadora gratis con ejemplo."
+  },
+  {
+    "id": "iva-sacar-del-total",
+    "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+    "titulo": "¿Cómo quitar el IVA de un total? (el error de restar 19 %)",
+    "puntos": [
+      "Precio sin IVA = total ÷ 1,19",
+      "No se resta el 19 % del total",
+      "$119.000 → base $100.000 + IVA $19.000",
+      "Tabla con ejemplos en pesos"
+    ],
+    "descripcion": "Cómo sacar el IVA del 19 % de un precio en Colombia, con fórmulas y una tabla de ejemplos. Incluye el error más común al quitar el IVA."
+  },
+  {
+    "id": "iva-precio-de-venta",
+    "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+    "titulo": "Cómo sumar el IVA a tu precio de venta (19 %) en Colombia",
+    "puntos": [
+      "Total con IVA = precio × 1,19",
+      "Costo y precio siempre sin IVA",
+      "Ejemplo: $60.000 pasa a $71.400",
+      "El IVA no es ganancia tuya"
+    ],
+    "descripcion": "Cómo poner el precio de venta con IVA en un negocio pequeño de Colombia, con un ejemplo en pesos y cuándo no aplica el 19 %."
+  },
+  {
+    "id": "4x1000-cuanto-te-cobran",
+    "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+    "titulo": "4x1000: ¿cuánto te cobra el banco por mover tu plata?",
+    "puntos": [
+      "4x1000 = movimiento × 0,004",
+      "$1.000.000 de retiro → $4.000",
+      "Se cobra sobre lo que sale",
+      "Tabla con ejemplos en pesos"
+    ],
+    "descripcion": "Cómo calcular el 4x1000 (GMF) en Colombia con ejemplos en pesos y cuánto puede costarte al año."
+  },
+  {
+    "id": "4x1000-cuenta-exenta",
+    "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+    "titulo": "Cuenta exenta del 4x1000: cómo marcarla en tu banco",
+    "puntos": [
+      "Una sola cuenta por persona",
+      "Hay que marcarla con el banco",
+      "Tiene un tope mensual en UVT",
+      "Evita pasar plata de cuenta en cuenta"
+    ],
+    "descripcion": "Cómo funciona la cuenta exenta del 4x1000 en Colombia y qué hacer para no pagar el impuesto de más."
+  },
+  {
+    "id": "equilibrio-cuantos-vender",
+    "pagina": "como-calcular-punto-de-equilibrio-negocio",
+    "titulo": "¿Cuánto tienes que vender al mes para no perder plata?",
+    "puntos": [
+      "Punto de equilibrio = costos fijos ÷ margen",
+      "Ejemplo: $1.500.000 ÷ $4.000 = 375 unidades",
+      "Por encima de ese número, ganas",
+      "Cifras de ejemplo: usa las tuyas"
+    ],
+    "descripcion": "Cómo calcular el punto de equilibrio de un negocio pequeño, con un ejemplo paso a paso en pesos."
+  },
+  {
+    "id": "equilibrio-en-pesos",
+    "pagina": "como-calcular-punto-de-equilibrio-negocio",
+    "titulo": "Punto de equilibrio en pesos: cuánto debes facturar al mes",
+    "puntos": [
+      "Margen % = margen ÷ precio",
+      "Ejemplo: 4.000 ÷ 7.000 = 57 %",
+      "Costos fijos ÷ 0,57 ≈ $2.630.000",
+      "Sirve si vendes varios productos"
+    ],
+    "descripcion": "Cómo pasar el punto de equilibrio de unidades a pesos cuando vendes varios productos."
+  },
+  {
+    "id": "cotizacion-que-incluir",
+    "pagina": "como-hacer-una-cotizacion-freelance",
+    "titulo": "Cotización para un cliente: qué debe incluir (freelance Colombia)",
+    "puntos": [
+      "Datos tuyos y del cliente, y número",
+      "Qué entregas y qué NO incluye",
+      "Precio, tiempo y forma de pago",
+      "Vigencia: 15 días es común"
+    ],
+    "descripcion": "Qué debe tener una cotización freelance en Colombia para que el cliente decida rápido y no haya malentendidos."
+  },
+  {
+    "id": "cotizacion-colchon",
+    "pagina": "como-hacer-una-cotizacion-freelance",
+    "titulo": "¿Cómo calcular el precio de un proyecto freelance?",
+    "puntos": [
+      "Horas estimadas × tu valor por hora",
+      "Suma un colchón de 15 % a 20 %",
+      "Ejemplo: 14 horas a $40.000 + colchón",
+      "Al cliente preséntale solo el total"
+    ],
+    "descripcion": "Cómo calcular el precio de un proyecto freelance con un colchón para imprevistos, con ejemplo en pesos."
+  },
+  {
+    "id": "cobro-o-factura-difer",
+    "pagina": "cuenta-de-cobro-o-factura",
+    "titulo": "Cuenta de cobro o factura: ¿cuál es la diferencia?",
+    "puntos": [
+      "Cuenta de cobro: solicitud de pago",
+      "Factura: tiene requisitos de la DIAN",
+      "Cuál te toca depende de tu caso",
+      "Numera y guarda copia de cada una"
+    ],
+    "descripcion": "Diferencias básicas entre cuenta de cobro y factura en Colombia. Guía informativa: consulta a un contador."
+  },
+  {
+    "id": "cobro-o-factura-consejo",
+    "pagina": "cuenta-de-cobro-o-factura",
+    "titulo": "¿Te toca facturar o puedes cobrar con cuenta de cobro?",
+    "puntos": [
+      "Depende de tu situación tributaria",
+      "Mira si eres responsable de IVA",
+      "Consulta a un contador o a la DIAN",
+      "Mientras, numera todo y guarda copia"
+    ],
+    "descripcion": "Cómo saber qué documento usar para cobrar como independiente en Colombia. No es asesoría tributaria."
+  },
+  {
+    "id": "tarifa-hora-formula",
+    "pagina": "cuanto-cobrar-por-hora-freelance-colombia",
+    "titulo": "Cuánto cobrar por hora como freelance en Colombia (fórmula)",
+    "puntos": [
+      "Suma lo que necesitas ganar al mes",
+      "Cuenta 80 a 100 horas cobrables, no 160",
+      "Divide: ganancia necesaria ÷ horas",
+      "Incluye seguridad social y un fondo"
+    ],
+    "descripcion": "Calcula tu tarifa por hora con tus propios números en 3 pasos. El ejemplo de la guía usa cifras inventadas: cámbialas por las tuyas."
+  },
+  {
+    "id": "tarifa-horas-cobrables",
+    "pagina": "cuanto-cobrar-por-hora-freelance-colombia",
+    "titulo": "¿Por qué cobras de menos? Te faltó contar las horas que no se pagan",
+    "puntos": [
+      "Buscar clientes y cotizar no se paga",
+      "Un mes no son 160 horas cobrables",
+      "Cuenta 80 a 100 si trabajas solo",
+      "Redondea tu tarifa hacia arriba"
+    ],
+    "descripcion": "Guía para independientes en Colombia: cómo sacar tu tarifa por hora partiendo de lo que necesitas ganar."
+  },
+  {
+    "id": "regla-50-30-20-ejemplos",
+    "pagina": "regla-50-30-20-colombia",
+    "titulo": "Regla 50/30/20: reparte tu sueldo con ejemplos en pesos",
+    "puntos": [
+      "50% necesidades, 30% gustos, 20% ahorro",
+      "Usa tu ingreso neto, ya sin descuentos",
+      "Las cuotas de tarjeta cuentan como necesidades",
+      "Pasa el 20% a una cuenta aparte primero"
+    ],
+    "descripcion": "Cómo aplicar la regla 50/30/20 en Colombia con tablas para ingresos de $1.500.000, $2.500.000 y $4.000.000."
+  },
+  {
+    "id": "regla-50-30-20-arriendo",
+    "pagina": "regla-50-30-20-colombia",
+    "titulo": "¿El arriendo se come más del 50%? Prueba 60/20/20",
+    "puntos": [
+      "En ciudades grandes pasa mucho",
+      "Prueba 60/20/20 o 60/10/30",
+      "Ve mejorando mes a mes",
+      "Es una guía, no una regla fija"
+    ],
+    "descripcion": "Qué hacer cuando tus necesidades pasan del 50% de tu ingreso, con la regla 50/30/20 adaptada a Colombia."
+  },
+  {
+    "id": "diciembre-topes",
+    "pagina": "presupuesto-de-diciembre-y-gastos-de-fin-de-ano",
+    "titulo": "Presupuesto de diciembre: ponle tope a cada gasto",
+    "puntos": [
+      "Primero lo fijo, después la fiesta",
+      "Separa ya la plata de enero",
+      "Lista de regalos con valor máximo",
+      "Que la suma de topes no pase lo que tienes"
+    ],
+    "descripcion": "Cómo disfrutar fin de año sin endeudarte, con un ejemplo de topes (cifras inventadas, cámbialas por las tuyas)."
+  },
+  {
+    "id": "deudas-bola-nieve-avalancha",
+    "pagina": "como-salir-de-deudas-bola-de-nieve-avalancha",
+    "titulo": "Bola de nieve o avalancha: ¿qué deuda pagas primero?",
+    "puntos": [
+      "Haz la lista: deuda, interés, cuota",
+      "Paga el mínimo de todas",
+      "Bola de nieve: la más pequeña primero",
+      "Avalancha: la de mayor interés primero"
+    ],
+    "descripcion": "Los dos métodos para salir de deudas explicados con un ejemplo en pesos colombianos. Cifras de ejemplo."
+  },
+  {
+    "id": "hormiga-230000",
+    "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
+    "titulo": "Gastos hormiga: ¿cuánto se te va al mes sin darte cuenta?",
+    "puntos": [
+      "Tinto, snack, domicilio y suscripciones",
+      "Ejemplo: $230.000 al mes",
+      "Son unos $2.760.000 al año",
+      "Anótalos 30 días y recorta uno o dos"
+    ],
+    "descripcion": "Qué son los gastos hormiga y cómo controlarlos en 4 pasos, con un ejemplo en pesos colombianos. Cifras de ejemplo."
+  },
+  {
+    "id": "hormiga-4-pasos",
+    "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
+    "titulo": "4 pasos para controlar los gastos hormiga",
+    "puntos": [
+      "1. Anota todo durante 30 días",
+      "2. Sepáralos por tipo",
+      "3. Recorta uno o dos, no todos",
+      "4. Mueve ese ahorro el día de pago"
+    ],
+    "descripcion": "Un método sencillo para controlar las compras pequeñas que se te van de las manos, con ideas que sí funcionan."
+  },
+  {
+    "id": "flujo-ganancia-no-es-caja",
+    "pagina": "flujo-de-caja-negocio-pequeno",
+    "titulo": "Vendes bien y te quedas sin plata: el flujo de caja",
+    "puntos": [
+      "Ganancia no es lo mismo que caja",
+      "Anota la plata cuando llega, no cuando vendes",
+      "Saldo final = inicial + entradas − salidas",
+      "Si sale negativo, lo sabes con tiempo"
+    ],
+    "descripcion": "Cómo hacer el flujo de caja de un negocio pequeño paso a paso, con un ejemplo en pesos (cifras inventadas para explicar)."
+  },
+  {
+    "id": "flujo-mes-en-rojo",
+    "pagina": "flujo-de-caja-negocio-pequeno",
+    "titulo": "¿Cómo saber si el próximo mes te falta plata?",
+    "puntos": [
+      "Saldo inicial del mes",
+      "Entradas cobradas y salidas",
+      "El saldo final es el inicial del siguiente",
+      "Cobra antes, compra menos o paga después"
+    ],
+    "descripcion": "Una tabla simple de flujo de caja para ver con tiempo si un mes se va a quedar en rojo. Ejemplo con cifras inventadas."
+  },
+  {
+    "id": "separar-sueldo-fijo",
+    "pagina": "como-separar-finanzas-personales-y-del-negocio",
+    "titulo": "Págate un sueldo fijo desde tu negocio",
+    "puntos": [
+      "No saques plata cada vez que la necesites",
+      "Define un valor fijo al mes",
+      "Lo demás se queda en el negocio",
+      "Si no alcanza, sube precios o baja costos"
+    ],
+    "descripcion": "Cómo separar las finanzas personales de las del negocio en Colombia, con un ejemplo del mes (cifras de ejemplo)."
+  },
+  {
+    "id": "separar-cuentas",
+    "pagina": "como-separar-finanzas-personales-y-del-negocio",
+    "titulo": "¿Mezclas la plata de la casa con la del negocio?",
+    "puntos": [
+      "Usa una cuenta solo para el negocio",
+      "Basta una cuenta de ahorros adicional",
+      "Anota cada ingreso y gasto el mismo día",
+      "Revisa una vez al mes"
+    ],
+    "descripcion": "5 pasos para ordenar tus finanzas si vendes o trabajas por tu cuenta, sin necesidad de cuenta empresarial."
+  },
+  {
+    "id": "cobrar-6-pasos",
+    "pagina": "como-cobrar-a-un-cliente-freelance",
+    "titulo": "¿Cómo cobrar a un cliente freelance sin que se haga el loco?",
+    "puntos": [
+      "Cotiza por escrito con revisiones incluidas",
+      "Pide un anticipo (muchos piden 30% a 50%)",
+      "Envía la cuenta de cobro el mismo día",
+      "Anota la fecha límite y haz seguimiento"
+    ],
+    "descripcion": "6 pasos para cobrar bien como independiente en Colombia, desde la cotización hasta el seguimiento del pago."
+  },
+  {
+    "id": "cobrar-anticipo",
+    "pagina": "como-cobrar-a-un-cliente-freelance",
+    "titulo": "¿Pides anticipo a tus clientes? Así se hace",
+    "puntos": [
+      "Muchos independientes piden 30% a 50% al empezar",
+      "En proyectos largos, divide el pago por entregas",
+      "Numera tus cuentas de cobro",
+      "Registra quién te debe en una hoja"
+    ],
+    "descripcion": "Guía gratis para freelancers en Colombia: anticipo, entregas por partes y seguimiento de pagos."
+  },
+  {
+    "id": "recordatorio-3-mensajes",
+    "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
+    "titulo": "3 mensajes para recordar un pago sin pelear",
+    "puntos": [
+      "Aviso suave un día o dos antes del vencimiento",
+      "Recordatorio el día siguiente con número y valor",
+      "Mensaje firme a los 7 días con nueva fecha",
+      "Todo por escrito, por el mismo medio"
+    ],
+    "descripcion": "Textos listos para adaptar cuando un cliente no paga a tiempo tu cuenta de cobro."
+  },
+  {
+    "id": "recordatorio-cuando",
+    "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
+    "titulo": "¿Cuándo escribirle a un cliente que no te ha pagado?",
+    "puntos": [
+      "Antes del vencimiento: aviso suave",
+      "Un día después: recordatorio con los datos",
+      "A los 7 días: mensaje más firme",
+      "A los 15 días o más: llamada y revisar el contrato"
+    ],
+    "descripcion": "Un calendario sencillo para cobrar sin perder al cliente."
+  },
+  {
+    "id": "contrato-clausulas",
+    "pagina": "contrato-prestacion-de-servicios-freelance-colombia",
+    "titulo": "¿Qué debe llevar tu contrato de prestación de servicios?",
+    "puntos": [
+      "Partes, objeto, entregables y fechas",
+      "Valor, anticipo y forma de pago",
+      "Qué pasa si piden más trabajo",
+      "Terminación, propiedad y confidencialidad"
+    ],
+    "descripcion": "Lista de cláusulas básicas para freelancers en Colombia. Guía informativa, no es asesoría legal."
+  },
+  {
+    "id": "tasa-ea-mensual",
+    "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
+    "titulo": "Tasa E.A. vs mensual: no se dividen entre 12",
+    "puntos": [
+      "De E.A. a mensual: (1 + E.A.)^(1/12) − 1",
+      "28% E.A. equivale a cerca de 2,08% mensual",
+      "2,1% mensual no es 25,2% anual: es cerca de 28,3% E.A.",
+      "Compara créditos siempre con la misma tasa"
+    ],
+    "descripcion": "Cómo convertir la tasa efectiva anual a mensual y al revés, con ejemplo en pesos."
+  },
+  {
+    "id": "prima-formula-calculo",
+    "pagina": "como-calcular-la-prima-de-servicios-colombia",
+    "titulo": "¿Cuánto te toca de prima de servicios? La cuenta paso a paso",
+    "puntos": [
+      "Prima = (salario × días del semestre) ÷ 360",
+      "Con 180 días es medio mes de salario",
+      "Si el salario incluye auxilio de transporte, súmalo",
+      "Ejemplo: $2.000.000 con 180 días = $1.000.000"
+    ],
+    "descripcion": "Calculadora y fórmula de la prima de servicios en Colombia, con ejemplo en pesos."
+  },
+  {
+    "id": "prima-fechas-medio-semestre",
+    "pagina": "como-calcular-la-prima-de-servicios-colombia",
+    "titulo": "Prima de servicios: ¿y si entraste a mitad del semestre?",
+    "puntos": [
+      "Solo cuentas los días que trabajaste",
+      "Con 90 días y $2.000.000: $500.000",
+      "La prima se paga a más tardar el 30 de junio y el 20 de diciembre",
+      "Si facturas con cuenta de cobro, no te corresponde"
+    ],
+    "descripcion": "Cómo se calcula la prima cuando no trabajaste todo el semestre, con ejemplo."
+  },
+  {
+    "id": "cesantias-formula-intereses",
+    "pagina": "como-calcular-cesantias-e-intereses-colombia",
+    "titulo": "Cesantías e intereses: calcula cuánto te deben",
+    "puntos": [
+      "Cesantías = (salario × días del año) ÷ 360",
+      "Intereses = cesantías × días × 12% ÷ 360",
+      "Con $2.000.000 y 360 días: cesantías $2.000.000 e intereses $240.000",
+      "Intereses se pagan al trabajador a más tardar el 31 de enero"
+    ],
+    "descripcion": "Fórmulas y ejemplo en pesos para calcular las cesantías y sus intereses en Colombia."
+  },
+  {
+    "id": "cesantias-fechas-retiro",
+    "pagina": "como-calcular-cesantias-e-intereses-colombia",
+    "titulo": "Cesantías: fechas clave y cuándo se pueden retirar",
+    "puntos": [
+      "El empleador las consigna al fondo a más tardar el 14 de febrero",
+      "Los intereses van directo a ti, a más tardar el 31 de enero",
+      "Solo se retiran en casos permitidos: vivienda, educación o fin del contrato",
+      "Con 180 días y $2.000.000: cesantías $1.000.000"
+    ],
+    "descripcion": "Las fechas importantes de cesantías e intereses en Colombia y qué hacer con ese dinero."
+  },
+  {
+    "id": "vacaciones-formula-pago",
+    "pagina": "como-calcular-vacaciones-colombia",
+    "titulo": "¿Cuánto te pagan de vacaciones? Fórmula y ejemplo",
+    "puntos": [
+      "Pago = (salario ÷ 30) × días de vacaciones",
+      "Se usa el salario básico, sin auxilio de transporte",
+      "Con $2.000.000 un día vale $66.667",
+      "15 días hábiles = $1.000.000 en el ejemplo"
+    ],
+    "descripcion": "Cómo calcular el pago de vacaciones en Colombia con ejemplo en pesos."
+  },
+  {
+    "id": "vacaciones-dias-causados",
+    "pagina": "como-calcular-vacaciones-colombia",
+    "titulo": "¿Cuántos días de vacaciones llevas causados?",
+    "puntos": [
+      "Días causados = días trabajados × 15 ÷ 360",
+      "Con 180 días trabajados llevas 7,5 días",
+      "Se puede compensar en dinero hasta la mitad por acuerdo",
+      "Si termina el contrato, las pendientes se pagan en dinero"
+    ],
+    "descripcion": "Cuántos días de vacaciones llevas y cuándo se pueden pagar en dinero en Colombia."
+  },
+  {
+    "id": "fondo-emergencia-meta",
+    "pagina": "como-armar-fondo-de-emergencia-colombia",
+    "titulo": "¿Cuánto debe tener tu fondo de emergencia? Meta y ejemplo",
+    "puntos": [
+      "Empleado con sueldo fijo: 3 meses de gastos fijos",
+      "Independiente o ingresos variables: 6 meses",
+      "Con gastos de $2.000.000, la meta de 3 meses es $6.000.000",
+      "Ahorrando $250.000 al mes llegas en 24 meses (ejemplo)"
+    ],
+    "descripcion": "Cuánto ahorrar para un fondo de emergencia en Colombia, con ejemplo en pesos."
+  },
+  {
+    "id": "fondo-emergencia-donde",
+    "pagina": "como-armar-fondo-de-emergencia-colombia",
+    "titulo": "¿Dónde guardar el fondo de emergencia? 3 reglas",
+    "puntos": [
+      "Que puedas sacarlo en pocos días sin perder plata",
+      "Que sea seguro: entidad vigilada por la Superfinanciera",
+      "Que no sea tu cuenta del día a día",
+      "Si 24 meses es mucho, empieza con 1 mes de gastos"
+    ],
+    "descripcion": "Dónde guardar tu fondo de emergencia en Colombia y cómo empezar con poco."
+  },
+  {
+    "id": "seguridad-social-ibc",
+    "pagina": "seguridad-social-independientes-colombia",
+    "titulo": "Seguridad social de independientes: cómo se calcula el IBC",
+    "puntos": [
+      "El IBC es en general el 40% de tus ingresos del mes",
+      "Nunca menos de un salario mínimo",
+      "Salud 12,5% y pensión 16% del IBC; ARL aparte",
+      "Ejemplo: ingresos de $6.000.000, pagas cerca de $696.500"
+    ],
+    "descripcion": "Cómo calcular salud, pensión y ARL siendo independiente en Colombia, con ejemplo."
+  },
+  {
+    "id": "seguridad-social-tarifa",
+    "pagina": "seguridad-social-independientes-colombia",
+    "titulo": "Freelance en Colombia: mete la seguridad social en tu tarifa",
+    "puntos": [
+      "Tú pagas salud, pensión y ARL por tu cuenta",
+      "No tienes prima, cesantías ni vacaciones pagadas",
+      "Súmalo a lo que necesitas ganar al mes",
+      "Guarda los comprobantes: muchos clientes los piden"
+    ],
+    "descripcion": "Cómo incluir seguridad social en lo que cobras como independiente en Colombia."
+  },
+  {
+    "id": "liquidacion-ejemplo",
+    "pagina": "calculadora-liquidacion-laboral-colombia",
+    "titulo": "Calculadora de liquidación laboral Colombia: ejemplo en pesos",
+    "puntos": [
+      "Prima + cesantías + intereses + vacaciones",
+      "Con salario de $2.000.000 y 270 días, el ejemplo da $2.885.000",
+      "Calculadora gratis: la cuenta se hace en tu navegador",
+      "No incluye indemnización por despido sin justa causa"
+    ],
+    "descripcion": "Calcula tu liquidación laboral en Colombia con una calculadora gratis y un ejemplo."
+  },
+  {
+    "id": "liquidacion-formulas",
+    "pagina": "calculadora-liquidacion-laboral-colombia",
+    "titulo": "Fórmulas de la liquidación laboral en Colombia",
+    "puntos": [
+      "Prima: (salario + auxilio) × días del semestre ÷ 360",
+      "Cesantías: (salario + auxilio) × días del año ÷ 360",
+      "Intereses: cesantías × días × 12% ÷ 360",
+      "Vacaciones: salario × días sin tomar ÷ 720"
+    ],
+    "descripcion": "Las fórmulas de prima, cesantías, intereses y vacaciones para tu liquidación en Colombia."
+  },
+  {
+    "id": "abonar-acortar-plazo",
+    "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
+    "titulo": "¿Abonar a capital y acortar el plazo o bajar la cuota?",
+    "puntos": [
+      "Ejemplo: crédito de $10.000.000, 60 meses, 24% E.A.",
+      "Abono de $2.000.000 en el mes 12",
+      "Acortar plazo ahorra ≈ $2.153.000 de intereses",
+      "Bajar la cuota ahorra ≈ $1.009.000"
+    ],
+    "descripcion": "Con el mismo abono, acortar el plazo ahorra más del doble de intereses. Cifras de ejemplo."
+  },
+  {
+    "id": "abonar-antes-de-abonar",
+    "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
+    "titulo": "Antes de abonar a capital a tu crédito, revisa esto",
+    "puntos": [
+      "Pregunta si hay penalización por pago anticipado",
+      "Pide por escrito que se aplique a capital",
+      "No abones si te quedas sin colchón",
+      "Arma primero tu fondo de emergencia"
+    ],
+    "descripcion": "Qué revisar antes de hacer un abono extra a tu crédito en Colombia."
+  },
+  {
+    "id": "margen-40-ejemplo",
+    "pagina": "como-calcular-precio-de-venta-y-margen",
+    "titulo": "¿Margen del 40%? Puede que solo ganes 28,6%",
+    "puntos": [
+      "Costo: $13.500",
+      "Markup 40% → precio $18.900",
+      "Margen 40% sobre el precio → $22.500",
+      "Un 40% sobre el costo deja 28,6% sobre el precio"
+    ],
+    "descripcion": "No confundas markup con margen: cómo calcular el precio de venta con ejemplos."
+  },
+  {
+    "id": "deudas-que-pagar-primero",
+    "pagina": "como-salir-de-deudas-bola-de-nieve-avalancha",
+    "titulo": "¿Qué deuda pagar primero? Bola de nieve o avalancha",
+    "puntos": [
+      "Bola de nieve: el extra va a la deuda más pequeña",
+      "Avalancha: el extra va a la de interés más alto",
+      "Paga siempre el mínimo de todas",
+      "El mejor método es el que sí vas a seguir"
+    ],
+    "descripcion": "Guía para salir de deudas en Colombia con los dos métodos y un ejemplo."
+  },
+  {
+    "id": "tasa-28-ea-a-mensual",
+    "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
+    "titulo": "28% E.A. no es 2,33% mensual: así se convierte",
+    "puntos": [
+      "Mensual = (1 + E.A.)^(1/12) − 1",
+      "28% E.A. ≈ 2,08% mensual",
+      "2,1% mensual ≈ 28,3% E.A., no 25,2%",
+      "En Excel: =(1+0,28)^(1/12)-1"
+    ],
+    "descripcion": "Cómo pasar de tasa efectiva anual a mensual y al revés, con ejemplo."
+  },
+  {
+    "id": "contrato-servicios-checklist",
+    "pagina": "contrato-prestacion-de-servicios-freelance-colombia",
+    "titulo": "¿Qué debe tener un contrato de servicios freelance?",
+    "puntos": [
+      "Quiénes son las partes",
+      "Qué se entrega y en qué plazo",
+      "Valor y forma de pago",
+      "Cómo se termina el contrato"
+    ],
+    "descripcion": "Guía con las partes de un contrato de prestación de servicios para freelancers en Colombia."
+  },
+  {
+    "id": "horas-extra-porcentajes",
+    "pagina": "como-calcular-horas-extra-y-recargos-colombia",
+    "titulo": "¿Cuánto te pagan la hora extra en Colombia? Porcentajes",
+    "puntos": [
+      "Extra diurna: +25 %",
+      "Recargo nocturno: +35 %",
+      "Extra nocturna: +75 %",
+      "Domingo o festivo: +90 % desde julio de 2026"
+    ],
+    "descripcion": "Guía con los porcentajes de horas extra y recargos en Colombia y un ejemplo en pesos."
+  },
+  {
+    "id": "horas-extra-valor-hora",
+    "pagina": "como-calcular-horas-extra-y-recargos-colombia",
+    "titulo": "Cómo sacar el valor de tu hora de trabajo (jornada de 42 horas)",
+    "puntos": [
+      "Valor de la hora = sueldo ÷ 210",
+      "$2.000.000 ÷ 210 = $9.524",
+      "Extra diurna: $11.905",
+      "Extra nocturna: $16.667"
+    ],
+    "descripcion": "Cómo calcular el valor de la hora y de las horas extra con la jornada de 42 horas, con ejemplo."
+  },
+  {
+    "id": "iva-error-comun",
+    "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+    "titulo": "Error común con el IVA: no se resta el 19 % del total",
+    "puntos": [
+      "Total ÷ 1,19 = precio sin IVA",
+      "$119.000 ÷ 1,19 = $100.000",
+      "Restar 19 % da $96.390: está mal",
+      "El IVA se calcula sobre la base"
+    ],
+    "descripcion": "Cómo quitar el IVA de un precio sin equivocarte, con ejemplos de cuentas."
+  },
+  {
+    "id": "iva-negocio-pequeno-ejemplo",
+    "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+    "titulo": "Cómo poner precio con IVA a tu producto (ejemplo)",
+    "puntos": [
+      "Compras a $40.000 sin IVA",
+      "Ganas 50 %: $60.000 sin IVA",
+      "Con IVA: $60.000 × 1,19 = $71.400",
+      "De eso, $11.400 es IVA, no ganancia"
+    ],
+    "descripcion": "Ejemplo para negocio pequeño: del costo al precio final con IVA del 19 %."
+  },
+  {
+    "id": "cotizacion-precio-ejemplo",
+    "pagina": "como-hacer-una-cotizacion-freelance",
+    "titulo": "Cómo calcular el precio de una cotización por horas",
+    "puntos": [
+      "Horas × valor por hora",
+      "Suma un colchón de 15 % a 20 %",
+      "Ejemplo: 14 horas × $40.000",
+      "Total del ejemplo: $644.000"
+    ],
+    "descripcion": "Ejemplo de cotización por horas con colchón para imprevistos y revisiones."
+  },
+  {
+    "id": "cotizacion-no-incluye",
+    "pagina": "como-hacer-una-cotizacion-freelance",
+    "titulo": "Cotización freelance: escribe lo que NO incluye",
+    "puntos": [
+      "Cambios extra",
+      "Viajes",
+      "Licencias de terceros",
+      "Evita malentendidos con el cliente"
+    ],
+    "descripcion": "Por qué conviene dejar escrito lo que no incluye tu cotización."
+  },
+  {
+    "id": "diciembre-regalos-maximo",
+    "pagina": "presupuesto-de-diciembre-y-gastos-de-fin-de-ano",
+    "titulo": "Lista de regalos con valor máximo: cómo no pasarte",
+    "puntos": [
+      "Escribe a quién y cuánto máximo",
+      "Si suma más que tu tope, recorta",
+      "Un detalle hecho por ti o amigo secreto",
+      "Compra con plata de la cuenta, no en cuotas"
+    ],
+    "descripcion": "Una forma sencilla de planear los regalos de fin de año sin gastar de más."
+  },
+  {
+    "id": "diciembre-reserva-enero",
+    "pagina": "presupuesto-de-diciembre-y-gastos-de-fin-de-ano",
+    "titulo": "Aparta ya la plata de enero: arriendo, útiles, matrículas",
+    "puntos": [
+      "Enero es donde más se aprietan las familias",
+      "Sepárala antes de gastar en fiestas",
+      "Ejemplo: $700.000 de reserva",
+      "No cuentes con plata que aún no tienes"
+    ],
+    "descripcion": "Cómo reservar el dinero de enero desde diciembre para no endeudarte."
+  }
 ]

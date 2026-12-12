@@ -1220,5 +1220,59 @@
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-horas-extra-valor-hora.png" type="image/png" length="75725"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-horas-extra-valor-hora.png" medium="image" type="image/png"/>
   </item>
+  <item>
+    <title>Error común con el IVA: no se resta el 19 % del total</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-sacar-el-iva-de-un-precio-colombia/</link>
+    <guid isPermaLink="false">extra-iva-error-comun.png</guid>
+    <pubDate>Fri, 11 Dec 2026 14:15:00 +0000</pubDate>
+    <description>Cómo quitar el IVA de un precio sin equivocarte, con ejemplos de cuentas.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-iva-error-comun.png" type="image/png" length="71438"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-iva-error-comun.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Cómo poner precio con IVA a tu producto (ejemplo)</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-sacar-el-iva-de-un-precio-colombia/</link>
+    <guid isPermaLink="false">extra-iva-negocio-pequeno-ejemplo.png</guid>
+    <pubDate>Fri, 11 Dec 2026 14:16:00 +0000</pubDate>
+    <description>Ejemplo para negocio pequeño: del costo al precio final con IVA del 19 %.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-iva-negocio-pequeno-ejemplo.png" type="image/png" length="80551"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-iva-negocio-pequeno-ejemplo.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Cómo calcular el precio de una cotización por horas</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-hacer-una-cotizacion-freelance/</link>
+    <guid isPermaLink="false">extra-cotizacion-precio-ejemplo.png</guid>
+    <pubDate>Fri, 11 Dec 2026 14:17:00 +0000</pubDate>
+    <description>Ejemplo de cotización por horas con colchón para imprevistos y revisiones.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cotizacion-precio-ejemplo.png" type="image/png" length="75051"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cotizacion-precio-ejemplo.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Cotización freelance: escribe lo que NO incluye</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-hacer-una-cotizacion-freelance/</link>
+    <guid isPermaLink="false">extra-cotizacion-no-incluye.png</guid>
+    <pubDate>Fri, 11 Dec 2026 14:18:00 +0000</pubDate>
+    <description>Por qué conviene dejar escrito lo que no incluye tu cotización.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cotizacion-no-incluye.png" type="image/png" length="63253"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cotizacion-no-incluye.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Lista de regalos con valor máximo: cómo no pasarte</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/presupuesto-de-diciembre-y-gastos-de-fin-de-ano/</link>
+    <guid isPermaLink="false">extra-diciembre-regalos-maximo.png</guid>
+    <pubDate>Fri, 11 Dec 2026 14:19:00 +0000</pubDate>
+    <description>Una forma sencilla de planear los regalos de fin de año sin gastar de más.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-diciembre-regalos-maximo.png" type="image/png" length="78690"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-diciembre-regalos-maximo.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Aparta ya la plata de enero: arriendo, útiles, matrículas</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/presupuesto-de-diciembre-y-gastos-de-fin-de-ano/</link>
+    <guid isPermaLink="false">extra-diciembre-reserva-enero.png</guid>
+    <pubDate>Fri, 11 Dec 2026 14:20:00 +0000</pubDate>
+    <description>Cómo reservar el dinero de enero desde diciembre para no endeudarte.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-diciembre-reserva-enero.png" type="image/png" length="71879"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-diciembre-reserva-enero.png" medium="image" type="image/png"/>
+  </item>
 </channel>
 </rss>
