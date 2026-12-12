@@ -106,5 +106,29 @@
    "Cotizador por horas"
   ],
   "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y tarifa por hora. USD 9, pago único."
+ },
+ {
+  "id": "prestamo-amortizacion-c",
+  "pagina": "prestamo-amortizacion",
+  "titulo": "¿Cuánto pagas de intereses por tu crédito? Calcúlalo en Excel",
+  "puntos": [
+   "Cuota mensual con tu tasa efectiva anual",
+   "Intereses totales de todo el crédito",
+   "Tabla mes a mes hasta 120 meses",
+   "Sirve en Excel y en Google Sheets"
+  ],
+  "descripcion": "Simulador de crédito en pesos colombianos: escribes valor, tasa E.A. y meses, y ves la cuota, los intereses y la tabla de amortización. USD 6, pago único."
+ },
+ {
+  "id": "prestamo-amortizacion-d",
+  "pagina": "prestamo-amortizacion",
+  "titulo": "¿Vale la pena abonar extra a tu crédito? Mira cuánto ahorras",
+  "puntos": [
+   "Anota un abono extra en cualquier mes",
+   "La cuota sigue igual y terminas antes",
+   "Ves los intereses que te ahorras",
+   "Compara dos ofertas de crédito"
+  ],
+  "descripcion": "Plantilla en Excel con abonos extra y comparador de dos créditos, en pesos colombianos. Mira cuánto interés ahorras antes de decidir. USD 6, pago único."
  }
 ]

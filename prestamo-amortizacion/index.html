@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es" data-type="software" data-ground="sky" data-radius="sharp" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de crédito y tabla de amortización en Excel (Colombia, pesos) – USD 6</title>
+<meta name="description" content="Plantilla en Excel para calcular la cuota, los intereses y la tabla de amortización de un crédito en pesos colombianos, con abonos extra y comparador de dos ofertas. USD 6.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de crédito y tabla de amortización en Excel (Colombia, pesos) – USD 6">
+<meta property="og:description" content="Plantilla en Excel para calcular la cuota, los intereses y la tabla de amortización de un crédito en pesos colombianos, con abonos extra y comparador de dos ofertas. USD 6.">
+<meta property="og:image" content="https://pserranomustafa-creator.github.io/fabrica-sitio/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<link rel="canonical" href="https://pserranomustafa-creator.github.io/fabrica-sitio/prestamo-amortizacion/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="../assets/tienda.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+</head>
+<body>
+<!-- deal: igual que la portada (hero split en las páginas de producto) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="../"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kit Práctico</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="../#plantillas">Plantillas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4"><p class="t-label">Para tu casa</p>
+              <a href="../presupuesto-mensual/">Presupuesto mensual<span>Lo planeado contra lo real</span></a>
+              <a href="../prestamo-amortizacion/">Simulador de crédito<span>Cuota, intereses y abonos extra</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">Para tu negocio</p>
+              <a href="../inventario-ventas/">Inventario y ventas<span>Stock, reponer y ganancia</span></a>
+              <a href="../kit-freelancers/">Kit de cobro para freelancers<span>Quién te debe y cuánto cobrar</span></a></div>
+            <div class="menu-col span-4"><p class="t-label">Gratis</p>
+              <a href="../cuenta-de-cobro-gratis/">Cuenta de cobro<span>Hecha en tu navegador</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="../#compra">Compra</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#gratis">Gratis</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://paypal.me/empresa707/6USD">Comprar por USD 6 con PayPal</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-5">
+          <p class="hero-notice">USD 6 · pago único · descarga al momento</p>
+          <h1 id="hero-h">Simulador de crédito en Excel, en pesos</h1>
+          <p class="t-lead">Escribes cuánto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cuánto ahorras si abonas extra.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://paypal.me/empresa707/6USD">Comprar por USD 6 con PayPal<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Precio</dt><dd>USD 6</dd></div>
+            <div><dt>Archivo</dt><dd>.xlsx</dd></div>
+            <div><dt>Abre en</dt><dd>Excel y Google Sheets</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual hoja-marco span-7 start-6" role="img" aria-label="La plantilla Simulador de crédito y tabla de amortización en Excel abierta con datos de ejemplo">
+          <div class="hoja" aria-hidden="true"><div class="hoja__bar"><span class="hoja__dots"><i></i><i></i><i></i></span><b>prestamo-amortizacion-colombia.xlsx</b></div><div class="hoja__grid hoja__grid--4"><span class="hoja__h">Mes</span><span class="hoja__h n">Cuota</span><span class="hoja__h n">Intereses</span><span class="hoja__h n">Saldo</span><span class="">1</span><span class="n">517.326</span><span class="n">180.876</span><span class="n">9.663.549</span><span class="">2</span><span class="n">517.326</span><span class="n">174.790</span><span class="n">9.321.013</span><span class="">3</span><span class="n">517.326</span><span class="n">168.600</span><span class="n">8.972.287</span><span class="">4</span><span class="n">517.326</span><span class="n">162.289</span><span class="n">8.617.250</span><span class="hoja__t ">Intereses 24 meses</span><span class="hoja__t n"></span><span class="hoja__t n">2.415.833</span><span class="hoja__t n"></span></div><div class="hoja__tabs"><span class="on">Crédito</span><span>Tabla</span><span>Comparar</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trae" aria-labelledby="trae-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="trae-h">Lo que trae el archivo. <span class="muted">Escribes en las celdas blancas y el resto se calcula solo.</span></h2></div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Cuota e intereses al instante</h3>
+          <p>Valor, tasa efectiva anual y plazo; salen la cuota mensual y lo que pagas en total.</p>
+          <div class="panel" role="img" aria-label="Cuota e intereses al instante: Dato, Valor"><div class="hoja hoja--mini" aria-hidden="true"><div class="hoja__grid hoja__grid--2"><span class="hoja__h">Dato</span><span class="hoja__h n">Valor</span><span class="">Crédito</span><span class="n">10.000.000</span><span class="">Tasa E.A.</span><span class="n">24%</span><span class="">Cuota mensual</span><span class="n">517.326</span></div><div class="hoja__tabs"><span class="on">Crédito</span></div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Tabla de amortización mes a mes</h3>
+          <p>Cuánto de cada cuota va a intereses y cuánto a capital, hasta 120 meses.</p>
+          <div class="panel" role="img" aria-label="Tabla de amortización mes a mes: Mes, Intereses, Capital"><div class="hoja hoja--mini" aria-hidden="true"><div class="hoja__grid hoja__grid--3"><span class="hoja__h">Mes</span><span class="hoja__h n">Intereses</span><span class="hoja__h n">Capital</span><span class="">1</span><span class="n">180.876</span><span class="n">336.451</span><span class="">2</span><span class="n">174.790</span><span class="n">342.536</span><span class="">3</span><span class="n">168.600</span><span class="n">348.727</span></div><div class="hoja__tabs"><span class="on">Tabla</span></div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Abonos extra y comparador</h3>
+          <p>Anota un abono extra en cualquier mes y mira cuánto interés ahorras; compara dos ofertas de crédito.</p>
+          <div class="panel" role="img" aria-label="Abonos extra y comparador: Oferta, Cuota, Intereses"><div class="hoja hoja--mini" aria-hidden="true"><div class="hoja__grid hoja__grid--3"><span class="hoja__h">Oferta</span><span class="hoja__h n">Cuota</span><span class="hoja__h n">Intereses</span><span class="">A: 24 meses al 24%</span><span class="n">517.326</span><span class="n">2.415.833</span><span class="">B: 36 meses al 21%</span><span class="n">367.644</span><span class="n">3.235.195</span></div><div class="hoja__tabs"><span class="on">Comparar</span></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="compra" aria-labelledby="compra-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="compra-h">Tu plantilla en 3 pasos. <span class="muted">Tarda unos dos minutos.</span></h2></div>
+      <div class="grid">
+        <article class="card card--row span-4"><span class="step-num">1</span><h3>Paga con PayPal</h3>
+          <p>El botón abre PayPal con USD 6 ya puestos. PayPal cobra y te manda el recibo.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="../assets/icons/paypal.svg" alt="" width="48" height="56"><b>USD 6</b></div></div></article>
+        <article class="card card--row span-4"><span class="step-num">2</span><h3>Abre la página de descarga</h3>
+          <p>Vuelves aquí y pulsas “Ya pagué”. No hay que crear cuenta ni esperar un correo.</p>
+          <div class="panel"><div class="descarga-mini" aria-hidden="true"><img src="../assets/icons/xlsx.svg" alt="" width="32" height="32"><span>prestamo-amortizacion-colombia.xlsx</span><i class="chip">Descargar</i></div></div></article>
+        <article class="card card--row span-4"><span class="step-num">3</span><h3>Úsala en Excel o Google Sheets</h3>
+          <p>Abres el archivo, escribes tus datos y los totales se calculan solos, también en el celular.</p>
+          <div class="panel"><div class="logo-pago" aria-hidden="true"><img src="../assets/icons/xlsx.svg" alt="" width="56" height="56"><img src="../assets/icons/google-sheets.svg" alt="" width="56" height="56"></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="preguntas-h">Preguntas sobre esta plantilla</h2></div>
+      <div class="grid grid--top">
+        <div class="faq span-7">
+          <div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Pagas en PayPal, vuelves a esta página y pulsas “Ya pagué”. Ahí descargas el archivo .xlsx al momento.</p></div>
+          <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son USD 6 una sola vez y el archivo queda tuyo.</p></div>
+          <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
+          <div class="faq__item"><h3>¿Esto es asesoría contable?</h3><p>No. Es una herramienta para organizarte; no reemplaza a un contador ni la facturación electrónica.</p></div>
+        </div>
+        <div class="span-5 start-8 stack-4 otros">
+          <p class="t-label muted">Otras plantillas</p>
+          <a class="card otros__item" href="../presupuesto-mensual/"><span class="t-card">Presupuesto mensual en Excel</span><span class="muted">USD 7</span></a><a class="card otros__item" href="../inventario-ventas/"><span class="t-card">Inventario y ventas en Excel</span><span class="muted">USD 8</span></a><a class="card otros__item" href="../kit-freelancers/"><span class="t-card">Kit de cobro para freelancers</span><span class="muted">USD 9</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing footer--statement g2" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Simulador de crédito y tabla de amortización en Excel por USD 6</h2><p>Pago único con PayPal y descarga al momento.</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://paypal.me/empresa707/6USD">Comprar por USD 6 con PayPal<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-3 stack-4">
+          <a class="nav__logo" href="../"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kit Práctico</a>
+          <p class="footer__lede">Plantillas de Excel en pesos y guías gratis sobre plata, para Colombia.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Plata personal</h3><ul>
+          <li><a href="../como-hacer-un-presupuesto-mensual/">Presupuesto mensual</a></li>
+          <li><a href="../regla-50-30-20-colombia/">Regla 50/30/20</a></li>
+          <li><a href="../como-armar-fondo-de-emergencia-colombia/">Fondo de emergencia</a></li>
+          <li><a href="../como-salir-de-deudas-bola-de-nieve-avalancha/">Salir de deudas</a></li>
+          <li><a href="../gastos-hormiga-que-son-y-como-controlarlos/">Gastos hormiga</a></li>
+          <li><a href="../presupuesto-de-diciembre-y-gastos-de-fin-de-ano/">Presupuesto de diciembre</a></li>
+          <li><a href="../tasa-efectiva-anual-vs-mensual-colombia/">Tasa efectiva anual</a></li>
+        </ul></div>
+        <div class="span-3 footer__col"><h3>Trabajo y freelance</h3><ul>
+          <li><a href="../como-hacer-una-cuenta-de-cobro/">Cuenta de cobro</a></li>
+          <li><a href="../cuenta-de-cobro-o-factura/">Cuenta de cobro o factura</a></li>
+          <li><a href="../como-hacer-una-cotizacion-freelance/">Cotización</a></li>
+          <li><a href="../cuanto-cobrar-por-hora-freelance-colombia/">Cuánto cobrar por hora</a></li>
+          <li><a href="../contrato-prestacion-de-servicios-freelance-colombia/">Contrato de servicios</a></li>
+          <li><a href="../como-hacer-un-recordatorio-de-pago-cliente-colombia/">Recordatorio de pago</a></li>
+          <li><a href="../como-cobrar-a-un-cliente-freelance/">Cobrar a un cliente</a></li>
+          <li><a href="../seguridad-social-independientes-colombia/">Seguridad social</a></li>
+          <li><a href="../como-calcular-la-prima-de-servicios-colombia/">Prima de servicios</a></li>
+          <li><a href="../como-calcular-cesantias-e-intereses-colombia/">Cesantías</a></li>
+          <li><a href="../como-calcular-vacaciones-colombia/">Vacaciones</a></li>
+        </ul></div>
+        <div class="span-3 footer__col"><h3>Negocio pequeño</h3><ul>
+          <li><a href="../como-llevar-inventario-negocio-pequeno/">Llevar el inventario</a></li>
+          <li><a href="../como-calcular-precio-de-venta-y-margen/">Precio de venta y margen</a></li>
+          <li><a href="../como-calcular-punto-de-equilibrio-negocio/">Punto de equilibrio</a></li>
+          <li><a href="../flujo-de-caja-negocio-pequeno/">Flujo de caja</a></li>
+          <li><a href="../como-separar-finanzas-personales-y-del-negocio/">Separar las finanzas</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Kit Práctico</span>
+        <span>Los nombres y logos de productos son marcas de sus dueños.</span>
+      </div>
+    
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Acción rápida"><a class="btn btn--primary" href="https://paypal.me/empresa707/6USD">Comprar por USD 6 con PayPal</a></nav>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
+</body>
+</html>

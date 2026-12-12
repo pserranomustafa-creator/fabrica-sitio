@@ -27,7 +27,7 @@ PRODUCTOS = [
         "h1": "Presupuesto mensual en Excel, en pesos",
         "lead": "Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta.",
         "archivo": "presupuesto-mensual-colombia.xlsx",
-        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "tasa", "diciembre"],
+        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "diciembre"],
         "hero": {"cols": ["Categoría", "Planeado", "Real", "Diferencia"], "filas": [
             ["Vivienda", "1.200.000", "1.200.000", "0"], ["Mercado", "800.000", "865.400", "−65.400"],
             ["Transporte", "300.000", "241.000", "59.000"], ["Servicios", "260.000", "248.900", "11.100"]],
@@ -85,6 +85,28 @@ PRODUCTOS = [
              ["Dato", "Valor"], [["Meta al mes", "4.000.000"], ["Horas facturables", "100"], ["Tarifa por hora", "40.000"]], "Cotizador"),
         ],
         "cifra": "100 cuentas de cobro",
+    },
+    {
+        "slug": "prestamo-amortizacion", "precio": 6, "nombre": "Simulador de crédito y tabla de amortización en Excel",
+        "titulo": "Simulador de crédito y tabla de amortización en Excel (Colombia, pesos) – USD 6",
+        "descripcion": "Plantilla en Excel para calcular la cuota, los intereses y la tabla de amortización de un crédito en pesos colombianos, con abonos extra y comparador de dos ofertas. USD 6.",
+        "h1": "Simulador de crédito en Excel, en pesos",
+        "lead": "Escribes cuánto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cuánto ahorras si abonas extra.",
+        "archivo": "prestamo-amortizacion-colombia.xlsx",
+        "palabras": ["tasa-efectiva", "credito", "prestamo", "amortizacion"],
+        "hero": {"cols": ["Mes", "Cuota", "Intereses", "Saldo"], "filas": [
+            ["1", "517.326", "180.876", "9.663.549"], ["2", "517.326", "174.790", "9.321.013"],
+            ["3", "517.326", "168.600", "8.972.287"], ["4", "517.326", "162.289", "8.617.250"]],
+            "total": ["Intereses 24 meses", "", "2.415.833", ""], "tabs": ["Crédito", "Tabla", "Comparar"]},
+        "hojas": [
+            ("Cuota e intereses al instante", "Valor, tasa efectiva anual y plazo; salen la cuota mensual y lo que pagas en total.",
+             ["Dato", "Valor"], [["Crédito", "10.000.000"], ["Tasa E.A.", "24%"], ["Cuota mensual", "517.326"]], "Crédito"),
+            ("Tabla de amortización mes a mes", "Cuánto de cada cuota va a intereses y cuánto a capital, hasta 120 meses.",
+             ["Mes", "Intereses", "Capital"], [["1", "180.876", "336.451"], ["2", "174.790", "342.536"], ["3", "168.600", "348.727"]], "Tabla"),
+            ("Abonos extra y comparador", "Anota un abono extra en cualquier mes y mira cuánto interés ahorras; compara dos ofertas de crédito.",
+             ["Oferta", "Cuota", "Intereses"], [["A: 24 meses al 24%", "517.326", "2.415.833"], ["B: 36 meses al 21%", "367.644", "3.235.195"]], "Comparar"),
+        ],
+        "cifra": "120 meses",
     },
 ]
 
@@ -155,7 +177,8 @@ def menu(pre, boton_txt, boton_href):
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-4"><p class="t-label">Para tu casa</p>
-              <a href="{pre}presupuesto-mensual/">Presupuesto mensual<span>Lo planeado contra lo real</span></a></div>
+              <a href="{pre}presupuesto-mensual/">Presupuesto mensual<span>Lo planeado contra lo real</span></a>
+              <a href="{pre}prestamo-amortizacion/">Simulador de crédito<span>Cuota, intereses y abonos extra</span></a></div>
             <div class="menu-col span-4"><p class="t-label">Para tu negocio</p>
               <a href="{pre}inventario-ventas/">Inventario y ventas<span>Stock, reponer y ganancia</span></a>
               <a href="{pre}kit-freelancers/">Kit de cobro para freelancers<span>Quién te debe y cuánto cobrar</span></a></div>
