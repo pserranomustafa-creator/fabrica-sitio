@@ -214,5 +214,29 @@
    "Todo en pesos, sin registrarte"
   ],
   "descripcion": "Calcula tu liquidación al terminar el contrato en Colombia: prima, cesantías, intereses, vacaciones y salario pendiente. Calculadora gratis con ejemplo."
+ },
+ {
+  "id": "iva-sacar-del-total",
+  "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+  "titulo": "¿Cómo quitar el IVA de un total? (el error de restar 19 %)",
+  "puntos": [
+   "Precio sin IVA = total ÷ 1,19",
+   "No se resta el 19 % del total",
+   "$119.000 → base $100.000 + IVA $19.000",
+   "Tabla con ejemplos en pesos"
+  ],
+  "descripcion": "Cómo sacar el IVA del 19 % de un precio en Colombia, con fórmulas y una tabla de ejemplos. Incluye el error más común al quitar el IVA."
+ },
+ {
+  "id": "iva-precio-de-venta",
+  "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+  "titulo": "Cómo sumar el IVA a tu precio de venta (19 %) en Colombia",
+  "puntos": [
+   "Total con IVA = precio × 1,19",
+   "Costo y precio siempre sin IVA",
+   "Ejemplo: $60.000 pasa a $71.400",
+   "El IVA no es ganancia tuya"
+  ],
+  "descripcion": "Cómo poner el precio de venta con IVA en un negocio pequeño de Colombia, con un ejemplo en pesos y cuándo no aplica el 19 %."
  }
 ]
