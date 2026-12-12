@@ -1030,5 +1030,29 @@
    "Revisa tu margen antes de la oferta"
   ],
   "descripcion": "Cuánto le cuesta a un negocio pequeño regalar un descuento, con ejemplo inventado en pesos."
+ },
+ {
+  "id": "comision-cuanto-te-queda",
+  "pagina": "como-calcular-comision-de-ventas-porcentaje",
+  "titulo": "¿Cuánto te queda después de pagar la comisión de ventas?",
+  "puntos": [
+   "Venta $400.000 con 5 % de comisión",
+   "Comisión: $20.000",
+   "Te quedan $380.000 antes del costo",
+   "Fórmula: venta × porcentaje ÷ 100"
+  ],
+  "descripcion": "Cómo calcular una comisión de ventas en pesos y cuánto te queda, con ejemplos de cuentas."
+ },
+ {
+  "id": "comision-se-lleva-ganancia",
+  "pagina": "como-calcular-comision-de-ventas-porcentaje",
+  "titulo": "El 10 % de comisión se llevó el 25 % de mi ganancia",
+  "puntos": [
+   "Vendes a $50.000, costó $30.000",
+   "Ganas $20.000",
+   "Comisión 10 % = $5.000",
+   "Tu ganancia baja a $15.000"
+  ],
+  "descripcion": "Por qué la comisión se mira contra tu margen y no contra el precio. Ejemplo inventado en pesos."
  }
 ]
