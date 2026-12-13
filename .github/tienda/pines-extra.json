@@ -1414,5 +1414,41 @@
       "Fórmula para sacar el precio final"
     ],
     "descripcion": "Aprende a calcular descuentos seguidos y el precio final, con ejemplos simples en pesos."
+  },
+  {
+    "id": "freelance-cobrar-por-partes",
+    "pagina": "como-cobrar-a-un-cliente-freelance",
+    "titulo": "Proyecto largo como freelance: cobra por entregas, no al final",
+    "puntos": [
+      "Divide el pago según las entregas",
+      "Pide anticipo al empezar (muchos piden 30 % a 50 %)",
+      "Envía la cuenta de cobro el mismo día",
+      "Una hoja te muestra quién te debe"
+    ],
+    "descripcion": "Pasos para cobrar mejor como independiente en Colombia: cotiza por escrito, pide anticipo y entrega por partes."
+  },
+  {
+    "id": "recordatorio-mensaje-firme-7-dias",
+    "pagina": "como-hacer-un-recordatorio-de-pago-cliente-colombia",
+    "titulo": "Pasaron 7 días y no te pagan: mensaje firme y amable",
+    "puntos": [
+      "Incluye número, valor y fecha del documento",
+      "Pon una nueva fecha límite",
+      "Pregunta si falta algún dato o certificado",
+      "Tu meta es cobrar, no ganar una discusión"
+    ],
+    "descripcion": "Un mensaje listo para adaptar cuando un cliente no ha pagado a los 7 días, sin pelear."
+  },
+  {
+    "id": "inventario-no-cuadra",
+    "pagina": "como-llevar-inventario-negocio-pequeno",
+    "titulo": "¿Tu inventario nunca cuadra? Esta es la causa más común",
+    "puntos": [
+      "Stock = inicial + compras − ventas",
+      "Anota cada movimiento apenas ocurra",
+      "Cuenta la mercancía real una vez al mes",
+      "Anota diferencias: daños, pérdidas, errores"
+    ],
+    "descripcion": "Cómo llevar el inventario de un negocio pequeño en Excel, paso a paso, con ejemplos en pesos."
   }
 ]
