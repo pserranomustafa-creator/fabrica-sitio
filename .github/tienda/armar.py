@@ -476,7 +476,14 @@ def producto_ld(nombre, desc, url, imagen, pesos, precio_cop, precio_usd):
     if pesos:
         oferta["hasMerchantReturnPolicy"] = {"@type": "MerchantReturnPolicy", "applicableCountry": "CO",
                                              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                                             "merchantReturnDays": 7, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn"}
+                                             "merchantReturnDays": 7, "returnFees": "https://schema.org/FreeReturn"}
+    # producto digital: no hay envío, llega por correo o descarga al momento
+    oferta["shippingDetails"] = {"@type": "OfferShippingDetails",
+                                 "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": oferta["priceCurrency"]},
+                                 "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CO"},
+                                 "deliveryTime": {"@type": "ShippingDeliveryTime",
+                                                  "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                                                  "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}
     d = {"@context": "https://schema.org", "@type": "Product", "name": nombre, "description": desc, "image": imagen,
          "brand": {"@type": "Brand", "name": "Kit Práctico"}, "offers": oferta}
     return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>\n'
