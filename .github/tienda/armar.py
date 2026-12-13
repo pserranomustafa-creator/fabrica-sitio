@@ -9,6 +9,7 @@ Uso (desde la raíz de fabrica-sitio):  python .github/tienda/armar.py
 Solo librería estándar.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -592,6 +593,14 @@ def pagina_guia(carpeta: Path):
         </aside>'''
         boton = ('Ver la plantilla', f'{pre}{p["slug"]}/')
     extra = scripts and f"<!-- guia:scripts -->\n{scripts}\n<!-- guia:scripts-fin -->\n" or "<!-- guia:scripts -->\n<!-- guia:scripts-fin -->\n"
+    if not es_descarga and 'id="calc"' in cuerpo:
+        # al calcular, aparece la plantilla justo debajo del resultado (el momento en que la persona ya confía)
+        cta = (f'<div class="calc-cta"><p class="sello">{e(p["gancho"])}</p>'
+               f'<p><b>{e(p["nombre"])}</b>: {e(p["lead"])}</p>'
+               f'<a class="btn btn--primary" href="{pre}{p["slug"]}/">Ver la plantilla por {precio_txt(p)}{FLECHA}</a></div>')
+        extra += ("<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;"
+                  "f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;"
+                  f"v.insertAdjacentHTML('afterend',{json.dumps(cta)});}},50);}});}})();</script>\n")
     texto = cabeza(titulo, desc, canon, pre, robots=robots)
     texto += MARCA_GUIA + "\n" + menu(pre, boton[0], boton[1])
     texto += f'''<main id="top">

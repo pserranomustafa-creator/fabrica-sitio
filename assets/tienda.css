@@ -191,3 +191,6 @@ main>section.libre>.wrap{height:auto}
 .guia__producto .panel{height:auto;min-height:0;padding:16px;overflow:hidden}
 .guia__producto .panel>.hoja--mini{position:relative;left:auto;right:auto;top:auto}
 .guia__producto>.panel{margin:4px 0 0;border-radius:16px;min-height:0;flex:none}
+.calc-cta{margin:20px 0;padding:20px;border-radius:20px;background:#fff;border:2px solid var(--accent);display:grid;gap:10px;justify-items:start;box-shadow:0 16px 36px -22px rgba(14,124,85,.6)}
+.calc-cta p{margin:0}
+.calc-cta .sello{font-size:13px;white-space:normal}
