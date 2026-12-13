@@ -460,10 +460,26 @@ def pagina_producto(p):
     _qa = [(q, re.sub(r"<[^>]+>", "", a)) for q, a in _qa]
     if _qa:
         texto += '<script type="application/ld+json">' + _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]}, ensure_ascii=False) + '</script>\n'
+    texto += producto_ld(p["nombre"], desc, f'{BASE}{p["slug"]}/', f'{BASE}pines/{p["slug"]}-1.png', pesos, p.get("precio_cop", ""), p["precio"])
     linea = "Pago único en pesos con Hotmart; el archivo llega a tu correo." if pesos else "Pago único con PayPal y descarga al momento."
     texto += pie(pre, f'{p["nombre"]} por {precio}', linea, comprar, pago)
     (RAIZ / p["slug"]).mkdir(exist_ok=True)
     (RAIZ / p["slug"] / "index.html").write_text(texto, encoding="utf-8")
+
+
+def producto_ld(nombre, desc, url, imagen, pesos, precio_cop, precio_usd):
+    """Datos de producto para Google (precio y garantía). Sin reseñas ni estrellas: no hay y no se inventan."""
+    import json as _json
+    oferta = {"@type": "Offer", "url": url, "availability": "https://schema.org/InStock",
+              "price": precio_cop.replace(".", "") if pesos else str(precio_usd),
+              "priceCurrency": "COP" if pesos else "USD"}
+    if pesos:
+        oferta["hasMerchantReturnPolicy"] = {"@type": "MerchantReturnPolicy", "applicableCountry": "CO",
+                                             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                             "merchantReturnDays": 7, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn"}
+    d = {"@context": "https://schema.org", "@type": "Product", "name": nombre, "description": desc, "image": imagen,
+         "brand": {"@type": "Brand", "name": "Kit Práctico"}, "offers": oferta}
+    return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>\n'
 
 
 def pagina_pack():
@@ -522,6 +538,7 @@ def pagina_pack():
     desc = (f'Las {len(PRODUCTOS)} plantillas de Excel de Kit Práctico en un pack: presupuesto, plan para salir de deudas, simulador de crédito, '
             f'inventario y kit de cobro. Por separado ${cop(total)}; el pack ${PACK["precio_cop"]}, pago único.')
     texto = cabeza(titulo, desc, f'{BASE}{PACK["slug"]}/', pre) + menu(pre, comprar, pago) + cuerpo
+    texto += producto_ld(PACK["nombre"], desc, f'{BASE}{PACK["slug"]}/', f'{BASE}pines/pack-completo-1.png', pesos, PACK["precio_cop"], PACK["precio"])
     texto += pie(pre, f'Las {len(PRODUCTOS)} plantillas por ${PACK["precio_cop"]}', f'Por separado cuestan ${cop(total)}. Pago único.', comprar, pago)
     (RAIZ / PACK["slug"] / "descarga").mkdir(parents=True, exist_ok=True)
     (RAIZ / PACK["slug"] / "index.html").write_text(texto, encoding="utf-8")
