@@ -82,6 +82,14 @@
 <!-- guia:inicio -->
 <h1>4x1000 en Colombia: cómo calcularlo y cuándo no se cobra</h1>
 <p>El <b>4x1000</b> (su nombre oficial es <b>GMF</b>, gravamen a los movimientos financieros) es el impuesto que descuentan los bancos cuando sacas o mueves plata de tu cuenta. Aquí ves cómo calcularlo, cuánto te cuesta en ejemplos y cómo evitarlo legalmente en una cuenta.</p>
+<h2>Calculadora: tu 4x1000</h2>
+<form id="calc">
+<label>Valor que sale de tu cuenta, en pesos<input name="m" type="number" min="1" inputmode="numeric" required></label>
+<label>Cuántas veces al mes mueves ese valor<input name="n" type="number" min="1" value="1" inputmode="numeric" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es una cuenta simple (valor × 0,004); no tiene en cuenta la cuenta exenta ni el redondeo de tu banco.</small></p>
 <h2>1. La cuenta: 4 por cada 1.000 pesos</h2>
 <div class="caja"><b>4x1000 = valor del movimiento × 0,004</b></div>
 <p>Son 4 pesos por cada 1.000 que salen de tu cuenta, es decir <b>0,4 %</b>. Se cobra sobre lo que <b>sale</b> (retiros, transferencias, pagos desde la cuenta), no sobre lo que entra.</p>
@@ -204,6 +212,12 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const m=+f.m.value,n=Math.max(1,Math.floor(+f.n.value||1)),u=m*0.004,mes=u*n;
+v.innerHTML=`<p class="t-label muted">Tu 4x1000</p><p class="t-stat">${$(u)} por cada movimiento</p><p>Si lo mueves ${n.toLocaleString('es-CO')} ${n===1?'vez':'veces'} al mes, pagas <b>${$(mes)}</b> al mes y <b>${$(mes*12)}</b> al año. Recuerda que una cuenta exenta bien marcada puede ahorrarte parte de esto.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 </body>
 </html>
