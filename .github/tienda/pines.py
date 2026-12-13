@@ -123,9 +123,22 @@ def pildora(d, t):
 def pin_guia(titulo, ruta):
     im = Image.new("RGB", (W, H), FONDO)
     d = ImageDraw.Draw(im)
-    pildora(d, "Guía gratis · Colombia")
-    y = texto(d, (70, 220), titulo, fuente(84, True), TINTA, 860, 1.12)
-    texto(d, (70, y + 40), "Explicada paso a paso, con ejemplos en pesos.", fuente(40), GRIS, 860, 1.3)
+    calc = "calculadora" in titulo.lower() or 'id="calc"' in (RAIZ / ruta.stem.replace("guia-", "", 1) / "index.html").read_text(encoding="utf-8", errors="ignore") if (RAIZ / ruta.stem.replace("guia-", "", 1) / "index.html").exists() else False
+    f = fuente(32, True)
+    t = "Con calculadora gratis" if calc else "Guía gratis · Colombia"
+    d.rounded_rectangle((70, 80, 70 + d.textlength(t, font=f) + 56, 144), 32, fill=AMARILLO)
+    d.text((98, 92), t, font=f, fill=TINTA)
+    y = texto(d, (70, 200), titulo, fuente(84, True), TINTA, 860, 1.12)
+    puntos = ["Explicada paso a paso", "Ejemplo con cifras en pesos", "Hecha para Colombia"]
+    if calc:
+        puntos.insert(0, "Calcula tu caso en segundos")
+    y = max(y + 50, 640)
+    d.rounded_rectangle((70, y, 930, y + 50 + 100 * len(puntos)), 26, fill=BLANCO, outline=LINEA, width=2)
+    y += 36
+    for pt in puntos:
+        check(d, 104, y + 4, 40)
+        d.text((166, y), pt, font=fuente(42, True), fill=TINTA)
+        y += 100
     d.rounded_rectangle((70, 1180, 930, 1290), 18, fill=AZUL)
     t = "Léela gratis en Kit Práctico"
     f = fuente(40, True)
