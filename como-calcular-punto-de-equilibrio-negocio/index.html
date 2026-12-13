@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Cómo calcular el punto de equilibrio de un negocio pequeño</h1>
 <p>El punto de equilibrio es la cantidad que tienes que vender cada mes para <b>no ganar ni perder</b>. Por debajo de ese número pierdes plata; por encima, ganas. Saberlo te dice si tu negocio es viable y cuánto necesitas vender de verdad.</p>
+<h2>Calculadora: tu punto de equilibrio</h2>
+<form id="calc">
+<label>Costos fijos del mes en pesos<input name="f" type="number" min="1" inputmode="numeric" required></label>
+<label>Precio de venta por unidad en pesos<input name="p" type="number" min="1" inputmode="numeric" required></label>
+<label>Costo variable por unidad en pesos<input name="c" type="number" min="0" inputmode="numeric" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es solo un cálculo; no incluye impuestos.</small></p>
 <h2>Paso 1: Suma tus costos fijos del mes</h2>
 <p>Son los que pagas aunque no vendas nada: arriendo del local, internet, servicios, sueldos fijos, publicidad mensual, tu propio sueldo si te lo pagas.</p>
 <h2>Paso 2: Calcula tu margen por unidad</h2>
@@ -197,6 +206,13 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const F=+f.f.value,p=+f.p.value,c=+f.c.value,m=p-c;
+if(!(m>0)){v.innerHTML='<p>Con ese precio y ese costo no hay margen: cada unidad deja cero o pierdes. Sube el precio o baja el costo variable.</p>';v.style.display='block';return;}
+const u=Math.ceil(F/m),pesos=F/(m/p);
+v.innerHTML=`<p class="t-label muted">Punto de equilibrio</p><p class="t-stat">${u.toLocaleString('es-CO')} unidades al mes</p><p>Margen por unidad: <b>${$(m)}</b>. Son unas <b>${Math.ceil(u/28).toLocaleString('es-CO')}</b> al día (con 28 días de venta) o <b>${$(pesos)}</b> en ventas al mes. Cada unidad después de esa es ganancia.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
 </body>
 </html>
