@@ -389,6 +389,8 @@ def pagina_producto(p):
           <div class="faq__item"><h3>¿Qué hago con los datos de ejemplo?</h3><p>Los borras y escribes los tuyos en las celdas blancas. El resto de la hoja se calcula solo con lo que escribas.</p></div>
           <div class="faq__item"><h3>¿Sirve en Google Sheets?</h3><p>Sí. Sube el archivo a tu Google Drive y ábrelo con Hojas de cálculo, o ábrelo directo en Excel.</p></div>
           <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
+          <div class="faq__item"><h3>¿Puedo usarla en el celular?</h3><p>Sí. Se abre con la app de Excel o con la app de Hojas de cálculo de Google. Para llenarla con más comodidad, es mejor un computador.</p></div>
+          <div class="faq__item"><h3>¿Necesito saber Excel?</h3><p>No. Solo escribes en las celdas blancas y las cuentas se hacen solas; no tienes que tocar fórmulas.</p></div>
           <div class="faq__item"><h3>¿Esto es asesoría contable?</h3><p>No. Es una herramienta para organizarte; no reemplaza a un contador ni la facturación electrónica.</p></div>
         </div>
         <div class="span-5 start-8 stack-4 otros">
@@ -406,6 +408,11 @@ def pagina_producto(p):
     texto = cabeza(titulo, desc, f'{BASE}{p["slug"]}/', pre)
     texto += f'<!-- deal: igual que la portada (hero split en las páginas de producto) -->\n'
     texto += menu(pre, comprar, pago) + cuerpo
+    import json as _json
+    _qa = re.findall(r'<div class="faq__item"><h3>(.*?)</h3><p>(.*?)</p></div>', cuerpo, re.S)
+    _qa = [(q, re.sub(r"<[^>]+>", "", a)) for q, a in _qa]
+    if _qa:
+        texto += '<script type="application/ld+json">' + _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]}, ensure_ascii=False) + '</script>\n'
     linea = "Pago único en pesos con Hotmart; el archivo llega a tu correo." if pesos else "Pago único con PayPal y descarga al momento."
     texto += pie(pre, f'{p["nombre"]} por {precio}', linea, comprar, pago)
     (RAIZ / p["slug"]).mkdir(exist_ok=True)
