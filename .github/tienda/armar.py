@@ -32,7 +32,7 @@ PRODUCTOS = [
         "h1": "Presupuesto mensual en Excel, en pesos",
         "lead": "Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cuánto sobra o falta en cada categoría, cuánto pagas de interés y cuándo llegas a tu meta.",
         "archivo": "presupuesto-mensual-colombia.xlsx",
-        "palabras": ["presupuesto", "50-30-20", "ahorro", "deudas", "gastos-hormiga", "emergencia", "cuatro-por-mil", "diciembre", "prima", "cesantias", "vacaciones", "horas-extra", "salario-neto", "aumento-de-sueldo"],
+        "palabras": ["presupuesto", "50-30-20", "ahorro", "gastos-hormiga", "emergencia", "cuatro-por-mil", "diciembre", "prima", "cesantias", "vacaciones", "horas-extra", "salario-neto", "aumento-de-sueldo"],
         "hero": {"cols": ["Categoría", "Planeado", "Real", "Diferencia"], "filas": [
             ["Vivienda", "1.200.000", "1.200.000", "0"], ["Mercado", "800.000", "865.400", "−65.400"],
             ["Transporte", "300.000", "241.000", "59.000"], ["Servicios", "260.000", "248.900", "11.100"]],
@@ -113,6 +113,28 @@ PRODUCTOS = [
         ],
         "cifra": "120 meses",
     },
+    {
+        "slug": "plan-salir-de-deudas", "precio": 6, "nombre": "Plan para salir de deudas en Excel (bola de nieve y avalancha)",
+        "titulo": "Plan para salir de deudas en Excel: bola de nieve y avalancha (Colombia, pesos) – USD 6",
+        "descripcion": "Plantilla en Excel para salir de deudas en pesos colombianos: anotas tus deudas, eliges bola de nieve o avalancha y ves en qué orden pagar, en cuántos meses terminas y cuántos intereses te ahorras. USD 6.",
+        "h1": "Plan para salir de deudas en Excel, en pesos",
+        "lead": "Anotas hasta 10 deudas con su saldo, tasa y cuota mínima; eliges bola de nieve o avalancha, y la hoja te dice en qué orden pagar, en cuántos meses quedas libre y cuántos intereses te ahorras.",
+        "archivo": "plan-salir-de-deudas-colombia.xlsx",
+        "palabras": ["salir-de-deudas", "bola-de-nieve", "abonar-capital"],
+        "hero": {"cols": ["Orden", "Deuda", "Saldo", "Se paga en"], "filas": [
+            ["1", "Celular a cuotas", "680.000", "mes 3"], ["2", "Préstamo familiar", "1.500.000", "mes 6"],
+            ["3", "Tarjeta de crédito", "2.400.000", "mes 10"], ["4", "Crédito de moto", "5.900.000", "mes 16"]],
+            "total": ["Libre en", "", "16 meses", ""], "tabs": ["Deudas", "Plan", "Mes a mes"]},
+        "hojas": [
+            ("Tus deudas en una sola hoja", "Saldo, tasa efectiva anual y cuota mínima de hasta 10 deudas, y cuánto extra puedes pagar al mes.",
+             ["Deuda", "Saldo", "Tasa"], [["Tarjeta", "2.400.000", "28%"], ["Crédito moto", "5.900.000", "22%"], ["Celular", "680.000", "18%"]], "Deudas"),
+            ("Orden de pago y meses para terminar", "Elige bola de nieve (la más pequeña primero) o avalancha (la de más interés primero) y mira en qué mes termina cada una.",
+             ["Orden", "Deuda", "Mes"], [["1", "Celular", "3"], ["2", "Préstamo familiar", "6"], ["3", "Tarjeta", "10"]], "Plan"),
+            ("Cuánto te ahorras en intereses", "Compara tu plan con pagar solo las cuotas mínimas, con una gráfica del saldo mes a mes.",
+             ["Opción", "Meses", "Intereses"], [["Con tu plan", "16", "1.498.592"], ["Solo mínimas", "23", "2.105.715"]], "Mes a mes"),
+        ],
+        "cifra": "10 deudas",
+    },
 ]
 
 FUENTES = '''<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,7 +205,8 @@ def menu(pre, boton_txt, boton_href):
           <div class="wrap grid">
             <div class="menu-col span-4"><p class="t-label">Para tu casa</p>
               <a href="{pre}presupuesto-mensual/">Presupuesto mensual<span>Lo planeado contra lo real</span></a>
-              <a href="{pre}prestamo-amortizacion/">Simulador de crédito<span>Cuota, intereses y abonos extra</span></a></div>
+              <a href="{pre}prestamo-amortizacion/">Simulador de crédito<span>Cuota, intereses y abonos extra</span></a>
+              <a href="{pre}plan-salir-de-deudas/">Plan para salir de deudas<span>Bola de nieve o avalancha</span></a></div>
             <div class="menu-col span-4"><p class="t-label">Para tu negocio</p>
               <a href="{pre}inventario-ventas/">Inventario y ventas<span>Stock, reponer y ganancia</span></a>
               <a href="{pre}kit-freelancers/">Kit de cobro para freelancers<span>Quién te debe y cuánto cobrar</span></a></div>
