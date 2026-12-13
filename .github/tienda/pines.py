@@ -8,6 +8,7 @@ Uso:  python .github/tienda/pines.py
 - Las cifras de las hojas son ejemplos; nunca pongas reseñas ni ventas inventadas.
 """
 import html
+import json
 import pathlib
 import re
 import sys
@@ -24,6 +25,7 @@ BASE = "https://pserranomustafa-creator.github.io/fabrica-sitio/"
 W, H = 1000, 1500
 FONDO, TINTA, GRIS, AZUL, BLANCO, LINEA = "#eef0f4", "#16181d", "#5d6470", "#1f2de6", "#ffffff", "#d9dde5"
 INICIO = datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc)
+PINES_POR_DIA = 10
 
 
 def fuente(tam, negrita=False):
@@ -216,11 +218,29 @@ def main():
                 pin_guia_b(e["titulo"], e["puntos"][:4], ruta, etiqueta)
             items.append((e["titulo"][:100], BASE + e["pagina"].strip("/") + "/", e.get("descripcion", e["titulo"]), nombre))
 
-    # fechas fijas por orden: Pinterest publica primero lo más viejo
+    # Calendario: cada pin nuevo recibe un día de salida, máximo PINES_POR_DIA por día
+    # (una cuenta nueva que publica en masa puede quedar marcada como spam).
+    # El feed solo lleva los pines cuyo día ya llegó; los demás esperan su turno.
+    cal_archivo = pathlib.Path(__file__).parent / "pines-calendario.json"
+    cal = json.loads(cal_archivo.read_text(encoding="utf-8")) if cal_archivo.exists() else {}
+    hoy = datetime.now(timezone(timedelta(hours=-5))).date()
+    por_dia = {}
+    for d in cal.values():
+        por_dia[d] = por_dia.get(d, 0) + 1
+    for _, _, _, nombre in items:
+        if nombre not in cal:
+            dia = hoy
+            while por_dia.get(dia.isoformat(), 0) >= PINES_POR_DIA:
+                dia += timedelta(days=1)
+            cal[nombre] = dia.isoformat()
+            por_dia[dia.isoformat()] = por_dia.get(dia.isoformat(), 0) + 1
+    cal_archivo.write_text(json.dumps(cal, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    listos = sorted((it for it in items if cal[it[3]] <= hoy.isoformat()), key=lambda it: cal[it[3]])
+    en_fila = len(items) - len(listos)
     partes = []
-    for i, (titulo, enlace, desc, nombre) in enumerate(items):
+    for i, (titulo, enlace, desc, nombre) in enumerate(listos):
         img = BASE + "pines/" + nombre
-        fecha = format_datetime(INICIO + timedelta(minutes=i))
+        fecha = format_datetime(datetime.fromisoformat(cal[nombre]).replace(hour=12, tzinfo=timezone.utc) + timedelta(minutes=i))
         partes.append(
             "  <item>\n"
             f"    <title>{html.escape(titulo)}</title>\n"
@@ -246,7 +266,7 @@ def main():
     de_producto = tuple(f"<link>{BASE}{p['slug']}/</link>" for p in PRODUCTOS)
     escribir("feed-plantillas.xml", [t for t in partes if any(x in t for x in de_producto)])
     escribir("feed-guias.xml", [t for t in partes if not any(x in t for x in de_producto)])
-    print(f"Listo: {len(items)} pines en pines/ y feed.xml")
+    print(f"Listo: {len(items)} pines en pines/; {len(listos)} ya en feed.xml y {en_fila} en fila (máx. {PINES_POR_DIA} nuevos al día)")
 
 
 if __name__ == "__main__":
