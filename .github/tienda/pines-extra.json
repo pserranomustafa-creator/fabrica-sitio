@@ -1258,5 +1258,29 @@
       "Seguros y cobros extra"
     ],
     "descripcion": "Compara cuota e intereses totales según el plazo del crédito. Cifras de ejemplo inventadas para explicar."
+  },
+  {
+    "id": "tarjeta-a",
+    "pagina": "cuanto-interes-paga-una-deuda-de-tarjeta-ejemplo-colombia",
+    "titulo": "Cuánto interés paga una deuda de tarjeta (ejemplo en pesos)",
+    "puntos": [
+      "El interés de un mes en una cuenta",
+      "Cuánto tardas según tu pago",
+      "Cómo hacerlo con =NPER en Excel",
+      "Cómo pagar menos intereses"
+    ],
+    "descripcion": "Calcula cuánto te cobra la tarjeta de interés cada mes y cuánto tardas en pagarla. Ejemplo con cifras inventadas para explicar."
+  },
+  {
+    "id": "tarjeta-b",
+    "pagina": "cuanto-interes-paga-una-deuda-de-tarjeta-ejemplo-colombia",
+    "titulo": "Pagar solo el mínimo de la tarjeta: ¿cuánto te cuesta?",
+    "puntos": [
+      "Con $60.000 al mes: 61 meses",
+      "Con $150.000 al mes: 16 meses",
+      "Tabla de ejemplo en pesos",
+      "Qué hacer para salir antes"
+    ],
+    "descripcion": "Compara cuánto tardas y cuántos intereses pagas según lo que abonas a la tarjeta cada mes. Cifras de ejemplo inventadas."
   }
 ]
