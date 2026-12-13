@@ -83,6 +83,14 @@
 <!-- guia:inicio -->
 <h1>Cómo sacar el IVA de un precio (19 %) en Colombia</h1>
 <p>Dos preguntas se repiten: <b>"¿cuánto sube un precio con IVA?"</b> y <b>"si el total ya trae IVA, ¿cuánto vale sin IVA?"</b>. Aquí tienes las dos cuentas con la tarifa general del 19 %, que es la que se usa en la mayoría de productos y servicios gravados.</p>
+<h2>Calculadora de IVA (19 %)</h2>
+<form id="calc">
+<label>Valor en pesos<input name="m" type="number" min="1" inputmode="numeric" required></label>
+<label>¿Ese valor ya trae IVA?<select name="t"><option value="sin">No, es el precio sin IVA</option><option value="con">Sí, es el total con IVA</option></select></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Usa la tarifa general del 19 %; hay productos con otra tarifa o sin IVA.</small></p>
 <h2>1. Sumar el IVA a un precio</h2>
 <div class="caja"><b>Total con IVA = precio sin IVA × 1,19</b></div>
 <p>El IVA son los mismos 19 pesos por cada 100 del precio base. Si vendes algo en $100.000 antes de IVA, cobras $119.000.</p>
@@ -200,6 +208,12 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const m=+f.m.value,con=f.t.value==='con',base=con?m/1.19:m,iva=base*0.19,tot=base+iva;
+v.innerHTML=`<p class="t-label muted">Con la tarifa del 19 %</p><p class="t-stat">Total con IVA: ${$(tot)}</p><p>Precio sin IVA: <b>${$(base)}</b> · IVA: <b>${$(iva)}</b>. Ese IVA no es ganancia tuya: se declara y se paga a la DIAN si eres responsable de IVA.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfVendes todos los d\u00edas y no sabes cu\u00e1nto ganas de verdad?</p><p><b>Inventario y ventas en Excel</b>: Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.</p><a class=\"btn btn--primary\" href=\"../inventario-ventas/\">Ver la plantilla por $31.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 </body>
 </html>
