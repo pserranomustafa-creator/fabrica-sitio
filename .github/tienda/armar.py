@@ -26,7 +26,7 @@ FLECHA = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path clas
 
 PRODUCTOS = [
     {
-        "slug": "presupuesto-mensual", "hotmart": "https://pay.hotmart.com/Q108919916J", "precio_cop": "27.900", "precio": 7, "nombre": "Presupuesto mensual en Excel",
+        "slug": "presupuesto-mensual", "gancho": "¿Llega fin de mes y no sabes en qué se fue la plata?", "hotmart": "https://pay.hotmart.com/Q108919916J", "precio_cop": "27.900", "precio": 7, "nombre": "Presupuesto mensual en Excel",
         "titulo": "Presupuesto mensual en Excel para Colombia (pesos) – USD 7",
         "descripcion": "Plantilla de presupuesto mensual en pesos colombianos: planeado contra real, deudas con interés y meta de ahorro. USD 7, pago único, descarga al momento.",
         "h1": "Presupuesto mensual en Excel, en pesos",
@@ -48,7 +48,7 @@ PRODUCTOS = [
         "cifra": "500 gastos e ingresos",
     },
     {
-        "slug": "inventario-ventas", "hotmart": "https://pay.hotmart.com/K108919975P", "precio_cop": "31.900", "precio": 8, "nombre": "Inventario y ventas en Excel",
+        "slug": "inventario-ventas", "gancho": "¿Vendes todos los días y no sabes cuánto ganas de verdad?", "hotmart": "https://pay.hotmart.com/K108919975P", "precio_cop": "31.900", "precio": 8, "nombre": "Inventario y ventas en Excel",
         "titulo": "Control de inventario y ventas en Excel para negocio pequeño (pesos) – USD 8",
         "descripcion": "Plantilla de inventario y ventas en pesos para negocios pequeños en Colombia: stock, aviso de reponer, margen y ganancia. USD 8, pago único.",
         "h1": "Inventario y ventas en Excel para tu negocio",
@@ -70,7 +70,7 @@ PRODUCTOS = [
         "cifra": "200 productos",
     },
     {
-        "slug": "kit-freelancers", "hotmart": "https://pay.hotmart.com/O108920008U", "precio_cop": "35.900", "precio": 9, "nombre": "Kit de cobro para freelancers",
+        "slug": "kit-freelancers", "gancho": "¿Te deben plata y ya perdiste la cuenta de quién y cuánto?", "hotmart": "https://pay.hotmart.com/O108920008U", "precio_cop": "35.900", "precio": 9, "nombre": "Kit de cobro para freelancers",
         "titulo": "Kit de cobro para freelancers en Excel (Colombia) – USD 9",
         "descripcion": "Kit en Excel para freelancers en Colombia: cuentas de cobro con días de atraso, ingresos y gastos, cotizador y cuánto cobrar por hora. USD 9.",
         "h1": "Kit de cobro en Excel para freelancers",
@@ -92,7 +92,7 @@ PRODUCTOS = [
         "cifra": "100 cuentas de cobro",
     },
     {
-        "slug": "prestamo-amortizacion", "hotmart": "https://pay.hotmart.com/Y108920787A", "precio_cop": "23.900", "precio": 6, "nombre": "Simulador de crédito y tabla de amortización en Excel",
+        "slug": "prestamo-amortizacion", "gancho": "Antes de firmar un crédito, mira cuánto vas a pagar de verdad", "hotmart": "https://pay.hotmart.com/Y108920787A", "precio_cop": "23.900", "precio": 6, "nombre": "Simulador de crédito y tabla de amortización en Excel",
         "titulo": "Simulador de crédito y tabla de amortización en Excel (Colombia, pesos) – USD 6",
         "descripcion": "Plantilla en Excel para calcular la cuota, los intereses y la tabla de amortización de un crédito en pesos colombianos, con abonos extra y comparador de dos ofertas. USD 6.",
         "h1": "Simulador de crédito en Excel, en pesos",
@@ -114,7 +114,7 @@ PRODUCTOS = [
         "cifra": "120 meses",
     },
     {
-        "slug": "plan-salir-de-deudas", "precio": 6, "nombre": "Plan para salir de deudas en Excel (bola de nieve y avalancha)",
+        "slug": "plan-salir-de-deudas", "gancho": "¿Tienes varias deudas y no sabes cuál pagar primero?", "precio_cop": "23.900", "precio": 6, "nombre": "Plan para salir de deudas en Excel (bola de nieve y avalancha)",
         "titulo": "Plan para salir de deudas en Excel: bola de nieve y avalancha (Colombia, pesos) – USD 6",
         "descripcion": "Plantilla en Excel para salir de deudas en pesos colombianos: anotas tus deudas, eliges bola de nieve o avalancha y ves en qué orden pagar, en cuántos meses terminas y cuántos intereses te ahorras. USD 6.",
         "h1": "Plan para salir de deudas en Excel, en pesos",
@@ -139,17 +139,18 @@ PRODUCTOS = [
 
 FUENTES = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'''
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'''
 
 RAIZ_CSS = ''':root {
-  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
-  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
-  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
-  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --p-bg: #fff8ef; --p-surface: #ffefd9; --p-ink: #1c1917; --p-muted: #6b5e55;
+  --p-accent: #0e7c55; --p-accent-ink: #ffffff; --p-action: #0e7c55; --p-action-ink: #ffffff;
+  --p-inv-bg: #12382b; --p-inv-surface: #194a39; --p-inv-ink: #fff8ef; --p-inv-muted: #c9d8cf;
+  --p-inv-accent: #ffc93c; --p-inv-accent-ink: #1c1917; --p-inv-action: #ffc93c; --p-inv-action-ink: #1c1917;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --ly-scale: 0.98;
+  --display-weight: 800; --display-tracking: -0.02em; --display-tracking-xl: -0.03em; --ly-scale: 0.98;
+  --amarillo: #ffc93c; --coral: #ff7a59; --menta: #d4f3e3;
 }'''
 
 
@@ -159,7 +160,7 @@ def e(t):
 
 def cabeza(titulo, descripcion, canonical, pre, extra="", robots=""):
     return f'''<!doctype html>
-<html lang="es" data-type="software" data-ground="sky" data-radius="sharp" data-buttons="arrow" data-motion>
+<html lang="es" data-type="software" data-ground="sand" data-radius="round" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -171,7 +172,7 @@ def cabeza(titulo, descripcion, canonical, pre, extra="", robots=""):
 <meta property="og:image" content="{BASE}share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#fff8ef">
 {f'<link rel="canonical" href="{e(canonical)}">' if canonical else ''}
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -289,6 +290,46 @@ def precio_txt(p):
     return f'${p["precio_cop"]}' if en_pesos(p) else f'USD {p["precio"]}'
 
 
+# El pack: las plantillas juntas con descuento real (la suma de los precios sueltos).
+PACK = {"slug": "pack-completo", "precio_cop": "59.900", "precio": 15, "hotmart": "",
+        "nombre": "Pack completo: las 5 plantillas de Excel"}
+
+
+def cop(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def suma_cop():
+    return sum(int(x["precio_cop"].replace(".", "")) for x in PRODUCTOS if x.get("precio_cop"))
+
+
+def confianza(pesos):
+    """La fila de confianza bajo el botón: solo cosas ciertas."""
+    items = ["Pago único, sin mensualidades"]
+    if pesos:
+        items.append("Garantía de 7 días con Hotmart")
+    items.append("Sirve en Excel, Google Sheets y el celular")
+    check = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    return '<ul class="confianza">' + "".join(f"<li>{check}{e(t)}</li>" for t in items) + "</ul>"
+
+
+def banda_pack(pre):
+    total = suma_cop(); pack = int(PACK["precio_cop"].replace(".", ""))
+    return f'''
+  <section class="section banda-pack" id="pack" aria-labelledby="pack-h">
+    <div class="wrap">
+      <div class="banda-pack__caja">
+        <div>
+          <p class="sello">Oferta del pack</p>
+          <h2 id="pack-h">Llévate las {len(PRODUCTOS)} plantillas por ${PACK["precio_cop"]}</h2>
+          <p>Presupuesto, deudas, crédito, inventario y cobros: por separado cuestan <s>${cop(total)}</s>. Con el pack te ahorras <b>${cop(total - pack)}</b>.</p>
+        </div>
+        <a class="btn btn--primary btn--xl" href="{pre}{PACK["slug"]}/">Ver el pack completo{FLECHA}</a>
+      </div>
+    </div>
+  </section>'''
+
+
 def hotmart_linea(p):
     if not en_pesos(p):
         return ""
@@ -316,6 +357,8 @@ def pagina_producto(p):
           <div class="panel" role="img" aria-label="{e(titulo)}: {e(", ".join(cols))}">{hoja(cols, filas, [pest], pest, mini=True)}</div>
         </article>'''
     otros = [o for o in PRODUCTOS if o["slug"] != p["slug"]]
+    garantia_faq = ('\n          <div class="faq__item"><h3>¿Y si no me sirve?</h3><p>Si pagaste con Hotmart, tienes 7 días de garantía: '
+                    'pides la devolución en Hotmart y te regresan tu dinero.</p></div>') if pesos else ""
     if pesos:
         paso1 = (f'''<article class="card card--row span-4"><span class="step-num">1</span><h3>Paga en pesos con Hotmart</h3>
           <p>El botón abre el pago de Hotmart con ${p["precio_cop"]} COP. Con tarjeta de crédito también puedes pagar en cuotas.</p>
@@ -337,13 +380,14 @@ def pagina_producto(p):
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-5">
-          <p class="hero-notice">{precio}{" COP · pago único · el archivo llega a tu correo" if pesos else " · pago único · descarga al momento"}</p>
+          <p class="sello">{e(p["gancho"])}</p>
           <h1 id="hero-h">{e(p["h1"])}</h1>
           <p class="t-lead">{e(p["lead"])}</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="{pago}">{e(comprar)}{FLECHA}</a>
             {"" if pesos else '<a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>'}
-          </div>{hotmart_linea(p)}
+          </div>
+          {confianza(pesos)}{hotmart_linea(p)}
           <dl class="hero-facts">
             <div><dt>Precio</dt><dd>{precio}{" COP" if pesos else ""}</dd></div>
             <div><dt>Archivo</dt><dd>.xlsx</dd></div>
@@ -379,13 +423,15 @@ def pagina_producto(p):
     </div>
   </section>
 
-  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+{banda_pack(pre)}
+
+  <section class="section libre" id="preguntas" aria-labelledby="preguntas-h">
     <div class="wrap">
       <div class="section-head"><h2 id="preguntas-h">Preguntas sobre esta plantilla</h2></div>
       <div class="grid grid--top">
         <div class="faq span-7">
           {faq_recibo}
-          <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son {precio}{" COP" if pesos else ""} una sola vez y el archivo queda tuyo.</p></div>
+          <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Son {precio}{" COP" if pesos else ""} una sola vez y el archivo queda tuyo.</p></div>{garantia_faq}
           <div class="faq__item"><h3>¿Qué hago con los datos de ejemplo?</h3><p>Los borras y escribes los tuyos en las celdas blancas. El resto de la hoja se calcula solo con lo que escribas.</p></div>
           <div class="faq__item"><h3>¿Sirve en Google Sheets?</h3><p>Sí. Sube el archivo a tu Google Drive y ábrelo con Hojas de cálculo, o ábrelo directo en Excel.</p></div>
           <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
@@ -417,6 +463,81 @@ def pagina_producto(p):
     texto += pie(pre, f'{p["nombre"]} por {precio}', linea, comprar, pago)
     (RAIZ / p["slug"]).mkdir(exist_ok=True)
     (RAIZ / p["slug"] / "index.html").write_text(texto, encoding="utf-8")
+
+
+def pagina_pack():
+    pre = "../"
+    total = suma_cop(); pack = int(PACK["precio_cop"].replace(".", ""))
+    if PACK.get("hotmart"):
+        pago, comprar, pesos = PACK["hotmart"], f'Comprar el pack por ${PACK["precio_cop"]} con Hotmart', True
+    else:
+        pago, comprar, pesos = PAYPAL.format(precio=PACK["precio"]), f'Comprar el pack por USD {PACK["precio"]} con PayPal', False
+    tarjetas = "".join(f'''
+        <a class="card pack__item span-4" href="{pre}{x["slug"]}/">
+          <p class="t-label muted">{e(x["gancho"])}</p>
+          <h3>{e(x["nombre"])}</h3>
+          <p class="muted">{e(x["lead"])}</p>
+          <p class="pack__suelto">Suelta: {"$" + x["precio_cop"] if x.get("precio_cop") else precio_txt(x)}</p>
+        </a>''' for x in PRODUCTOS) + f'''
+        <a class="card pack__item pack__item--total span-4" href="{pago}">
+          <p class="t-label">Todo junto</p>
+          <h3>Las {len(PRODUCTOS)} por ${PACK["precio_cop"]}</h3>
+          <p>En vez de ${cop(total)} comprándolas una por una.</p>
+          <p class="pack__suelto">{e(comprar)}</p>
+        </a>'''
+    h = PRODUCTOS[0]["hero"]
+    cuerpo = f'''<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-5">
+          <p class="sello">Te ahorras ${cop(total - pack)}</p>
+          <h1 id="hero-h">Las {len(PRODUCTOS)} plantillas de Excel en un solo pack</h1>
+          <p class="t-lead">Tu presupuesto, tus deudas, tus créditos, tu negocio y tus cobros, todo en pesos y listo para llenar. Pagas una vez y los archivos son tuyos.</p>
+          <p class="precio-ancla"><s>${cop(total)}</s> <b>${PACK["precio_cop"]}</b> <span class="muted">COP{"" if pesos else f" · o USD {PACK['precio']}"}</span></p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="{pago}">{e(comprar)}{FLECHA}</a>
+            {"" if pesos else '<a class="btn btn--secondary" href="descarga/">Ya pagué: ir a la descarga</a>'}
+          </div>
+          {confianza(pesos)}
+        </div>
+        <div class="hero-visual hoja-marco span-7 start-6" role="img" aria-label="Una de las plantillas del pack abierta con datos de ejemplo">
+          {hoja(h["cols"], h["filas"], [x["nombre"].split(" en Excel")[0] for x in PRODUCTOS][:4], PRODUCTOS[0]["nombre"].split(" en Excel")[0], total=h["total"], archivo="pack-completo-kit-practico.zip")}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section libre" id="incluye" aria-labelledby="incluye-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="incluye-h">Lo que trae el pack. <span class="muted">{len(PRODUCTOS)} archivos .xlsx, uno para cada problema.</span></h2></div>
+      <div class="grid">{tarjetas}
+      </div>
+    </div>
+  </section>
+</main>
+'''
+    titulo = f'Pack de {len(PRODUCTOS)} plantillas de Excel para Colombia (pesos) – ${PACK["precio_cop"]}'
+    desc = (f'Las {len(PRODUCTOS)} plantillas de Excel de Kit Práctico en un pack: presupuesto, plan para salir de deudas, simulador de crédito, '
+            f'inventario y kit de cobro. Por separado ${cop(total)}; el pack ${PACK["precio_cop"]}, pago único.')
+    texto = cabeza(titulo, desc, f'{BASE}{PACK["slug"]}/', pre) + menu(pre, comprar, pago) + cuerpo
+    texto += pie(pre, f'Las {len(PRODUCTOS)} plantillas por ${PACK["precio_cop"]}', f'Por separado cuestan ${cop(total)}. Pago único.', comprar, pago)
+    (RAIZ / PACK["slug"] / "descarga").mkdir(parents=True, exist_ok=True)
+    (RAIZ / PACK["slug"] / "index.html").write_text(texto, encoding="utf-8")
+    # descarga: los 5 archivos, fuera de Google
+    enlaces = "".join(f'<li><a href="../../{x["slug"]}/descarga/{x["archivo"]}" download>{e(x["nombre"])}</a> <span class="muted">({x["archivo"]})</span></li>' for x in PRODUCTOS)
+    d = cabeza("Descarga del pack completo", "Descarga de las plantillas del pack.", "", "../../", robots='<meta name="robots" content="noindex">\n')
+    d += menu("../../", "Volver al pack", "../") + f'''<main id="top">
+  <section class="section guia" aria-label="Descarga">
+    <div class="wrap"><div class="guia__cuerpo">
+      <h1>Tus {len(PRODUCTOS)} plantillas</h1>
+      <p>Gracias por tu compra. Descarga cada archivo y ábrelo en Excel o en Google Sheets. Escribe en las celdas blancas: lo demás se calcula solo.</p>
+      <ul>{enlaces}</ul>
+    </div></div>
+  </section>
+</main>
+''' + pie("../../", "Tus archivos están arriba", "Escribe en las celdas blancas; los totales se calculan solos.", "Volver al pack", "../")
+    (RAIZ / PACK["slug"] / "descarga" / "index.html").write_text(d, encoding="utf-8")
 
 
 def producto_para(carpeta):
@@ -499,10 +620,13 @@ def pagina_guia(carpeta: Path):
 def main():
     for p in PRODUCTOS:
         pagina_producto(p)
-    slugs = {p["slug"] for p in PRODUCTOS}
+    pagina_pack()
+    slugs = {p["slug"] for p in PRODUCTOS} | {PACK["slug"]}
     hechas = 0
     for carpeta in sorted(RAIZ.iterdir()):
         if not carpeta.is_dir() or carpeta.name.startswith((".", "_")) or carpeta.name in ("assets", "shots"):
+            continue
+        if carpeta.name == PACK["slug"]:
             continue
         if carpeta.name in slugs:
             d = carpeta / "descarga"

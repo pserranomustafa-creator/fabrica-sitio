@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-type="software" data-ground="sky" data-radius="sharp" data-buttons="arrow" data-motion>
+<html lang="es" data-type="software" data-ground="sand" data-radius="round" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="p:domain_verify" content="3bee4ee63922e6788d8cdead529e8de8"/>
@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://pserranomustafa-creator.github.io/fabrica-sitio/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#fff8ef">
 <link rel="canonical" href="https://pserranomustafa-creator.github.io/fabrica-sitio/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -27,17 +27,15 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
-  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
-  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
-  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --p-bg: #fff8ef; --p-surface: #ffefd9; --p-ink: #1c1917; --p-muted: #6b5e55;
+  --p-accent: #0e7c55; --p-accent-ink: #ffffff; --p-action: #0e7c55; --p-action-ink: #ffffff;
+  --p-inv-bg: #12382b; --p-inv-surface: #194a39; --p-inv-ink: #fff8ef; --p-inv-muted: #c9d8cf;
+  --p-inv-accent: #ffc93c; --p-inv-accent-ink: #1c1917; --p-inv-action: #ffc93c; --p-inv-action-ink: #1c1917;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
-  --ly-scale: 0.98;
+  --display-weight: 800; --display-tracking: -0.02em; --display-tracking-xl: -0.03em; --ly-scale: 0.98;
+  --amarillo: #ffc93c; --coral: #ff7a59; --menta: #d4f3e3;
 }
 </style>
 <link rel="stylesheet" href="assets/tienda.css">
@@ -55,8 +53,8 @@
 </head>
 <body>
 <!-- type: software (plantillas de Excel: la herramienta es el producto)
-     deal: hero centred, nav nav-centre, close close-type, footer footer-statement, rhythm surface-pairs, buttons arrow, mark stack, grounds none
-     palette cool-grey-cobalt (gris frío y azul cobalto: el tono sobrio de un banco o una hoja de cálculo, para algo que maneja plata), type plex
+     deal: hero centred, nav nav-centre, close close-type, footer footer-statement, rhythm surface-pairs, buttons pill, mark stack, grounds sand
+     palette crema-verde-amarillo (2026-12-13: crema cálida, verde de "plata que sobra" y amarillo de resaltador; Pipe pidió algo más amigable y gráfico), type Plus Jakarta Sans 800
      moments: counter-rolls en #cifras -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -102,12 +100,13 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#plantillas"><span>Pago en pesos con Hotmart</span><span class="muted">o en dólares con PayPal</span></a>
-        <h1 id="hero-h">Plantillas de Excel en pesos para Colombia</h1>
-        <p class="hero__lead">Presupuesto para tu casa, inventario para tu negocio y cobros para freelancers, ya armados: escribes tus datos y los totales se calculan solos. Funcionan en Excel y en Google Sheets.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#plantillas">Ver las plantillas<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="cuenta-de-cobro-gratis/">Hacer una cuenta de cobro gratis</a></div>
+        <p class="sello">¿Llega fin de mes y no sabes en qué se fue la plata?</p>
+        <h1 id="hero-h">Plantillas de Excel en pesos para <span class="marca">ordenar tu plata</span></h1>
+        <p class="hero__lead">Tu presupuesto, tus deudas, tu negocio y tus cobros, ya armados: escribes tus números y la hoja te dice cuánto sobra, cuánto debes y cuánto ganas. Desde $23.900, pago único.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#plantillas">Ver las plantillas<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="pack-completo/">Llevar las 5 por $59.900</a></div>
+        <ul class="confianza"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pago único, sin mensualidades</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Garantía de 7 días con Hotmart</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sirve en Excel, Google Sheets y el celular</li></ul>
       </div>
-      <div class="hero__window hoja-fondo" role="img" aria-label="La plantilla de presupuesto mensual abierta: cada categoría con lo planeado, lo real y la diferencia en pesos">
+      <div class="hero__window hoja-fondo hoja-notas" role="img" aria-label="La plantilla de presupuesto mensual abierta: cada categoría con lo planeado, lo real y la diferencia en pesos">
         <div class="hoja" aria-hidden="true">
           <div class="hoja__bar"><span class="hoja__dots"><i></i><i></i><i></i></span><b>presupuesto-mensual-colombia.xlsx</b><span class="sp"></span><span class="hoja__mes">Diciembre</span></div>
           <div class="hoja__grid hoja__grid--5">
@@ -119,20 +118,23 @@
           </div>
           <div class="hoja__tabs"><span class="on">Presupuesto</span><span>Movimientos</span><span>Deudas</span><span>Meta de ahorro</span></div>
         </div>
+        <span class="nota nota--amarilla" aria-hidden="true">Mercado: te pasaste $65.400</span>
+        <span class="nota nota--menta" aria-hidden="true">Transporte: sobran $59.000</span>
       </div>
     </div></div>
   </section>
 
-  <section class="section" id="plantillas" style="--hm: 2" aria-labelledby="plantillas-h">
+  <section class="section libre" id="plantillas" style="--hm: 2" aria-labelledby="plantillas-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="plantillas-h">Cinco plantillas de Excel. <span class="muted">Pagas una vez y el archivo es tuyo.</span></h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open card--plantilla span-4">
+          <p class="sello sello--menta">¿Llega fin de mes y no sabes en qué se fue la plata?</p>
           <h3>Presupuesto mensual con deudas y ahorro</h3>
-          <p>Presupuesto mensual con 10 categorías, deudas con su interés y tu meta de ahorro. <b>$27.900</b></p>
-          <a class="link" href="presupuesto-mensual/">Ver el presupuesto mensual</a>
+          <p>Presupuesto mensual con 10 categorías, deudas con su interés y tu meta de ahorro.</p>
+          <div class="card__compra"><span class="precio-chip">$27.900</span><a class="btn btn--primary" href="presupuesto-mensual/">Ver el presupuesto</a></div>
           <div class="panel" role="img" aria-label="Hoja de deudas: saldo, tasa, cuota y meses para pagar"><div class="hoja hoja--mini" aria-hidden="true">
             <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Deuda</span><span class="hoja__h n">Saldo</span><span class="hoja__h n">Meses</span>
             <span>Tarjeta</span><span class="n">2.400.000</span><span class="n">14</span>
@@ -141,10 +143,11 @@
             <div class="hoja__tabs"><span>Presupuesto</span><span class="on">Deudas</span></div>
           </div></div>
         </article>
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open card--plantilla span-4">
+          <p class="sello sello--menta">¿Vendes todos los días y no sabes cuánto ganas de verdad?</p>
           <h3>Inventario y ventas con aviso de reponer</h3>
-          <p>Inventario y ventas para 200 productos: el stock baja con cada venta y ves tu ganancia. <b>$31.900</b></p>
-          <a class="link" href="inventario-ventas/">Ver inventario y ventas</a>
+          <p>Inventario y ventas para 200 productos: el stock baja con cada venta y ves tu ganancia.</p>
+          <div class="card__compra"><span class="precio-chip">$31.900</span><a class="btn btn--primary" href="inventario-ventas/">Ver el inventario</a></div>
           <div class="panel" role="img" aria-label="Hoja de productos: stock de cada producto y aviso de reponer"><div class="hoja hoja--mini" aria-hidden="true">
             <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Producto</span><span class="hoja__h n">Stock</span><span class="hoja__h">Estado</span>
             <span>Camiseta talla M</span><span class="n">3</span><span><i class="chip chip--alerta">REPONER</i></span>
@@ -153,10 +156,11 @@
             <div class="hoja__tabs"><span class="on">Productos</span><span>Ventas</span><span>Resumen</span></div>
           </div></div>
         </article>
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open card--plantilla span-4">
+          <p class="sello sello--menta">¿Te deben plata y ya perdiste la cuenta de quién y cuánto?</p>
           <h3>Kit de cobro con días de atraso</h3>
-          <p>Kit para freelancers: cuentas de cobro con días de atraso, ingresos, gastos y cotizador. <b>$35.900</b></p>
-          <a class="link" href="kit-freelancers/">Ver el kit para freelancers</a>
+          <p>Kit para freelancers: cuentas de cobro con días de atraso, ingresos, gastos y cotizador.</p>
+          <div class="card__compra"><span class="precio-chip">$35.900</span><a class="btn btn--primary" href="kit-freelancers/">Ver el kit de cobro</a></div>
           <div class="panel" role="img" aria-label="Hoja de cuentas de cobro: cliente, valor y días de atraso"><div class="hoja hoja--mini" aria-hidden="true">
             <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Cliente</span><span class="hoja__h n">Valor</span><span class="hoja__h n">Atraso</span>
             <span>Agencia Norte</span><span class="n">1.800.000</span><span class="n neg">12 días</span>
@@ -165,10 +169,11 @@
             <div class="hoja__tabs"><span class="on">Cuentas de cobro</span><span>Cotizador</span></div>
           </div></div>
         </article>
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open card--plantilla span-4">
+          <p class="sello sello--menta">Antes de firmar un crédito, mira cuánto vas a pagar de verdad</p>
           <h3>Simulador de crédito con abonos extra</h3>
-          <p>Cuota, intereses y tabla de amortización de un crédito en pesos, con abonos extra y comparador. <b>$23.900</b></p>
-          <a class="link" href="prestamo-amortizacion/">Ver el simulador de crédito</a>
+          <p>Cuota, intereses y tabla de amortización de un crédito en pesos, con abonos extra y comparador.</p>
+          <div class="card__compra"><span class="precio-chip">$23.900</span><a class="btn btn--primary" href="prestamo-amortizacion/">Ver el simulador</a></div>
           <div class="panel" role="img" aria-label="Tabla de amortización: mes, intereses y capital"><div class="hoja hoja--mini" aria-hidden="true">
             <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Mes</span><span class="hoja__h n">Intereses</span><span class="hoja__h n">Capital</span>
             <span>1</span><span class="n">180.876</span><span class="n">336.451</span>
@@ -177,10 +182,11 @@
             <div class="hoja__tabs"><span>Crédito</span><span class="on">Tabla</span><span>Comparar</span></div>
           </div></div>
         </article>
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open card--plantilla span-4">
+          <p class="sello sello--menta">¿Tienes varias deudas y no sabes cuál pagar primero?</p>
           <h3>Plan para salir de deudas</h3>
-          <p>Anotas tus deudas, eliges bola de nieve o avalancha y ves en qué orden pagar y en cuántos meses terminas. <b>USD 6</b></p>
-          <a class="link" href="plan-salir-de-deudas/">Ver el plan para salir de deudas</a>
+          <p>Anotas tus deudas, eliges bola de nieve o avalancha y ves en qué orden pagar y en cuántos meses terminas.</p>
+          <div class="card__compra"><span class="precio-chip">USD 6</span><a class="btn btn--primary" href="plan-salir-de-deudas/">Ver el plan de deudas</a></div>
           <div class="panel" role="img" aria-label="Hoja del plan: orden de pago, deuda y mes en que se termina"><div class="hoja hoja--mini" aria-hidden="true">
             <div class="hoja__grid hoja__grid--3"><span class="hoja__h">Orden</span><span class="hoja__h">Deuda</span><span class="hoja__h n">Mes</span>
             <span>1</span><span>Celular</span><span class="n">3</span>
@@ -199,6 +205,20 @@
     </div>
   </section>
 
+
+
+  <section class="section banda-pack" id="pack" aria-labelledby="pack-h">
+    <div class="wrap">
+      <div class="banda-pack__caja">
+        <div>
+          <p class="sello">Oferta del pack</p>
+          <h2 id="pack-h">Llévate las 5 plantillas por $59.900</h2>
+          <p>Presupuesto, deudas, crédito, inventario y cobros: por separado cuestan <s>$143.500</s>. Con el pack te ahorras <b>$83.600</b>.</p>
+        </div>
+        <a class="btn btn--primary btn--xl" href="pack-completo/">Ver el pack completo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+  </section>
 
   <section class="section ground-surface" id="compra" aria-labelledby="compra-h">
     <div class="wrap">
@@ -261,8 +281,9 @@
       <div class="section-head"><h2 id="preguntas-h">Preguntas sobre la compra y el archivo</h2></div>
       <div class="grid grid--top">
       <div class="faq span-7">
-        <div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Después de pagar en PayPal, vuelves a la página de la plantilla y pulsas “Ya pagué”. Ahí descargas el archivo .xlsx al momento.</p></div>
+        <div class="faq__item"><h3>¿Cómo recibo el archivo?</h3><p>Si pagas en pesos con Hotmart, te llega el acceso a tu correo. Si pagas con PayPal desde fuera de Colombia, vuelves a la página de la plantilla y pulsas “Ya pagué” para descargar el archivo.</p></div>
         <div class="faq__item"><h3>¿Sirve en Google Sheets o en el celular?</h3><p>Sí. Se abre en Excel, en Google Sheets y en la app de Google Sheets del celular, con las fórmulas funcionando.</p></div>
+        <div class="faq__item"><h3>¿Y si no me sirve?</h3><p>Las compras en pesos con Hotmart tienen 7 días de garantía: pides la devolución en Hotmart y te regresan tu dinero.</p></div>
         <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Es un pago único y el archivo queda tuyo para usarlo los meses que quieras.</p></div>
         <div class="faq__item"><h3>¿Esto reemplaza a un contador?</h3><p>No. Son herramientas para organizar tu plata, no asesoría contable, tributaria ni facturación electrónica.</p></div>
       </div>

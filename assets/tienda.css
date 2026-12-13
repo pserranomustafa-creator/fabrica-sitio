@@ -2,7 +2,7 @@
    Todo lo demás sale de system.css. Las páginas de producto y las guías usan este mismo archivo. */
 
 /* el fondo de la ventana grande de la portada: luz azul suave, nunca oscuro */
-.hero--centred .hero__window.hoja-fondo { background: linear-gradient(180deg, #c7cff3 0%, #dfe3f3 55%, #e9ecf2 100%); }
+.hero--centred .hero__window.hoja-fondo { background: linear-gradient(160deg, #ffe3a3 0%, #ffd6c2 45%, #cdeedd 100%); }
 .hero__window.hoja-fondo > .hoja { position: absolute; z-index: 1; left: 50%; top: var(--s-6); width: min(880px, calc(100% - 2 * var(--s-6))); transform: translateX(-50%); }
 @media (max-width: 639px) { .hero__window.hoja-fondo > .hoja { top: var(--s-4); width: calc(100% - 2 * var(--s-4)); left: var(--s-4); transform: none; } }
 
@@ -19,12 +19,12 @@
 .hoja__grid--3 { grid-template-columns: 1.5fr 1fr 1fr; }
 .hoja__grid > * { padding: 9px 14px; border-bottom: 1px solid rgb(11 12 14 / .07); border-right: 1px solid rgb(11 12 14 / .05); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .hoja__grid .n { text-align: right; }
-.hoja__h { background: #1f2de6; color: #fff; font-weight: 500; font-size: 13px; }
+.hoja__h { background: var(--accent); color: #fff; font-weight: 500; font-size: 13px; }
 .hoja__t { font-weight: 600; background: #f4f5f7; }
 .hoja .neg { color: #b42318; } .hoja .pos { color: #067647; }
 .hoja__tabs { display: flex; gap: 2px; padding: 0 var(--s-3); background: #f4f5f7; border-top: 1px solid rgb(11 12 14 / .08); font-size: 13px; color: #5d6470; overflow: hidden; }
 .hoja__tabs span { padding: 8px 12px; white-space: nowrap; }
-.hoja__tabs .on { background: #fff; color: #1f2de6; font-weight: 500; box-shadow: inset 0 2px 0 #1f2de6; }
+.hoja__tabs .on { background: #fff; color: var(--accent); font-weight: 500; box-shadow: inset 0 2px 0 var(--accent); }
 @media (max-width: 639px) {
   .hoja__grid--5 { grid-template-columns: 1.3fr 1fr 1fr; }
   .hoja__grid--5 > :nth-child(5n+2), .hoja__grid--5 > :nth-child(5n) { display: none; }
@@ -44,7 +44,7 @@
 .descarga-mini { gap: var(--s-3); padding: 0 var(--s-5); font-size: 14px; }
 .descarga-mini > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .descarga-mini [data-icon], .descarga-mini .ic, .descarga-mini img, .descarga-mini svg { width: 32px; height: 32px; flex: none; }
-.descarga-mini .chip { background: #1f2de6; color: #fff; flex: none; }
+.descarga-mini .chip { background: var(--accent); color: #fff; flex: none; }
 
 /* las cifras: cuatro números en dos columnas */
 .cifras { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); }
@@ -57,7 +57,7 @@
 .cobro__fecha { color: #5d6470; text-align: right; font-size: 14px; }
 .cobro__titulo { font: 600 22px/1.2 var(--font-display); text-align: center; margin: var(--s-4) 0 var(--s-5) !important; }
 .cobro__label { font-size: 13px; color: #5d6470; margin-bottom: var(--s-1) !important; }
-.cobro__valor { font: 600 24px/1.2 var(--font-display); color: #1f2de6; }
+.cobro__valor { font: 600 24px/1.2 var(--font-display); color: var(--accent); }
 @media (max-width: 639px) { .cobro { padding: var(--s-5); } .cifras { gap: var(--s-6) var(--s-5); } }
 
 /* las cifras como última fila de la sección de plantillas: cuatro en línea, 64px bajo las tarjetas */
@@ -82,7 +82,7 @@
 @media (max-width: 639px) { .hoja__tabs { display: none; } }
 
 /* páginas de producto: la hoja grande al lado del texto */
-.hoja-marco { display: flex; align-items: center; padding: var(--s-7) var(--s-6); border-radius: var(--r-lg); background: linear-gradient(180deg, #c7cff3 0%, #dfe3f3 60%, #e9ecf2 100%); }
+.hoja-marco { display: flex; align-items: center; padding: var(--s-7) var(--s-6); border-radius: var(--r-lg); background: linear-gradient(160deg, #ffe3a3 0%, #ffd6c2 45%, #cdeedd 100%); }
 .hoja-marco > .hoja { width: 100%; }
 @media (max-width: 639px) { .hoja-marco { padding: var(--s-4); } .hoja-marco .hoja__grid--4 { grid-template-columns: 1.3fr 1fr 1fr; } .hoja-marco .hoja__grid--4 > :nth-child(4n+3) { display: none; } }
 .hoja__grid--4 { grid-template-columns: 1.4fr repeat(3, 1fr); }
@@ -102,7 +102,7 @@ main > section.guia > .wrap { height: auto; }
 .guia__cuerpo a { color: var(--action); text-underline-offset: 3px; }
 .guia__cuerpo small { font-size: 14px; color: var(--muted); }
 .guia__cuerpo table { width: 100%; border-collapse: collapse; margin: var(--s-4) 0 var(--s-6); font-size: 15px; font-variant-numeric: tabular-nums; background: #fff; border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px rgb(11 12 14 / .1); }
-.guia__cuerpo th { background: #1f2de6; color: #fff; font-weight: 500; text-align: left; padding: 10px 12px; }
+.guia__cuerpo th { background: var(--accent); color: #fff; font-weight: 500; text-align: left; padding: 10px 12px; }
 .guia__cuerpo td { padding: 10px 12px; border-top: 1px solid rgb(11 12 14 / .08); }
 .guia__cuerpo .caja { background: #fff; border-radius: var(--r-md); padding: var(--s-5); box-shadow: 0 0 0 1px rgb(11 12 14 / .1); margin: var(--s-5) 0; }
 .guia__cuerpo code { font-family: var(--font-mono); font-size: .9em; }
@@ -128,3 +128,53 @@ main > section.guia > .wrap { height: auto; }
 /* la columna del artículo no se estira por una tabla ancha: la tabla se desliza dentro */
 .guia__cuerpo, .guia .grid > * { min-width: 0; }
 .guia__cuerpo table { max-width: 100%; }
+
+/* ===== Tema amigable (2026-12-13): crema cálido, verde dinero, amarillo para destacar ===== */
+body { background: var(--bg); }
+.card { background: #fff; box-shadow: 0 1px 0 rgb(28 25 23 / .04), 0 12px 32px -18px rgb(28 25 23 / .28); }
+.panel { background: linear-gradient(160deg, #fff1cc 0%, #ffe2d3 50%, #dcf4e8 100%); }
+.btn { font-weight: 700; }
+.btn--primary { box-shadow: 0 8px 20px -10px rgb(14 124 85 / .7); }
+.hoja__t { background: #fff6e5; }
+.hoja__bar, .hoja__tabs { background: #faf5ee; }
+.marca { background: linear-gradient(transparent 58%, var(--amarillo) 58%, var(--amarillo) 92%, transparent 92%); padding: 0 .08em; }
+.sello { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--amarillo); color: #1c1917; font: 700 14px/1.2 var(--font-text); }
+.sello--menta { background: var(--menta); color: #0b5c3f; }
+.guia__cuerpo th { background: var(--accent); }
+.guia__precio { font-weight: 800; color: var(--accent); }
+
+/* Confianza, oferta del pack y precio ancla (2026-12-13) */
+.confianza{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--p-ink,#1c1917)}
+.confianza li{display:flex;align-items:center;gap:7px}
+.confianza svg{width:18px;height:18px;flex:none;color:var(--accent);background:var(--menta,#d4f3e3);border-radius:50%;padding:3px}
+main>section.banda-pack{height:auto;min-height:0;padding-block:clamp(48px,8vh,96px)}
+main>section.banda-pack>.wrap{height:auto}
+.banda-pack__caja{background:#12382b;color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;gap:14px;justify-items:start;box-shadow:0 20px 50px -20px rgba(18,56,43,.55)}
+.banda-pack__caja h2{color:#fff;margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.1}
+.banda-pack__caja p{color:#d9efe4;margin:0;font-size:17px}
+.banda-pack__caja s{color:#9cc5b2}
+.banda-pack__caja .sello{background:#ffc93c;color:#1c1917}
+.banda-pack__caja .btn--primary{background:#ffc93c;color:#1c1917;box-shadow:0 8px 20px -8px rgba(255,201,60,.7)}
+.precio-ancla{font-size:20px;margin:14px 0 0}
+.precio-ancla s{color:var(--p-muted,#6b5e55)}
+.precio-ancla b{font-size:34px;font-weight:800;color:var(--accent);margin:0 6px}
+.pack__item{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.pack__suelto{margin-top:auto;font-weight:700;color:var(--accent)}
+main>section.libre{height:auto;min-height:0}
+main>section.libre>.wrap{height:auto}
+.pack__item--total{background:#12382b;color:#fff}
+.pack__item--total h3{color:#fff;font-size:26px}
+.pack__item--total p{color:#d9efe4}
+.pack__item--total .t-label{color:#ffc93c}
+.pack__item--total .pack__suelto{color:#ffc93c}
+/* Portada: notas sobre la hoja y tarjetas de plantilla */
+.hoja-notas{position:relative}
+.nota{position:absolute;z-index:2;font-weight:700;font-size:14px;padding:10px 14px;border-radius:14px;box-shadow:0 12px 28px -12px rgba(28,25,23,.35);color:#1c1917;white-space:nowrap}
+.nota--amarilla{background:#ffc93c;top:10%;right:4%}
+.nota--menta{background:#d4f3e3;bottom:10%;left:4%}
+.card--plantilla{gap:10px}
+.card--plantilla .sello{align-self:flex-start;font-size:13px;line-height:1.35;white-space:normal}
+.card__compra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.precio-chip{font-weight:800;font-size:24px;color:var(--accent)}
+.hero .confianza{justify-content:center}
+@media (max-width:639px){.nota{display:none}.precio-chip{font-size:20px}}
