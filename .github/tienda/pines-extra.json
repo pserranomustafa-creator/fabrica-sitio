@@ -1534,5 +1534,41 @@
       "Fórmula lista para Excel"
     ],
     "descripcion": "La fórmula para fijar un precio con margen del 30 % sobre el precio, con ejemplo en pesos y fórmulas de Excel."
+  },
+  {
+    "id": "cuota-24m-5millones",
+    "pagina": "como-calcular-cuota-de-un-credito-formula-colombia",
+    "titulo": "Crédito de $5.000.000 a 24 meses: cuánto pagas de intereses",
+    "puntos": [
+      "Ejemplo inventado: 2 % efectivo mensual",
+      "Cuota de $264.355 al mes",
+      "Total pagado $6.344.532",
+      "Intereses: $1.344.532"
+    ],
+    "descripcion": "Cómo calcular la cuota de un crédito de cuota fija con la fórmula y con PAGO en Excel, con ejemplo en pesos."
+  },
+  {
+    "id": "ahorro-3millones-10m",
+    "pagina": "como-calcular-ahorro-mensual-para-una-meta-colombia",
+    "titulo": "¿Cuánto ahorrar al mes para juntar $3.000.000 en 10 meses?",
+    "puntos": [
+      "Sin rendimiento: $300.000 al mes",
+      "Con 0,8 % mensual (inventado): $289.358",
+      "Meta de $5.000.000 con $400.000 al mes: 13 meses",
+      "Con la cuenta paso a paso"
+    ],
+    "descripcion": "Cuánto guardar cada mes para llegar a una meta de ahorro, con y sin rendimiento, con ejemplos en pesos."
+  },
+  {
+    "id": "r72-deuda-24",
+    "pagina": "como-saber-en-cuanto-tiempo-se-duplica-tu-dinero-regla-del-72",
+    "titulo": "Una deuda al 24 % anual se duplica en unos 3 años",
+    "puntos": [
+      "Regla del 72: 72 ÷ 24 = 3 años",
+      "Aplica si no pagas ni intereses",
+      "Con 8 % anual, tu ahorro se duplica en 9 años",
+      "Fórmula exacta en Excel incluida"
+    ],
+    "descripcion": "La regla del 72 para saber en cuánto tiempo se duplica una inversión o una deuda, con tabla y ejemplos."
   }
 ]
