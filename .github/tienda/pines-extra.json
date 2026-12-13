@@ -1162,5 +1162,41 @@
       "Ejemplos en pesos"
     ],
     "descripcion": "Cómo saber en cuántos meses juntas tu meta de ahorro, con ejemplos en pesos colombianos."
+  },
+  {
+    "id": "plan-salir-de-deudas-e",
+    "pagina": "plan-salir-de-deudas",
+    "titulo": "Tengo varias deudas: ¿cuál pago primero? Plantilla en Excel",
+    "puntos": [
+      "Anotas hasta 10 deudas",
+      "Con saldo, tasa y cuota mínima",
+      "Te muestra el orden de pago",
+      "Funciona en Excel y Google Sheets"
+    ],
+    "descripcion": "Si tienes varias deudas y no sabes cuál pagar primero, esta plantilla en Excel calcula el orden de pago con tus cifras, en pesos colombianos. USD 6, pago único."
+  },
+  {
+    "id": "prestamo-amortizacion-e",
+    "pagina": "prestamo-amortizacion",
+    "titulo": "Tabla de amortización de un crédito en Excel, en pesos",
+    "puntos": [
+      "Escribes valor, tasa E.A. y meses",
+      "Cuota mensual calculada",
+      "Tabla mes a mes con capital e interés",
+      "Intereses totales del crédito"
+    ],
+    "descripcion": "Tabla de amortización lista en Excel para créditos en pesos colombianos: ves cuánto de cada cuota es capital y cuánto es interés. USD 6, pago único."
+  },
+  {
+    "id": "presupuesto-mensual-f",
+    "pagina": "presupuesto-mensual",
+    "titulo": "Presupuesto del mes en Excel: lo que planeaste vs lo que gastaste",
+    "puntos": [
+      "10 categorías de gasto",
+      "Columna planeado y columna real",
+      "Ves cuánto sobra o falta",
+      "Todo en pesos colombianos"
+    ],
+    "descripcion": "Plantilla de presupuesto mensual en Excel: compara lo planeado con lo real en cada categoría y mira cuánto te sobra. USD 7, pago único."
   }
 ]
