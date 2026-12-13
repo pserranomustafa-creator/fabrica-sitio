@@ -582,12 +582,13 @@ def pagina_guia(carpeta: Path):
     else:
         pago = PAYPAL.format(precio=p["precio"])
         aside = f'''<aside class="guia__producto card" aria-label="Plantilla relacionada">
-          <p class="t-label muted">Plantilla en Excel</p>
+          <p class="sello">{e(p["gancho"])}</p>
           <p class="t-card">{e(p["nombre"])}</p>
+          <div class="panel" role="img" aria-label="Vista de la plantilla {e(p["nombre"])}">{hoja(p["hojas"][0][2], p["hojas"][0][3], [p["hojas"][0][4]], p["hojas"][0][4], mini=True)}</div>
           <p>{e(p["lead"])}</p>
           <p class="guia__precio">{precio_txt(p)} <span class="muted">{"COP, " if en_pesos(p) else ""}pago único</span></p>
-          <a class="link" href="{pre}{p["slug"]}/">Ver la plantilla</a>
-          <div class="panel" role="img" aria-label="Vista de la plantilla {e(p["nombre"])}">{hoja(p["hojas"][0][2], p["hojas"][0][3], [p["hojas"][0][4]], p["hojas"][0][4], mini=True)}</div>
+          <a class="btn btn--primary" href="{pre}{p["slug"]}/">Ver la plantilla{FLECHA}</a>
+          <a class="guia__pack" href="{pre}{PACK["slug"]}/">O llévate las {len(PRODUCTOS)} por <b>${PACK["precio_cop"]}</b> y ahorra ${cop(suma_cop() - int(PACK["precio_cop"].replace(".", "")))}</a>
         </aside>'''
         boton = ('Ver la plantilla', f'{pre}{p["slug"]}/')
     extra = scripts and f"<!-- guia:scripts -->\n{scripts}\n<!-- guia:scripts-fin -->\n" or "<!-- guia:scripts -->\n<!-- guia:scripts-fin -->\n"

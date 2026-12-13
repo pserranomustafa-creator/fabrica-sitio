@@ -178,3 +178,16 @@ main>section.libre>.wrap{height:auto}
 .precio-chip{font-weight:800;font-size:24px;color:var(--accent)}
 .hero .confianza{justify-content:center}
 @media (max-width:639px){.nota{display:none}.precio-chip{font-size:20px}}
+/* Guías: tarjeta de la plantilla más gráfica */
+.guia__producto{background:#fff;border-radius:24px;box-shadow:0 18px 40px -22px rgba(28,25,23,.35);padding:22px}
+.guia__producto .sello{justify-self:start;font-size:13px;line-height:1.35;white-space:normal}
+.guia__producto .t-card{font-size:22px;font-weight:800;line-height:1.2}
+.guia__producto .guia__precio{font-size:26px}
+.guia__producto .btn{justify-content:center}
+.guia__pack{display:block;background:#12382b;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;text-decoration:none}
+.guia__pack b{color:#ffc93c}
+.guia__pack:hover{background:#194a39}
+@media (min-width:640px){footer.closing.g2{height:auto;min-height:0}footer.closing.g2>.wrap{height:auto;row-gap:96px;padding-block:96px 32px}}
+.guia__producto .panel{height:auto;min-height:0;padding:16px;overflow:hidden}
+.guia__producto .panel>.hoja--mini{position:relative;left:auto;right:auto;top:auto}
+.guia__producto>.panel{margin:4px 0 0;border-radius:16px;min-height:0;flex:none}
