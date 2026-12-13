@@ -82,6 +82,14 @@
 <!-- guia:inicio -->
 <h1>Cómo calcular un descuento (porcentaje) y el precio final</h1>
 <p>Ves un letrero de "25 % de descuento" y quieres saber cuánto vas a pagar, o eres vendedor y quieres poner una oferta sin perder plata. Son tres cuentas simples.</p>
+<h2>Calculadora de descuento</h2>
+<form id="calc">
+<label>Precio original en pesos<input name="p" type="number" min="1" inputmode="numeric" required></label>
+<label>Porcentaje de descuento<input name="d" type="number" min="0" max="99" step="any" inputmode="decimal" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. Precio final con un porcentaje de descuento</h2>
 <div class="caja"><b>Precio final = precio × (1 − descuento ÷ 100)</b><br>Ejemplo: un producto de $80.000 con 25 % de descuento → 80.000 × 0,75 = <b>$60.000</b>. Te ahorras $20.000.</div>
 <h2>2. Qué porcentaje de descuento te hicieron</h2>
@@ -196,6 +204,11 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const p=+f.p.value,d=+f.d.value,fin=p*(1-d/100),ah=p-fin;
+v.innerHTML=`<p class="t-label muted">Con ${d} % de descuento</p><p class="t-stat">Precio final: ${$(fin)}</p><p>Te ahorras: <b>${$(ah)}</b> sobre un precio original de ${$(p)}.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
 </body>
 </html>
