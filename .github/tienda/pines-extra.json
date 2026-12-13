@@ -1378,5 +1378,41 @@
       "Cuenta exacta en Excel"
     ],
     "descripcion": "Con la regla del 72 ves rápido cuánto tarda en duplicarse una deuda o un ahorro según la tasa. Ejemplos en pesos."
+  },
+  {
+    "id": "abonar-dos-opciones",
+    "pagina": "abonar-capital-credito-reducir-cuota-o-plazo-colombia",
+    "titulo": "Te sobró plata y tienes un crédito: ¿qué haces con ella?",
+    "puntos": [
+      "Un abono extra a capital baja el saldo",
+      "Menos saldo, menos intereses cada mes",
+      "Puedes acortar el plazo o bajar la cuota",
+      "Ejemplo en pesos con cifras inventadas"
+    ],
+    "descripcion": "Una prima o un bono puede ayudarte a pagar menos intereses. Mira la diferencia entre acortar el plazo y bajar la cuota, con números."
+  },
+  {
+    "id": "sueldo-aumento-cuanto-llega",
+    "pagina": "como-calcular-aumento-de-sueldo-porcentaje-colombia",
+    "titulo": "Te subieron el sueldo 8 %: ¿cuánto te llega de verdad?",
+    "puntos": [
+      "Sueldo nuevo = sueldo × (1 + porcentaje ÷ 100)",
+      "$2.000.000 con 8 % = $2.160.000",
+      "Del aumento descuentan salud y pensión (4 % y 4 %)",
+      "Te llega cerca del 92 % de lo que suben"
+    ],
+    "descripcion": "Calcula tu sueldo nuevo y qué parte del aumento llega a tu bolsillo. Ejemplos en pesos colombianos."
+  },
+  {
+    "id": "descuento-dos-seguidos",
+    "pagina": "como-calcular-descuento-porcentaje-precio-final",
+    "titulo": "20 % y luego 10 % de descuento: no es 30 %",
+    "puntos": [
+      "Dos descuentos seguidos no se suman",
+      "100 × 0,80 × 0,90 = 72",
+      "Pagas el 72 % y el descuento total es 28 %",
+      "Fórmula para sacar el precio final"
+    ],
+    "descripcion": "Aprende a calcular descuentos seguidos y el precio final, con ejemplos simples en pesos."
   }
 ]
