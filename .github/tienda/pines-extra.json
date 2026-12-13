@@ -1282,5 +1282,41 @@
       "Qué hacer para salir antes"
     ],
     "descripcion": "Compara cuánto tardas y cuántos intereses pagas según lo que abonas a la tarjeta cada mes. Cifras de ejemplo inventadas."
+  },
+  {
+    "id": "horas-extra-c",
+    "pagina": "como-calcular-horas-extra-y-recargos-colombia",
+    "titulo": "Trabajo en domingo o festivo: ¿cuánto te pagan de más?",
+    "puntos": [
+      "Recargo dominical y festivo en 2026",
+      "Cómo sacar el valor de tu hora",
+      "Ejemplo con una hora de $9.524",
+      "Qué pasa si se juntan dos recargos"
+    ],
+    "descripcion": "Cómo calcular el recargo por trabajar domingo o festivo en Colombia, con un ejemplo en pesos. Cifras de ejemplo inventadas para explicar."
+  },
+  {
+    "id": "horas-extra-d",
+    "pagina": "como-calcular-horas-extra-y-recargos-colombia",
+    "titulo": "Jornada nocturna desde las 7 p. m.: cuánto recargo te toca",
+    "puntos": [
+      "Cuándo empieza la jornada nocturna",
+      "Recargo nocturno vs. hora extra nocturna",
+      "Tabla de porcentajes",
+      "Ejemplo en pesos"
+    ],
+    "descripcion": "Diferencia entre recargo nocturno y hora extra nocturna en Colombia, con tabla y ejemplo en pesos. Cifras de ejemplo inventadas."
+  },
+  {
+    "id": "neto-c",
+    "pagina": "salario-neto-descuentos-salud-pension-colombia",
+    "titulo": "Tu sueldo dice $2.000.000, pero recibes menos: la cuenta",
+    "puntos": [
+      "Salud 4 % y pensión 4 %",
+      "Salario neto = bruto × 0,92",
+      "Tabla con tres sueldos",
+      "Haz tu presupuesto con el neto"
+    ],
+    "descripcion": "Cuánto te descuentan de salud y pensión y cuánto recibes de verdad. Ejemplos en pesos con cifras de ejemplo."
   }
 ]
