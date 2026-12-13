@@ -82,6 +82,14 @@
 <!-- guia:inicio -->
 <h1>Cómo sacar un porcentaje de una cantidad (con ejemplos en pesos)</h1>
 <p>Sacar un porcentaje sirve para casi todo: una propina, un descuento, un aumento, el IVA o lo que te queda de un pago. Con tres cuentas lo resuelves sin calculadora especial.</p>
+<h2>Calculadora de porcentajes</h2>
+<form id="calc">
+<label>Cantidad en pesos<input name="a" type="number" min="0" step="any" inputmode="decimal" required></label>
+<label>Porcentaje<input name="p" type="number" step="any" inputmode="decimal" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. Cuánto es el porcentaje de una cantidad</h2>
 <div class="caja"><b>Resultado = cantidad × porcentaje ÷ 100</b><br>Ejemplo: el 15 % de $200.000 → 200.000 × 15 ÷ 100 = <b>$30.000</b>.</div>
 <p>Truco rápido: para sacar el <b>10 %</b> corre la coma un lugar (el 10 % de $85.000 es $8.500). El <b>1 %</b> es dos lugares ($850). El <b>5 %</b> es la mitad del 10 %, y el <b>20 %</b> es el doble del 10 %.</p>
@@ -194,6 +202,12 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:2}).format(Math.round(n*100)/100);const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const a=+f.a.value,p=+f.p.value,x=a*p/100;
+v.innerHTML=`<p class="t-label muted">El ${p} % de ${$(a)}</p><p class="t-stat">${$(x)}</p><p>Si lo sumas: <b>${$(a+x)}</b>. Si lo restas: <b>${$(a-x)}</b>.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 </body>
 </html>
