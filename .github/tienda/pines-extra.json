@@ -1354,5 +1354,29 @@
       "Ideas que funcionan"
     ],
     "descripcion": "Qué son los gastos hormiga, cuánto suman al mes y cómo controlarlos paso a paso. Ejemplo en pesos."
+  },
+  {
+    "id": "r72-a",
+    "pagina": "como-saber-en-cuanto-tiempo-se-duplica-tu-dinero-regla-del-72",
+    "titulo": "Regla del 72: en cuántos años se duplica tu dinero",
+    "puntos": [
+      "72 ÷ la tasa anual",
+      "Ejemplo en pesos",
+      "Tabla de 2 % a 24 %",
+      "Cómo hacer la cuenta exacta en Excel"
+    ],
+    "descripcion": "Calcula de cabeza en cuánto tiempo se duplica tu dinero con la regla del 72. Ejemplos en pesos y tabla de referencia. Cifras de ejemplo."
+  },
+  {
+    "id": "r72-b",
+    "pagina": "como-saber-en-cuanto-tiempo-se-duplica-tu-dinero-regla-del-72",
+    "titulo": "¿En cuánto tiempo se duplica una deuda si no la pagas?",
+    "puntos": [
+      "La regla del 72 también sirve para deudas",
+      "Ejemplo con una tasa del 24 %",
+      "Por qué pagar solo el mínimo sale caro",
+      "Cuenta exacta en Excel"
+    ],
+    "descripcion": "Con la regla del 72 ves rápido cuánto tarda en duplicarse una deuda o un ahorro según la tasa. Ejemplos en pesos."
   }
 ]
