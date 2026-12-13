@@ -182,6 +182,7 @@
         </ul></div>
         <div class="span-3 footer__col"><h3>Negocio pequeño</h3><ul>
           <li><a href="../como-llevar-inventario-negocio-pequeno/">Llevar el inventario</a></li>
+          <li><a href="../plantilla-inventario-excel-gratis/">Inventario en Excel gratis</a></li>
           <li><a href="../como-calcular-precio-de-venta-y-margen/">Precio de venta y margen</a></li>
           <li><a href="../diferencia-margen-y-recargo-markup-como-calcular-precio/">Margen y recargo</a></li>
           <li><a href="../como-calcular-punto-de-equilibrio-negocio/">Punto de equilibrio</a></li>
@@ -215,5 +216,6 @@ const u=Math.ceil(F/m),pesos=F/(m/p);
 v.innerHTML=`<p class="t-label muted">Punto de equilibrio</p><p class="t-stat">${u.toLocaleString('es-CO')} unidades al mes</p><p>Margen por unidad: <b>${$(m)}</b>. Son unas <b>${Math.round(u/28).toLocaleString('es-CO')}</b> al día (con 28 días de venta) o <b>${$(pesos)}</b> en ventas al mes. Cada unidad después de esa es ganancia.</p>`;v.style.display='block';});
 </script>
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfVendes todos los d\u00edas y no sabes cu\u00e1nto ganas de verdad?</p><p><b>Inventario y ventas en Excel</b>: Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.</p><a class=\"btn btn--primary\" href=\"../inventario-ventas/\">Ver la plantilla por $31.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 </body>
 </html>
