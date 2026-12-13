@@ -82,6 +82,14 @@
 <!-- guia:inicio -->
 <h1>Cómo calcular una comisión de ventas (y cuánto te queda)</h1>
 <p>Una comisión es un porcentaje de la venta que le pagas a quien te ayudó a vender: un vendedor, un referido o una plataforma. Si no la calculas bien, puedes vender mucho y quedarte sin ganancia. Son tres cuentas simples.</p>
+<h2>Calculadora de comisión</h2>
+<form id="calc">
+<label>Venta en pesos<input name="v" type="number" min="1" inputmode="numeric" required></label>
+<label>Porcentaje de comisión<input name="c" type="number" min="0" max="100" step="any" inputmode="decimal" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. Cuánto es la comisión</h2>
 <div class="caja"><b>Comisión = venta × porcentaje ÷ 100</b><br>Ejemplo: vendes $400.000 y la comisión es 5 % → 400.000 × 5 ÷ 100 = <b>$20.000</b>.</div>
 <h2>2. Cuánto te queda después de la comisión</h2>
@@ -194,6 +202,12 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const ve=+f.v.value,c=+f.c.value,co=ve*c/100;
+v.innerHTML=`<p class="t-label muted">Con ${c} % de comisión</p><p class="t-stat">Comisión: ${$(co)}</p><p>Te queda: <b>${$(ve-co)}</b> de una venta de ${$(ve)}, antes de restar lo que te costó el producto.</p>`;v.style.display='block';});
+</script>
+
 <!-- guia:scripts-fin -->
 </body>
 </html>
