@@ -81,6 +81,15 @@
 <!-- guia:inicio -->
 <h1>Margen y recargo (markup): cuál es la diferencia y cómo calcular tu precio</h1>
 <p>Mucha gente dice "le pongo 30 % de ganancia" y no sabe si es 30 % sobre el costo o 30 % sobre el precio. Son cuentas distintas y dan precios distintos. Aquí queda claro con un ejemplo.</p>
+<h2>Calculadora: de costo y precio a margen y recargo</h2>
+<form id="calc">
+<label>Costo del producto en pesos<input name="c" type="number" min="1" inputmode="numeric" required></label>
+<label>Precio al que lo vendes en pesos<input name="p" type="number" min="1" inputmode="numeric" required></label>
+<label>Margen que quieres ganar sobre el precio, en % (opcional)<input name="m" type="number" min="0" max="99" step="0.1" inputmode="decimal"></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es solo un cálculo; no incluye impuestos ni otros costos.</small></p>
 <h2>1. Las dos fórmulas</h2>
 <div class="caja"><b>Recargo (markup) = (precio − costo) ÷ costo</b><br><b>Margen = (precio − costo) ÷ precio</b><br>Ejemplo inventado: un producto cuesta $40.000 y lo vendes a $60.000. La ganancia es $20.000. El <b>recargo es 50 %</b> ($20.000 ÷ $40.000) y el <b>margen es 33,3 %</b> ($20.000 ÷ $60.000). Mismo negocio, dos números.</div>
 <h2>2. Por qué importa</h2>
@@ -198,6 +207,13 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const pc=n=>n.toLocaleString('es-CO',{maximumFractionDigits:1})+' %';const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const c=+f.c.value,p=+f.p.value,m=f.m.value===''?null:+f.m.value;const g=p-c;
+let h=`<p class="t-label muted">Ganancia por unidad</p><p class="t-stat">${$(g)}</p><p>Recargo sobre el costo: <b>${pc(g/c*100)}</b>. Margen sobre el precio: <b>${pc(g/p*100)}</b>.</p>`;
+if(m!==null&&m>=0&&m<100){const pp=c/(1-m/100);h+=`<p>Para un margen de ${pc(m)} el precio es <b>${$(pp)}</b> (recargo de ${pc((pp-c)/c*100)} sobre el costo).</p>`;}
+v.innerHTML=h;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
 </body>
 </html>
