@@ -211,7 +211,7 @@ const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(M
 f.addEventListener('submit',e=>{e.preventDefault();const F=+f.f.value,p=+f.p.value,c=+f.c.value,m=p-c;
 if(!(m>0)){v.innerHTML='<p>Con ese precio y ese costo no hay margen: cada unidad deja cero o pierdes. Sube el precio o baja el costo variable.</p>';v.style.display='block';return;}
 const u=Math.ceil(F/m),pesos=F/(m/p);
-v.innerHTML=`<p class="t-label muted">Punto de equilibrio</p><p class="t-stat">${u.toLocaleString('es-CO')} unidades al mes</p><p>Margen por unidad: <b>${$(m)}</b>. Son unas <b>${Math.ceil(u/28).toLocaleString('es-CO')}</b> al día (con 28 días de venta) o <b>${$(pesos)}</b> en ventas al mes. Cada unidad después de esa es ganancia.</p>`;v.style.display='block';});
+v.innerHTML=`<p class="t-label muted">Punto de equilibrio</p><p class="t-stat">${u.toLocaleString('es-CO')} unidades al mes</p><p>Margen por unidad: <b>${$(m)}</b>. Son unas <b>${Math.round(u/28).toLocaleString('es-CO')}</b> al día (con 28 días de venta) o <b>${$(pesos)}</b> en ventas al mes. Cada unidad después de esa es ganancia.</p>`;v.style.display='block';});
 </script>
 <!-- guia:scripts-fin -->
 </body>
