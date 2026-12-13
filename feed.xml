@@ -1697,5 +1697,32 @@
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-presupuesto-mensual-f.png" type="image/png" length="76706"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-presupuesto-mensual-f.png" medium="image" type="image/png"/>
   </item>
+  <item>
+    <title>Cómo ponerle precio a lo que vendes: costo, gastos y margen</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-precio-de-venta-y-margen/</link>
+    <guid isPermaLink="false">extra-precio-venta-margen-c.png</guid>
+    <pubDate>Fri, 11 Dec 2026 15:08:00 +0000</pubDate>
+    <description>Guía paso a paso para calcular el precio de venta de un producto en pesos colombianos, con fórmulas y ejemplos fáciles.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-precio-venta-margen-c.png" type="image/png" length="78330"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-precio-venta-margen-c.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Punto de equilibrio: cómo bajarlo para ganar desde antes</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-punto-de-equilibrio-negocio/</link>
+    <guid isPermaLink="false">extra-punto-equilibrio-c.png</guid>
+    <pubDate>Fri, 11 Dec 2026 15:09:00 +0000</pubDate>
+    <description>Calcula cuántas unidades debes vender al mes para no perder plata y qué hacer para que ese número baje. Ejemplo en pesos.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-punto-equilibrio-c.png" type="image/png" length="73845"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-punto-equilibrio-c.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Flujo de caja vs ganancia: por qué no son lo mismo</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/flujo-de-caja-negocio-pequeno/</link>
+    <guid isPermaLink="false">extra-flujo-caja-c.png</guid>
+    <pubDate>Fri, 11 Dec 2026 15:10:00 +0000</pubDate>
+    <description>Entiende la diferencia entre flujo de caja y ganancia y arma uno simple para tu negocio pequeño. Ejemplo con cifras inventadas para explicar.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-flujo-caja-c.png" type="image/png" length="64138"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-flujo-caja-c.png" medium="image" type="image/png"/>
+  </item>
 </channel>
 </rss>
