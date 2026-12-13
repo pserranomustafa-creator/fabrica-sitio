@@ -1510,5 +1510,29 @@
       "Mira la comisión contra tu margen"
     ],
     "descripcion": "Cómo calcular una comisión de ventas y cuánto te queda de verdad, con ejemplos en pesos."
+  },
+  {
+    "id": "margen-vs-recargo-30",
+    "pagina": "diferencia-margen-y-recargo-markup-como-calcular-precio",
+    "titulo": "Margen y recargo no son lo mismo: así fijas tu precio",
+    "puntos": [
+      "Ejemplo inventado: costo $40.000, precio $60.000",
+      "Recargo 50 %, margen 33,3 %",
+      "30 % sobre el costo = solo 23,1 % de margen",
+      "Incluye tabla de equivalencias"
+    ],
+    "descripcion": "Diferencia entre margen y recargo (markup), con fórmulas, tabla y ejemplo en pesos para calcular el precio de venta."
+  },
+  {
+    "id": "precio-con-margen-30-formula",
+    "pagina": "diferencia-margen-y-recargo-markup-como-calcular-precio",
+    "titulo": "Cómo poner un precio para ganar 30 % del precio de venta",
+    "puntos": [
+      "Precio = costo ÷ (1 − 0,30)",
+      "Con costo de $40.000 da $57.143",
+      "No es sumar 30 % al costo",
+      "Fórmula lista para Excel"
+    ],
+    "descripcion": "La fórmula para fijar un precio con margen del 30 % sobre el precio, con ejemplo en pesos y fórmulas de Excel."
   }
 ]
