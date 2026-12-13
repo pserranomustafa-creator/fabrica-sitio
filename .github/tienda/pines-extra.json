@@ -1450,5 +1450,29 @@
       "Anota diferencias: daños, pérdidas, errores"
     ],
     "descripcion": "Cómo llevar el inventario de un negocio pequeño en Excel, paso a paso, con ejemplos en pesos."
+  },
+  {
+    "id": "cuotas-tarjeta-total",
+    "pagina": "compras-en-cuotas-con-tarjeta-cuanto-pagas-de-mas-colombia",
+    "titulo": "Comprar a 36 cuotas con tarjeta: ¿cuánto pagas de más?",
+    "puntos": [
+      "Cuota = valor × tasa ÷ (1 − (1 + tasa)^−cuotas)",
+      "Ejemplo inventado: $1.500.000 al 2,2 % mensual",
+      "A 12 cuotas: $223.048 de intereses",
+      "A 36 cuotas: $687.216 de intereses"
+    ],
+    "descripcion": "Cuánto cuesta de verdad una compra en cuotas con tarjeta: cuota, intereses y total según el plazo, con ejemplo en pesos."
+  },
+  {
+    "id": "cuotas-tarjeta-pago-excel",
+    "pagina": "compras-en-cuotas-con-tarjeta-cuanto-pagas-de-mas-colombia",
+    "titulo": "La fórmula PAGO en Excel para saber tu cuota a crédito",
+    "puntos": [
+      "=PAGO(tasa mensual; cuotas; -valor)",
+      "Multiplica la cuota por el número de cuotas",
+      "Réstale el valor de la compra: eso son los intereses",
+      "Pregunta si las cuotas llevan interés"
+    ],
+    "descripcion": "Haz la cuenta de una compra en cuotas con tarjeta en Excel o Google Sheets antes de decir que sí."
   }
 ]
