@@ -19,11 +19,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from armar import PRODUCTOS, precio_txt  # noqa: E402
+from armar import PACK, PRODUCTOS, cop, precio_txt, suma_cop  # noqa: E402
 
 BASE = "https://pserranomustafa-creator.github.io/fabrica-sitio/"
 W, H = 1000, 1500
-FONDO, TINTA, GRIS, AZUL, BLANCO, LINEA = "#eef0f4", "#16181d", "#5d6470", "#1f2de6", "#ffffff", "#d9dde5"
+# colores del sitio desde el 2026-12-13 (crema, verde y amarillo); AZUL guarda el nombre viejo pero ya es el verde
+FONDO, TINTA, GRIS, AZUL, BLANCO, LINEA = "#fff8ef", "#1c1917", "#6b5e55", "#0e7c55", "#ffffff", "#eadfce"
+AMARILLO, VERDE_OSCURO, MENTA = "#ffc93c", "#12382b", "#d4f3e3"
 INICIO = datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc)
 PINES_POR_DIA = 10
 
@@ -136,7 +138,7 @@ def pin_guia_b(titulo, puntos, ruta, etiqueta="GUÍA GRATIS · COLOMBIA"):
     """Segundo diseño para la misma guía: fondo azul y los temas que trae (sus h2)."""
     im = Image.new("RGB", (W, H), AZUL)
     d = ImageDraw.Draw(im)
-    d.text((70, 90), etiqueta, font=fuente(32, True), fill="#c9cefc")
+    d.text((70, 90), etiqueta, font=fuente(32, True), fill=AMARILLO)
     y = texto(d, (70, 160), titulo, fuente(78, True), BLANCO, 860, 1.12)
     y += 50
     d.rounded_rectangle((70, y, 930, min(y + 90 + 110 * len(puntos), 1250)), 22, fill=BLANCO)
@@ -147,6 +149,48 @@ def pin_guia_b(titulo, puntos, ruta, etiqueta="GUÍA GRATIS · COLOMBIA"):
         d.ellipse((110, y + 12, 134, y + 36), fill=AZUL)
         y = texto(d, (160, y), punto, fuente(38, True), TINTA, 730, 1.2) + 40
     d.text((70, 1300), "Con ejemplos en pesos · Kit Práctico", font=fuente(40, True), fill=BLANCO)
+    im.save(ruta, optimize=True)
+
+
+def check(d, x, y, tam=34, fondo=MENTA, color=AZUL):
+    d.ellipse((x, y, x + tam, y + tam), fill=fondo)
+    d.line((x + tam * .27, y + tam * .52, x + tam * .44, y + tam * .70, x + tam * .74, y + tam * .32), fill=color, width=max(3, tam // 9), joint="curve")
+
+
+def pin_pack(ruta, version=1):
+    """El pack: fondo verde oscuro, sello amarillo, precio grande y la lista de lo que trae."""
+    total = suma_cop()
+    im = Image.new("RGB", (W, H), VERDE_OSCURO if version == 1 else FONDO)
+    d = ImageDraw.Draw(im)
+    tinta, suave = (BLANCO, "#cfe3d8") if version == 1 else (TINTA, GRIS)
+    f = fuente(32, True)
+    sello = f"Te ahorras ${cop(total - int(PACK['precio_cop'].replace('.', '')))}"
+    d.rounded_rectangle((70, 80, 70 + d.textlength(sello, font=f) + 56, 144), 32, fill=AMARILLO)
+    d.text((98, 92), sello, font=f, fill=TINTA)
+    titulo = (f"Las {len(PRODUCTOS)} plantillas de Excel en un solo pack" if version == 1
+              else "Ordena tu plata con 5 plantillas de Excel en pesos")
+    y = texto(d, (70, 190), titulo, fuente(84, True), tinta, 860, 1.1)
+    fp = fuente(44)
+    y += 30
+    d.text((70, y + 30), f"${cop(total)}", font=fp, fill=suave)
+    tw = d.textlength(f"${cop(total)}", font=fp)
+    d.line((70, y + 58, 70 + tw, y + 58), fill=suave, width=4)
+    d.text((70 + tw + 24, y + 12), f"${PACK['precio_cop']}", font=fuente(76, True), fill=AMARILLO if version == 1 else AZUL)
+    y += 140
+    caja = BLANCO
+    d.rounded_rectangle((70, y, 930, y + 50 + 118 * len(PRODUCTOS)), 26, fill=caja)
+    y += 40
+    for x in PRODUCTOS:
+        nombre = x["nombre"].split(" en Excel")[0].split(" (")[0].split(" y tabla")[0]
+        check(d, 104, y + 8, 40)
+        texto(d, (166, y), nombre, fuente(44, True), TINTA, 730, 1.15)
+        y += 118
+    pie = "Pago único · Excel y Google Sheets · Colombia"
+    f = fuente(36, True)
+    d.text(((W - d.textlength(pie, font=f)) / 2, 1290), pie, font=f, fill=tinta)
+    for i, largo in enumerate((44, 34, 22)):
+        d.rounded_rectangle((70, 1386 + i * 15, 70 + largo, 1396 + i * 15), 4, fill=AMARILLO if version == 1 else AZUL)
+    d.text((130, 1380), "Kit Práctico", font=fuente(40, True), fill=tinta)
     im.save(ruta, optimize=True)
 
 
@@ -162,7 +206,7 @@ def temas(carpeta):
 def guias():
     for f in sorted(RAIZ.glob("*/index.html")):
         carpeta = f.parent.name
-        if carpeta in {p["slug"] for p in PRODUCTOS} or carpeta in {"assets", "shots"}:
+        if carpeta in {p["slug"] for p in PRODUCTOS} | {PACK["slug"]} or carpeta in {"assets", "shots"}:
             continue
         s = f.read_text(encoding="utf-8")
         if "noindex" in s:
@@ -203,6 +247,18 @@ def main():
         if not ruta.exists():
             pin_guia_b(titulo, puntos, ruta)
         items.append((f"{titulo}: {', '.join(puntos[:3]).lower()}"[:100], BASE + carpeta + "/", desc, nombre))
+
+    # el pack completo: dos diseños, van al final
+    for v in (1, 2):
+        nombre = f"pack-completo-{v}.png"
+        ruta = RAIZ / "pines" / nombre
+        if not ruta.exists():
+            pin_pack(ruta, v)
+        titulo = (f"Pack de {len(PRODUCTOS)} plantillas de Excel en pesos (${PACK['precio_cop']})" if v == 1
+                  else "Plantillas de Excel para ordenar tu plata: presupuesto, deudas, crédito, inventario y cobros")
+        items.append((titulo[:100], BASE + PACK["slug"] + "/",
+                      f"Presupuesto mensual, plan para salir de deudas, simulador de crédito, inventario y kit de cobro en Excel, para Colombia. Por separado ${cop(suma_cop())}; el pack ${PACK['precio_cop']}, pago único.",
+                      nombre))
 
     # pines extra que escriben los agentes en .github/tienda/pines-extra.json, en orden (los nuevos al final):
     # [{"id": "presupuesto-mensual-c", "pagina": "presupuesto-mensual", "titulo": "...", "puntos": ["...", "..."], "descripcion": "..."}]
