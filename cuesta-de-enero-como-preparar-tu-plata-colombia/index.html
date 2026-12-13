@@ -117,10 +117,6 @@
 <div class="caja"><b>¿Quieres llevar enero en una plantilla?</b> El <a href="../presupuesto-mensual/">presupuesto mensual en Excel para Colombia</a> compara lo planeado con lo real, y trae hoja de deudas y meta de ahorro.</div>
 <p><small>Información general; no es asesoría financiera.</small></p>
 <!-- guia:fin -->
-<!-- guia:scripts -->
-
-<!-- guia:scripts-fin -->
-<!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
           <p class="sello">¿Llega fin de mes y no sabes en qué se fue la plata?</p>
@@ -155,6 +151,7 @@
           <li><a href="../gastos-hormiga-que-son-y-como-controlarlos/">Gastos hormiga</a></li>
           <li><a href="../presupuesto-de-diciembre-y-gastos-de-fin-de-ano/">Presupuesto de diciembre</a></li>
           <li><a href="../cuesta-de-enero-como-preparar-tu-plata-colombia/">Cuesta de enero</a></li>
+          <li><a href="../plantilla-presupuesto-excel-gratis/">Presupuesto en Excel gratis</a></li>
           <li><a href="../tasa-efectiva-anual-vs-mensual-colombia/">Tasa efectiva anual</a></li>
           <li><a href="../cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo/">El 4x1000</a></li>
           <li><a href="../abonar-capital-credito-reducir-cuota-o-plazo-colombia/">Abonar a capital</a></li>
@@ -209,11 +206,6 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
-<script>
-const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
-f.addEventListener('submit',e=>{e.preventDefault();const g=(+f.f.value)+(+f.x.value)+(+f.c.value),i=+f.i.value,a=Math.max(g-i,0);
-v.innerHTML=a>0?`<p class="t-label muted">Lo que debes apartar en diciembre</p><p class="t-stat">${$(a)}</p><p>Enero te pide ${$(g)} y antes de esos pagos recibes ${$(i)}. Si lo separas por semanas desde hoy, son unos ${$(a/3)} por semana durante 3 semanas.</p>`:`<p class="t-label muted">Enero está cubierto</p><p class="t-stat">${$(i-g)} de sobra</p><p>Lo que recibes en enero alcanza para lo que te pide el mes. Lo que sobra puede ir a tu fondo de emergencia.</p>`;v.style.display='block';});
-</script>
 <!-- guia:scripts-fin -->
 <script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 </body>
