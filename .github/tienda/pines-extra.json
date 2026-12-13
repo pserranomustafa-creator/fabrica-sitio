@@ -1474,5 +1474,41 @@
       "Pregunta si las cuotas llevan interés"
     ],
     "descripcion": "Haz la cuenta de una compra en cuotas con tarjeta en Excel o Google Sheets antes de decir que sí."
+  },
+  {
+    "id": "interes-simple-10-anos",
+    "pagina": "interes-simple-vs-compuesto-ejemplos-colombia",
+    "titulo": "Interés compuesto: $905.848 más a 10 años con la misma plata",
+    "puntos": [
+      "Ejemplo inventado: $1.000.000 al 12 % anual",
+      "A 10 años, simple: $2.200.000",
+      "A 10 años, compuesto: $3.105.848",
+      "Mientras más tiempo pasa, más pesa"
+    ],
+    "descripcion": "Interés simple vs interés compuesto con cuentas en pesos y una tabla de comparación a 3, 5 y 10 años."
+  },
+  {
+    "id": "tasa-2-1-mensual-no-25",
+    "pagina": "tasa-efectiva-anual-vs-mensual-colombia",
+    "titulo": "Tasa de 2,1 % mensual: ¿cuánto es al año? No es 25,2 %",
+    "puntos": [
+      "No se multiplica por 12 a ojo",
+      "E.A. = (1 + mensual)^12 − 1",
+      "2,1 % mensual ≈ 28,3 % E.A.",
+      "Compara créditos siempre con la misma tasa"
+    ],
+    "descripcion": "Cómo pasar de tasa mensual a efectiva anual y al revés, con fórmulas y ejemplo en pesos."
+  },
+  {
+    "id": "comision-10-porciento-25-ganancia",
+    "pagina": "como-calcular-comision-de-ventas-porcentaje",
+    "titulo": "Una comisión del 10 % puede llevarse el 25 % de tu ganancia",
+    "puntos": [
+      "Ejemplo inventado: vendes a $50.000, te costó $30.000",
+      "Ganas $20.000; la comisión es $5.000",
+      "Tu ganancia baja a $15.000",
+      "Mira la comisión contra tu margen"
+    ],
+    "descripcion": "Cómo calcular una comisión de ventas y cuánto te queda de verdad, con ejemplos en pesos."
   }
 ]

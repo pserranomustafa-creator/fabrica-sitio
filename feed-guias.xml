@@ -1697,5 +1697,32 @@
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cuotas-tarjeta-pago-excel.png" type="image/png" length="87898"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cuotas-tarjeta-pago-excel.png" medium="image" type="image/png"/>
   </item>
+  <item>
+    <title>Interés compuesto: $905.848 más a 10 años con la misma plata</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/interes-simple-vs-compuesto-ejemplos-colombia/</link>
+    <guid isPermaLink="false">extra-interes-simple-10-anos.png</guid>
+    <pubDate>Fri, 11 Dec 2026 15:39:00 +0000</pubDate>
+    <description>Interés simple vs interés compuesto con cuentas en pesos y una tabla de comparación a 3, 5 y 10 años.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-interes-simple-10-anos.png" type="image/png" length="87369"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-interes-simple-10-anos.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Tasa de 2,1 % mensual: ¿cuánto es al año? No es 25,2 %</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/tasa-efectiva-anual-vs-mensual-colombia/</link>
+    <guid isPermaLink="false">extra-tasa-2-1-mensual-no-25.png</guid>
+    <pubDate>Fri, 11 Dec 2026 15:40:00 +0000</pubDate>
+    <description>Cómo pasar de tasa mensual a efectiva anual y al revés, con fórmulas y ejemplo en pesos.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-tasa-2-1-mensual-no-25.png" type="image/png" length="80227"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-tasa-2-1-mensual-no-25.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Una comisión del 10 % puede llevarse el 25 % de tu ganancia</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-calcular-comision-de-ventas-porcentaje/</link>
+    <guid isPermaLink="false">extra-comision-10-porciento-25-ganancia.png</guid>
+    <pubDate>Fri, 11 Dec 2026 15:41:00 +0000</pubDate>
+    <description>Cómo calcular una comisión de ventas y cuánto te queda de verdad, con ejemplos en pesos.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-comision-10-porciento-25-ganancia.png" type="image/png" length="89025"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-comision-10-porciento-25-ganancia.png" medium="image" type="image/png"/>
+  </item>
 </channel>
 </rss>
