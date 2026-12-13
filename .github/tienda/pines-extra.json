@@ -1318,5 +1318,41 @@
       "Haz tu presupuesto con el neto"
     ],
     "descripcion": "Cuánto te descuentan de salud y pensión y cuánto recibes de verdad. Ejemplos en pesos con cifras de ejemplo."
+  },
+  {
+    "id": "gmf-c",
+    "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+    "titulo": "Cuánto pagas de 4x1000 al año: la cuenta con ejemplos",
+    "puntos": [
+      "4 pesos por cada 1.000 que salen",
+      "Se cobra sobre lo que sale, no sobre lo que entra",
+      "Cuánto te cuesta al año",
+      "Cómo ponerlo en tu presupuesto"
+    ],
+    "descripcion": "Calcula el 4x1000 (GMF) de tus movimientos y cuánto te cuesta al año, con ejemplos en pesos. Cifras de ejemplo."
+  },
+  {
+    "id": "r503020-c",
+    "pagina": "regla-50-30-20-colombia",
+    "titulo": "Errores comunes al usar la regla 50/30/20 con tu sueldo",
+    "puntos": [
+      "50 % necesidades, 30 % gustos, 20 % ahorro",
+      "Ejemplos en pesos",
+      "Paso a paso para aplicarla",
+      "Errores que debes evitar"
+    ],
+    "descripcion": "Cómo repartir tu sueldo con la regla 50/30/20 y los errores más comunes al aplicarla. Ejemplos en pesos."
+  },
+  {
+    "id": "hormiga-c",
+    "pagina": "gastos-hormiga-que-son-y-como-controlarlos",
+    "titulo": "Gastos hormiga: ideas que sí funcionan para controlarlos",
+    "puntos": [
+      "Qué son los gastos hormiga",
+      "Un ejemplo en pesos",
+      "Control en 4 pasos",
+      "Ideas que funcionan"
+    ],
+    "descripcion": "Qué son los gastos hormiga, cuánto suman al mes y cómo controlarlos paso a paso. Ejemplo en pesos."
   }
 ]
