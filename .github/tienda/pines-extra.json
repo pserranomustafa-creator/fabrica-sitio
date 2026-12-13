@@ -1138,5 +1138,29 @@
       "Ejemplo en pesos en la guía"
     ],
     "descripcion": "Guía sencilla para elegir en qué orden pagar tus deudas en Colombia, con un ejemplo en pesos."
+  },
+  {
+    "id": "ahorro-meta-cuanto",
+    "pagina": "como-calcular-ahorro-mensual-para-una-meta-colombia",
+    "titulo": "¿Cuánto ahorrar al mes para llegar a tu meta? La cuenta en pesos",
+    "puntos": [
+      "Meta ÷ meses = ahorro mensual",
+      "Ejemplo: $3.000.000 en 10 meses",
+      "Qué cambia si tu plata gana rendimiento",
+      "Tabla de ejemplos en pesos"
+    ],
+    "descripcion": "Guía sencilla para calcular cuánto ahorrar cada mes y en cuántos meses llegas a tu meta, con ejemplos en pesos."
+  },
+  {
+    "id": "ahorro-meta-meses",
+    "pagina": "como-calcular-ahorro-mensual-para-una-meta-colombia",
+    "titulo": "¿En cuántos meses llegas a tu meta si ahorras una cantidad fija?",
+    "puntos": [
+      "Meses = meta ÷ ahorro por mes",
+      "Ejemplo: $5.000.000 ahorrando $400.000",
+      "Cómo apartar el ahorro primero",
+      "Ejemplos en pesos"
+    ],
+    "descripcion": "Cómo saber en cuántos meses juntas tu meta de ahorro, con ejemplos en pesos colombianos."
   }
 ]
