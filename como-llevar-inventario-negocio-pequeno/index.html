@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cómo llevar el inventario de un negocio pequeño en Excel (paso a paso)</title>
-<meta name="description" content="Guía sencilla para llevar el inventario de una tienda pequeña: códigos, costo y precio, margen, stock mínimo y cada cuánto contar. Con fórmulas en pesos colombianos.">
+<meta name="description" content="Cómo llevar el inventario de una tienda pequeña: códigos, costo y precio, margen, stock mínimo y conteo. Incluye un ejemplo con cuentas en pesos colombianos.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cómo llevar el inventario de un negocio pequeño en Excel (paso a paso)">
-<meta property="og:description" content="Guía sencilla para llevar el inventario de una tienda pequeña: códigos, costo y precio, margen, stock mínimo y cada cuánto contar. Con fórmulas en pesos colombianos.">
+<meta property="og:description" content="Cómo llevar el inventario de una tienda pequeña: códigos, costo y precio, margen, stock mínimo y conteo. Incluye un ejemplo con cuentas en pesos colombianos.">
 <meta property="og:image" content="https://pserranomustafa-creator.github.io/fabrica-sitio/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -94,6 +94,30 @@
 <p>Una vez al mes cuenta la mercancía real y compárala con el stock del archivo. Las diferencias (daños, pérdidas, errores) hay que anotarlas para entender dónde se va la plata.</p>
 <h2>6. Mira tu ganancia bruta</h2>
 <p>Ganancia bruta = ventas − costo de lo vendido. Todavía no es tu utilidad: faltan arriendo, servicios, empleados e impuestos. Pero te dice si tus precios tienen sentido.</p>
+<h2>Un ejemplo con números</h2>
+<p>Los datos son <b>inventados</b>, solo para mostrar las cuentas. Una tienda vende camisetas y gorras:</p>
+<table>
+<thead><tr><th>Producto</th><th>Stock inicial</th><th>Compras</th><th>Ventas</th><th>Stock actual</th><th>Costo</th><th>Precio</th></tr></thead>
+<tbody>
+<tr><td>CAM-01 Camiseta</td><td>20</td><td>30</td><td>38</td><td>12</td><td>$10.000</td><td>$25.000</td></tr>
+<tr><td>GOR-01 Gorra</td><td>15</td><td>0</td><td>6</td><td>9</td><td>$18.000</td><td>$40.000</td></tr>
+</tbody></table>
+<ul>
+<li><b>Stock actual de la camiseta:</b> 20 + 30 − 38 = 12 unidades. De la gorra: 15 + 0 − 6 = 9.</li>
+<li><b>Valor del inventario:</b> 12 × $10.000 = $120.000 y 9 × $18.000 = $162.000. Total: <b>$282.000</b> puestos en mercancía.</li>
+<li><b>Ganancia bruta del mes:</b> camisetas 38 × ($25.000 − $10.000) = $570.000; gorras 6 × ($40.000 − $18.000) = $132.000. Total: <b>$702.000</b>.</li>
+<li><b>Margen:</b> camiseta 15.000 ÷ 25.000 = 60 %; gorra 22.000 ÷ 40.000 = 55 %.</li>
+<li><b>¿Toca reponer?</b> La camiseta se vende 2 al día y el proveedor tarda 5 días: mínimo 2 × 5 = 10, más un colchón de 3, son 13. Como quedan 12, ya hay que pedir. La gorra vende 1 al día, tarda 6 días y deja un colchón de 2: mínimo 8. Quedan 9, todavía alcanza.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Cada cuánto debo contar el inventario?</h3>
+<p>Una vez al mes lo completo, y cada semana los dos o tres productos que más se venden. Así los errores se ven pronto y no se acumulan.</p>
+<h3>¿Qué hago si el stock del archivo no coincide con lo que hay en físico?</h3>
+<p>Cuenta de nuevo para descartar un error de conteo. Si la diferencia sigue, anótala como ajuste con la razón (daño, pérdida, error de registro) y corrige el stock. No la borres: te dice dónde se va la plata.</p>
+<h3>¿Cuántos productos puedo manejar en una hoja de cálculo?</h3>
+<p>Para un negocio pequeño, de unas decenas a unos cientos de productos va bien. Si ya vendes cientos de ventas al día o tienes varias bodegas, puede convenir un programa especializado.</p>
+<h3>¿Cómo sé qué productos no se mueven?</h3>
+<p>Mira cuáles tienen stock y casi ninguna venta en los últimos meses: es plata quieta. Considera una promoción o no volver a comprarlos. Para fijar buenos precios, mira cómo <a href="../como-calcular-precio-de-venta-y-margen/">calcular el precio de venta y el margen</a>, el <a href="../como-calcular-el-costo-de-un-producto-costo-unitario/">costo por unidad</a> y el <a href="../como-calcular-punto-de-equilibrio-negocio/">punto de equilibrio</a>.</p>
 <div class="caja"><b>¿Prefieres tenerlo armado?</b> Hicimos una plantilla en Excel con todo esto y las fórmulas ya puestas: <a href="../inventario-ventas/">Control de inventario y ventas ($31.900)</a>.</div>
 <p>¿Quieres empezar sin pagar? Descarga la <a href="../plantilla-inventario-excel-gratis/">plantilla de inventario en Excel gratis</a>: hasta 30 productos con su margen y el valor de tu inventario.</p>
 <p><small>Esta guía es informativa y no es asesoría contable ni tributaria. Ver también: <a href="../como-hacer-un-presupuesto-mensual/">cómo hacer un presupuesto mensual</a>.</small></p>
