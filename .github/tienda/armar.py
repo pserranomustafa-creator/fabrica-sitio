@@ -658,7 +658,7 @@ def main():
     slugs = {p["slug"] for p in PRODUCTOS} | {PACK["slug"]}
     hechas = 0
     for carpeta in sorted(RAIZ.iterdir()):
-        if not carpeta.is_dir() or carpeta.name.startswith((".", "_")) or carpeta.name in ("assets", "shots"):
+        if not carpeta.is_dir() or carpeta.name.startswith((".", "_")) or carpeta.name in ("assets", "shots", "en"):
             continue
         if carpeta.name == PACK["slug"]:
             continue
