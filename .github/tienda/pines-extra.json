@@ -1606,5 +1606,41 @@
       "Ejemplos en pesos"
     ],
     "descripcion": "Cómo calcular una comisión de ventas y cuánto te queda, con calculadora y ejemplos en pesos."
+  },
+  {
+    "id": "costo-unitario-1",
+    "pagina": "como-calcular-el-costo-de-un-producto-costo-unitario",
+    "titulo": "¿Cuánto te cuesta de verdad cada producto que vendes?",
+    "puntos": [
+      "Materiales + empaque + transporte",
+      "Ejemplo: $80.000 por 40 unidades",
+      "Calculadora gratis en la página",
+      "Cuentas de ejemplo en pesos"
+    ],
+    "descripcion": "Cómo calcular el costo por unidad de un producto que vendes, con calculadora y ejemplo en pesos."
+  },
+  {
+    "id": "costo-unitario-2",
+    "pagina": "como-calcular-el-costo-de-un-producto-costo-unitario",
+    "titulo": "La merma sube el costo de cada unidad que vendes",
+    "puntos": [
+      "Con 0 % de merma: $2.000 por unidad",
+      "Con 20 % de merma: $2.500 por unidad",
+      "Tabla de ejemplo en pesos",
+      "Del costo al precio con tu margen"
+    ],
+    "descripcion": "Cómo la merma cambia el costo por unidad y el precio al que debes vender."
+  },
+  {
+    "id": "costo-unitario-3",
+    "pagina": "como-calcular-el-costo-de-un-producto-costo-unitario",
+    "titulo": "Costo del producto: lo que casi todos olvidan sumar",
+    "puntos": [
+      "El empaque y las etiquetas",
+      "El transporte de la compra",
+      "Lo que se daña o no se vende",
+      "Actualiza el costo cuando el proveedor suba"
+    ],
+    "descripcion": "Qué sumar para saber el costo real de un producto y ponerle bien el precio."
   }
 ]

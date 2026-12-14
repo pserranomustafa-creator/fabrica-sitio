@@ -55,7 +55,7 @@ PRODUCTOS = [
         "h1": "Inventario y ventas en Excel para tu negocio",
         "lead": "Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.",
         "archivo": "control-inventario-ventas.xlsx",
-        "palabras": ["inventario", "-iva-", "precio-de-venta", "equilibrio", "flujo-de-caja", "separar-finanzas", "ganancia", "descuento-porcentaje", "comision-de-ventas", "vender-al-dia"],
+        "palabras": ["inventario", "-iva-", "precio-de-venta", "equilibrio", "flujo-de-caja", "separar-finanzas", "ganancia", "descuento-porcentaje", "comision-de-ventas", "vender-al-dia", "costo-de-un-producto"],
         "hero": {"cols": ["Producto", "Costo", "Precio", "Stock"], "filas": [
             ["Camiseta talla M", "18.000", "35.000", "3"], ["Gorra negra", "12.500", "28.000", "18"],
             ["Medias x3", "6.000", "15.000", "2"], ["Termo 500 ml", "21.000", "42.000", "9"]],
