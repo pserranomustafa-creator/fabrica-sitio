@@ -1570,5 +1570,41 @@
       "Fórmula exacta en Excel incluida"
     ],
     "descripcion": "La regla del 72 para saber en cuánto tiempo se duplica una inversión o una deuda, con tabla y ejemplos."
+  },
+  {
+    "id": "meta-ventas-dia-1",
+    "pagina": "cuanto-vender-al-dia-para-llegar-a-una-meta-negocio-colombia",
+    "titulo": "¿Cuánto tienes que vender al día para ganar $1.500.000 al mes?",
+    "puntos": [
+      "Meta + costos fijos, dividido entre el margen",
+      "Ejemplo: $294.872 al día con 30 % de margen",
+      "Calculadora gratis en la página",
+      "Cuentas de ejemplo en pesos"
+    ],
+    "descripcion": "Cómo saber cuánto vender al mes y al día para llegar a tu meta de ganancia, con calculadora y ejemplo en pesos."
+  },
+  {
+    "id": "meta-ventas-dia-2",
+    "pagina": "cuanto-vender-al-dia-para-llegar-a-una-meta-negocio-colombia",
+    "titulo": "Tu meta de ventas diaria en 3 datos: ganancia, costos fijos y margen",
+    "puntos": [
+      "Qué es el margen y cómo sacarlo",
+      "Tabla de metas de $500.000 a $2.000.000",
+      "3 palancas si la cifra parece imposible",
+      "Calculadora en el navegador"
+    ],
+    "descripcion": "Guía para calcular cuánto debe vender un negocio pequeño cada día para llegar a una meta de ganancia mensual."
+  },
+  {
+    "id": "meta-ventas-dia-3",
+    "pagina": "como-calcular-comision-de-ventas-porcentaje",
+    "titulo": "Cuánto te queda de una venta después de la comisión",
+    "puntos": [
+      "Comisión del 5 % sobre $400.000 = $20.000",
+      "Te quedan $380.000",
+      "Calculadora en la página",
+      "Ejemplos en pesos"
+    ],
+    "descripcion": "Cómo calcular una comisión de ventas y cuánto te queda, con calculadora y ejemplos en pesos."
   }
 ]
