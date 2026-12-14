@@ -717,7 +717,7 @@ def pagina_descarga(slug, nombre, archivos, pre="../../../"):
     d = cabeza(f"Download: {nombre}", f"Download page for {nombre}.", url, pre, f"{BASE}share.jpg", indexar=False)
     d += f"""  <section class="section libre" aria-labelledby="dl-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="dl-h">Thank you. Here is your {e(nombre)}.</h2>
+      <div class="section-head"><h1 id="dl-h">Thank you. Here is your {e(nombre)}.</h1>
       <p class="t-lead">Tap the button to save the PDF. Keep it on your phone or computer and print it whenever you need.</p></div>
       <ul class="descargas stack-4">{lista}</ul>
       <p class="muted">Haven't paid yet? <a href="../">Go back to the product page</a>.</p>
