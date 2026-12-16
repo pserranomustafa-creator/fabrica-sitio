@@ -1714,5 +1714,41 @@
    "Cifras de ejemplo, sin promesas"
   ],
   "descripcion": "Calcula cuánto rinde un CDT en Colombia con tu monto, la tasa y los días."
+ },
+ {
+  "id": "reto-52-semanas-1",
+  "pagina": "reto-ahorro-52-semanas-cuanto-ahorras-colombia",
+  "titulo": "Reto de ahorro de 52 semanas en pesos: calculadora",
+  "puntos": [
+   "Eliges con cuánto empiezas",
+   "Ves cuánto ahorras en el año",
+   "Tabla con ejemplos",
+   "Cifras de ejemplo, sin promesas"
+  ],
+  "descripcion": "Calcula cuánto ahorras en pesos con el reto de 52 semanas, según el valor con que empieces."
+ },
+ {
+  "id": "pack-5-plantillas-1",
+  "pagina": "pack-completo",
+  "titulo": "5 plantillas de Excel en pesos: presupuesto, deudas, crédito",
+  "puntos": [
+   "Presupuesto, deudas e inventario",
+   "Simulador de crédito y kit de cobro",
+   "Por separado $143.500; pack $59.900",
+   "Pago único"
+  ],
+  "descripcion": "Las 5 plantillas de Excel de Kit Práctico en un solo pack, pensadas para Colombia."
+ },
+ {
+  "id": "reto-52-semanas-2",
+  "pagina": "reto-ahorro-52-semanas-cuanto-ahorras-colombia",
+  "titulo": "Ahorrar en 52 semanas: cuánto junta cada reto",
+  "puntos": [
+   "Empezando con $1.000 llegas a $1.378.000",
+   "Empezando con otro valor, se multiplica",
+   "Calculadora gratis",
+   "Cifras de ejemplo"
+  ],
+  "descripcion": "Mira cuánto juntas en un año con el reto de ahorro de 52 semanas y calcula el tuyo."
  }
 ]
