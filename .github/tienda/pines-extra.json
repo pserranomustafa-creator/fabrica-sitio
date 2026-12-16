@@ -1750,5 +1750,17 @@
    "Cifras de ejemplo"
   ],
   "descripcion": "Mira cuánto juntas en un año con el reto de ahorro de 52 semanas y calcula el tuyo."
+ },
+ {
+  "id": "cdt-2",
+  "pagina": "cuanto-gana-un-cdt-como-calcular-rendimiento-colombia",
+  "titulo": "CDT en Colombia: calcula cuánto ganas en pesos",
+  "puntos": [
+   "Pones monto y días",
+   "Usas la tasa E.A. de tu banco",
+   "Ves el rendimiento en pesos",
+   "Cifras de ejemplo, sin promesas"
+  ],
+  "descripcion": "Calcula cuánto gana un CDT en Colombia según el monto, la tasa efectiva anual y los días."
  }
 ]
