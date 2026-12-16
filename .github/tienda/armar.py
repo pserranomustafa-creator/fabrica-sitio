@@ -539,12 +539,29 @@ def pagina_pack():
       </div>
     </div>
   </section>
+
+  <section class="section libre" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="preguntas-h">Preguntas sobre el pack</h2></div>
+      <div class="faq">
+        <div class="faq__item"><h3>¿Pago todos los meses?</h3><p>No. Es un pago único y los archivos quedan tuyos.</p></div>
+        <div class="faq__item"><h3>¿Cuánto me ahorro con el pack?</h3><p>Por separado las {len(PRODUCTOS)} plantillas suman ${cop(total)}; en el pack cuestan ${PACK["precio_cop"]}. La diferencia es ${cop(total - pack)}.</p></div>
+        <div class="faq__item"><h3>¿Sirven en Google Sheets?</h3><p>Sí. Sube el archivo a tu Google Drive y ábrelo con Hojas de cálculo, o ábrelo directo en Excel.</p></div>
+        <div class="faq__item"><h3>¿Necesito saber Excel?</h3><p>No. Solo escribes en las celdas blancas y las cuentas se hacen solas; no tienes que tocar fórmulas.</p></div>
+        <div class="faq__item"><h3>¿Se conecta a mi banco?</h3><p>No. Tú escribes tus datos y se quedan en tu archivo; no se envían a ningún lado.</p></div>
+        <div class="faq__item"><h3>¿Esto es asesoría contable?</h3><p>No. Son herramientas para organizarte; no reemplazan a un contador ni la facturación electrónica.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
 '''
     titulo = f'Pack de {len(PRODUCTOS)} plantillas de Excel para Colombia (pesos) – ${PACK["precio_cop"]}'
     desc = (f'Las {len(PRODUCTOS)} plantillas de Excel de Kit Práctico en un pack: presupuesto, plan para salir de deudas, simulador de crédito, '
             f'inventario y kit de cobro. Por separado ${cop(total)}; el pack ${PACK["precio_cop"]}, pago único.')
     texto = cabeza(titulo, desc, f'{BASE}{PACK["slug"]}/', pre) + menu(pre, comprar, pago) + cuerpo
+    import json as _json
+    _qa = [(q, re.sub(r"<[^>]+>", "", a)) for q, a in re.findall(r'<div class="faq__item"><h3>(.*?)</h3><p>(.*?)</p></div>', cuerpo, re.S)]
+    texto += '<script type="application/ld+json">' + _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]}, ensure_ascii=False) + '</script>\n'
     texto += producto_ld(PACK["nombre"], desc, f'{BASE}{PACK["slug"]}/', f'{BASE}pines/pack-completo-1.png', pesos, PACK["precio_cop"], PACK["precio"])
     texto += pie(pre, f'Las {len(PRODUCTOS)} plantillas por ${PACK["precio_cop"]}', f'Por separado cuestan ${cop(total)}. Pago único.', comprar, pago)
     (RAIZ / PACK["slug"] / "descarga").mkdir(parents=True, exist_ok=True)
