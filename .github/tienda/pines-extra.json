@@ -1762,5 +1762,41 @@
    "Cifras de ejemplo, sin promesas"
   ],
   "descripcion": "Calcula cuánto gana un CDT en Colombia según el monto, la tasa efectiva anual y los días."
+ },
+ {
+  "id": "gmf-4x1000-1",
+  "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+  "titulo": "4x1000 en Colombia: calculadora y cuenta exenta",
+  "puntos": [
+   "4 por cada $1.000 que mueves",
+   "Calculadora de tu 4x1000",
+   "Cuánto cuesta al año",
+   "Cómo marcar la cuenta exenta"
+  ],
+  "descripcion": "Calcula cuánto te cobran de 4x1000 en retiros y transferencias en Colombia, con ejemplos en pesos."
+ },
+ {
+  "id": "regla-50-30-20-1",
+  "pagina": "regla-50-30-20-colombia",
+  "titulo": "Regla 50/30/20 en pesos: cómo repartir tu sueldo",
+  "puntos": [
+   "50% necesidades, 30% gustos, 20% ahorro",
+   "Ejemplos con $1.500.000, $2.500.000 y $4.000.000",
+   "Paso a paso",
+   "Errores comunes"
+  ],
+  "descripcion": "Aprende la regla 50/30/20 con ejemplos en pesos colombianos para repartir tu sueldo."
+ },
+ {
+  "id": "seg-social-indep-1",
+  "pagina": "seguridad-social-independientes-colombia",
+  "titulo": "Seguridad social para independientes en Colombia",
+  "puntos": [
+   "Salud, pensión y ARL",
+   "Base del 40% del ingreso",
+   "Ejemplo en pesos",
+   "Cómo meterlo en tu tarifa"
+  ],
+  "descripcion": "Cuánto paga un independiente en Colombia por seguridad social, con un ejemplo en pesos para entenderlo."
  }
 ]
