@@ -1678,5 +1678,41 @@
    "No guardamos tus datos"
   ],
   "descripcion": "Crea una cuenta de cobro en minutos, gratis, para imprimir o guardar en PDF."
+ },
+ {
+  "id": "inventario-gratis-1",
+  "pagina": "plantilla-inventario-excel-gratis",
+  "titulo": "Plantilla de inventario en Excel gratis para negocio pequeño",
+  "puntos": [
+   "Hasta 30 productos en una hoja",
+   "Margen en pesos y en %, solo",
+   "Cuánta plata tienes en mercancía",
+   "Abre en Excel y Google Sheets"
+  ],
+  "descripcion": "Descarga gratis una plantilla de inventario en pesos, sin dejar tu correo."
+ },
+ {
+  "id": "amortizacion-gratis-1",
+  "pagina": "plantilla-tabla-de-amortizacion-excel-gratis",
+  "titulo": "Tabla de amortización en Excel gratis, en pesos",
+  "puntos": [
+   "Escribes valor, tasa E.A. y meses",
+   "Sale la cuota mensual",
+   "Intereses totales a la vista",
+   "Tabla mes a mes hasta 60 meses"
+  ],
+  "descripcion": "Descarga gratis una tabla de amortización para ver cuánto cuesta de verdad un crédito."
+ },
+ {
+  "id": "cdt-1",
+  "pagina": "cuanto-gana-un-cdt-como-calcular-rendimiento-colombia",
+  "titulo": "Cuánto gana un CDT: calculadora de rendimiento en pesos",
+  "puntos": [
+   "Monto, tasa E.A. y días",
+   "Rendimiento en pesos",
+   "Tabla con ejemplos",
+   "Cifras de ejemplo, sin promesas"
+  ],
+  "descripcion": "Calcula cuánto rinde un CDT en Colombia con tu monto, la tasa y los días."
  }
 ]
