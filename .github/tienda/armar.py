@@ -664,6 +664,13 @@ def pagina_guia(carpeta: Path):
     else:
         cierre = (f'{p["nombre"]} por {precio_txt(p)}', "Pago único en pesos con Hotmart; el archivo llega a tu correo." if en_pesos(p) else "Pago único con PayPal y descarga al momento.")
     pie_html = pie(pre, cierre[0], cierre[1], boton[0], boton[1])
+    # datos estructurados para Google: las preguntas frecuentes visibles de la guía (solo las que ya están en la página)
+    if not es_descarga and not robots:
+        m = re.search(r"<h2[^>]*>\s*Preguntas frecuentes\s*</h2>(.*?)(?=<h2|\Z)", cuerpo, re.S)
+        qa = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>", m.group(1), re.S) if m else []
+        qa = [(re.sub(r"<[^>]+>", "", q).strip(), re.sub(r"<[^>]+>", "", a).strip()) for q, a in qa]
+        if qa:
+            extra += ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}, ensure_ascii=False) + '</script>\n')
     texto += pie_html.replace("</body>", extra + "</body>")
     archivo.write_text(texto, encoding="utf-8")
 
