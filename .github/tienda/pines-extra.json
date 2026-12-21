@@ -1906,5 +1906,29 @@
    "Pago único"
   ],
   "descripcion": "Las 5 plantillas de Excel de Kit Práctico en un solo pack, en pesos colombianos. Por separado suman $143.500; el pack cuesta $59.900, pago único."
+ },
+ {
+  "id": "costo-empleado-2027-1",
+  "pagina": "cuanto-cuesta-un-empleado-salario-minimo-2027-colombia",
+  "titulo": "Cuánto cuesta un empleado con salario mínimo en 2027 en Colombia",
+  "puntos": [
+   "Costo real mensual: unos $3.013.296",
+   "Incluye prima, cesantías, vacaciones y seguridad social",
+   "Calculadora gratis",
+   "Sin registro"
+  ],
+  "descripcion": "Calcula cuánto le cuesta de verdad a un empleador contratar a alguien con salario mínimo en Colombia en 2027, con calculadora gratis."
+ },
+ {
+  "id": "auxilio-transporte-2027-1",
+  "pagina": "auxilio-de-transporte-2027-colombia-quien-lo-recibe-cuanto-es",
+  "titulo": "Auxilio de transporte 2027 en Colombia: quién lo recibe y cuánto es",
+  "puntos": [
+   "$294.254 al mes (pendiente del decreto oficial)",
+   "Lo reciben quienes ganan hasta 2 salarios mínimos",
+   "Calculadora por días trabajados",
+   "Gratis y sin registro"
+  ],
+  "descripcion": "Mira quién recibe el auxilio de transporte en 2027 en Colombia y calcula cuánto te toca según los días trabajados."
  }
 ]
