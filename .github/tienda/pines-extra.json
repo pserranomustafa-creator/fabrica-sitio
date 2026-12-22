@@ -1954,5 +1954,29 @@
    "Gratis y sin registro"
   ],
   "descripcion": "Calcula cuánto te pagan de incapacidad por enfermedad general en Colombia y quién paga cada día."
+ },
+ {
+  "id": "smmlv-2027-1",
+  "pagina": "salario-minimo-2027-colombia-cuanto-queda-neto",
+  "titulo": "Salario mínimo 2027 en Colombia: cuánto te queda neto",
+  "puntos": [
+   "Salario mínimo $1.927.746",
+   "Auxilio de transporte $294.254",
+   "Calculadora de descuentos",
+   "Gratis y sin registro"
+  ],
+  "descripcion": "Calcula cuánto te queda en el bolsillo con el salario mínimo 2027 en Colombia, con descuentos de salud y pensión y auxilio de transporte."
+ },
+ {
+  "id": "smmlv-2027-2",
+  "pagina": "salario-minimo-2027-colombia-cuanto-queda-neto",
+  "titulo": "Descuentos del salario mínimo 2027: salud y pensión",
+  "puntos": [
+   "Salud 4 % y pensión 4 %",
+   "Con auxilio de transporte",
+   "Calculadora con tu sueldo",
+   "Gratis y sin registro"
+  ],
+  "descripcion": "Mira cuánto te descuentan de salud y pensión y cuánto recibes al mes con el salario mínimo 2027 en Colombia."
  }
 ]
