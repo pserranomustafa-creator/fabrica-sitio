@@ -1942,5 +1942,17 @@
    "Gratis y sin registro"
   ],
   "descripcion": "Calcula cuánto vale tu hora de trabajo en Colombia con la jornada de 42 horas y cuánto valen las horas extra diurnas y nocturnas."
+ },
+ {
+  "id": "incapacidad-2027-1",
+  "pagina": "incapacidad-medica-cuanto-pagan-eps-empleador-colombia",
+  "titulo": "Incapacidad médica en Colombia: cuánto te pagan y quién paga",
+  "puntos": [
+   "Empleador días 1 y 2, EPS desde el día 3",
+   "66,67 % del sueldo hasta el día 90",
+   "Calculadora con tu sueldo",
+   "Gratis y sin registro"
+  ],
+  "descripcion": "Calcula cuánto te pagan de incapacidad por enfermedad general en Colombia y quién paga cada día."
  }
 ]
