@@ -1930,5 +1930,17 @@
    "Gratis y sin registro"
   ],
   "descripcion": "Mira quién recibe el auxilio de transporte en 2027 en Colombia y calcula cuánto te toca según los días trabajados."
+ },
+ {
+  "id": "hora-trabajo-2027-1",
+  "pagina": "cuanto-vale-la-hora-de-trabajo-2027-colombia-jornada-42-horas",
+  "titulo": "Cuánto vale la hora de trabajo en 2027 con la jornada de 42 horas",
+  "puntos": [
+   "Sueldo ÷ 210 horas al mes",
+   "Tabla con hora normal y horas extra",
+   "Calculadora con tu sueldo",
+   "Gratis y sin registro"
+  ],
+  "descripcion": "Calcula cuánto vale tu hora de trabajo en Colombia con la jornada de 42 horas y cuánto valen las horas extra diurnas y nocturnas."
  }
 ]
