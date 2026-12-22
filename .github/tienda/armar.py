@@ -666,8 +666,10 @@ def pagina_guia(carpeta: Path):
     pie_html = pie(pre, cierre[0], cierre[1], boton[0], boton[1])
     # datos estructurados para Google: las preguntas frecuentes visibles de la guía (solo las que ya están en la página)
     if not es_descarga and not robots:
-        m = re.search(r"<h2[^>]*>\s*Preguntas frecuentes\s*</h2>(.*?)(?=<h2|\Z)", cuerpo, re.S)
+        m = re.search(r"<h2[^>]*>\s*(?:\d+\.\s*)?Preguntas frecuentes\s*</h2>(.*?)(?=<h2|\Z)", cuerpo, re.S)
         qa = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>", m.group(1), re.S) if m else []
+        if m and not qa:  # preguntas escritas como <p><b>Pregunta</b> respuesta</p>
+            qa = re.findall(r"<p><b>(¿[^<]*?)</b>\s*(.*?)</p>", m.group(1), re.S)
         qa = [(re.sub(r"<[^>]+>", "", q).strip(), re.sub(r"<[^>]+>", "", a).strip()) for q, a in qa]
         if qa:
             extra += ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}, ensure_ascii=False) + '</script>\n')
