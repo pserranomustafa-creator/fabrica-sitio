@@ -1978,5 +1978,29 @@
    "Gratis y sin registro"
   ],
   "descripcion": "Mira cuánto te descuentan de salud y pensión y cuánto recibes al mes con el salario mínimo 2027 en Colombia."
+ },
+ {
+  "id": "cc-excel-1",
+  "pagina": "plantilla-cuenta-de-cobro-excel-gratis",
+  "titulo": "Cuenta de cobro en Excel gratis: plantilla para descargar",
+  "puntos": [
+   "Datos tuyos y del cliente",
+   "Total que se suma solo",
+   "En pesos colombianos",
+   "Gratis y sin registro"
+  ],
+  "descripcion": "Descarga gratis una plantilla de cuenta de cobro en Excel: llenas tus datos, los conceptos y el total sale solo."
+ },
+ {
+  "id": "cc-excel-2",
+  "pagina": "plantilla-cuenta-de-cobro-excel-gratis",
+  "titulo": "Plantilla de cuenta de cobro para freelancers en Colombia",
+  "puntos": [
+   "10 renglones de conceptos",
+   "Forma de pago y firma",
+   "Sirve en Excel y Google Sheets",
+   "Descarga directa"
+  ],
+  "descripcion": "Plantilla gratis de cuenta de cobro en Excel para independientes y contratistas en Colombia."
  }
 ]
