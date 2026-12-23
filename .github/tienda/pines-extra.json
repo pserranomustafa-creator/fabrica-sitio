@@ -2002,5 +2002,17 @@
    "Descarga directa"
   ],
   "descripcion": "Plantilla gratis de cuenta de cobro en Excel para independientes y contratistas en Colombia."
+ },
+ {
+  "id": "quincena-1",
+  "pagina": "cuanto-es-la-quincena-de-un-sueldo-colombia",
+  "titulo": "Cuánto es la quincena de un sueldo en Colombia (calculadora)",
+  "puntos": [
+   "Quincena bruta = sueldo ÷ 2",
+   "Descuento de salud y pensión",
+   "Cuánto te llega neto",
+   "Tabla con ejemplos en pesos"
+  ],
+  "descripcion": "Calcula cuánto es tu quincena y cuánto te llega después de salud y pensión, con ejemplos en pesos colombianos."
  }
 ]
