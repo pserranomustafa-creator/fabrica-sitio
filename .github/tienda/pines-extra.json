@@ -2050,5 +2050,29 @@
    "Tabla con ejemplos en pesos"
   ],
   "descripcion": "Mira cuántos meses te toma armar tu fondo de emergencia en Colombia según lo que ahorras cada mes."
+ },
+ {
+  "id": "arriendo-1",
+  "pagina": "cuanto-arriendo-puedo-pagar-segun-mi-sueldo-colombia",
+  "titulo": "Cuánto arriendo puedo pagar según mi sueldo en Colombia",
+  "puntos": [
+   "Regla del 30 % del ingreso",
+   "Ejemplo: $2.500.000 → $750.000",
+   "Tabla al 25, 30 y 35 %",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Calcula cuánto arriendo puedes pagar según lo que te entra al mes, con la regla del 30 % y ejemplos en pesos colombianos."
+ },
+ {
+  "id": "arriendo-2",
+  "pagina": "cuanto-arriendo-puedo-pagar-segun-mi-sueldo-colombia",
+  "titulo": "Arriendo: cuánto del sueldo es demasiado (Colombia)",
+  "puntos": [
+   "El arriendo no viene solo",
+   "Suma servicios y transporte",
+   "Tope de ejemplo: 30 % del ingreso",
+   "Tabla de $1,5 a $4 millones"
+  ],
+  "descripcion": "Antes de firmar un arriendo, mira cuánto de tu ingreso mensual conviene destinarle y qué otros gastos suma vivir ahí."
  }
 ]
