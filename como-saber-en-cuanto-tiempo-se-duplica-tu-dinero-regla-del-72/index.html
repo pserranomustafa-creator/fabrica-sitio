@@ -82,6 +82,14 @@
 <!-- guia:inicio -->
 <h1>En cuánto tiempo se duplica tu dinero: la regla del 72</h1>
 <p>La regla del 72 es un truco para hacer la cuenta de cabeza: divides 72 entre la tasa de interés anual y te da, más o menos, los años que tarda en duplicarse una cantidad. Sirve igual para una inversión que para una deuda que no estás pagando.</p>
+<h2>Calculadora: ¿en cuánto se duplica tu dinero?</h2>
+<form id="calc">
+<label>Cuánto dinero tienes hoy (en pesos)<input name="c" type="number" min="1" inputmode="numeric" value="3000000" required></label>
+<label>Tasa efectiva anual (en %)<input name="t" type="number" min="0.1" max="200" step="any" value="8" inputmode="decimal" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un cálculo de ejemplo, sin impuestos ni comisiones.</small></p>
 <h2>1. La regla</h2>
 <div class="caja"><b>Años para duplicar ≈ 72 ÷ tasa anual (en %)</b><br>Ejemplo inventado: ahorras $3.000.000 a una tasa efectiva anual de 8 %. 72 ÷ 8 = <b>9 años</b>. La cuenta exacta da 9,01 años: en 9 años tus $3.000.000 pasan a unos $5.997.000.</div>
 <h2>2. Tabla de referencia</h2>
@@ -127,6 +135,12 @@
 <p>No. Es una cuenta matemática con una tasa fija. Las inversiones reales cambian, tienen riesgo y pueden perder valor.</p>
 <p>¿Vas a poner la plata en un CDT? Calcula en pesos cuánto te rinde con la <a href="../cuanto-gana-un-cdt-como-calcular-rendimiento-colombia/">calculadora de rendimiento de un CDT</a>, y mira cuánto sube tu dinero con el <a href="../interes-simple-vs-compuesto-ejemplos-colombia/">interés simple y el compuesto</a>.</p>
 <p><small>Información general con cuentas de ejemplo. Las cifras son inventadas para explicar la cuenta; no son una promesa de rendimiento ni una recomendación de inversión.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const c=+f.c.value,t=+f.t.value;if(!(c>0)||!(t>=0.1)||t>200){v.innerHTML='<p>Revisa los datos: el dinero debe ser mayor que 0 y la tasa estar entre 0,1 y 200.</p>';v.style.display='block';return;}
+const r=72/t,x=Math.log(2)/Math.log(1+t/100),n=Math.round(x*10)/10,v5=c*Math.pow(1+t/100,5);
+v.innerHTML=`<p class="t-label muted">${$(c)} a ${f.t.value} % efectivo anual</p><p class="t-stat">Se duplica en unos ${r.toLocaleString('es-CO',{maximumFractionDigits:1})} años (regla del 72)</p><p>La cuenta exacta da ${n.toLocaleString('es-CO',{maximumFractionDigits:1})} años, es decir, llegarías a ${$(c*2)}. En 5 años tendrías cerca de ${$(v5)}.</p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -229,6 +243,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué 72 y no otro número?", "acceptedAnswer": {"@type": "Answer", "text": "Porque 72 se divide exacto entre muchos números (2, 3, 4, 6, 8, 9, 12), lo que facilita la cuenta de cabeza. Con tasas bajas, 70 o 69 darían un poco más de precisión."}}, {"@type": "Question", "name": "¿Sirve si la tasa es nominal?", "acceptedAnswer": {"@type": "Answer", "text": "Mejor conviértela primero a efectiva anual; si no, el resultado se aleja de la realidad. La guía de tasa efectiva anual explica cómo."}}, {"@type": "Question", "name": "¿Y si quiero triplicar en vez de duplicar?", "acceptedAnswer": {"@type": "Answer", "text": "La regla del 72 solo habla de duplicar. Para otras metas usa la fórmula de Excel: =LN(3)/LN(1+tasa) para triplicar."}}, {"@type": "Question", "name": "¿Garantiza que mi dinero se duplique?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una cuenta matemática con una tasa fija. Las inversiones reales cambian, tienen riesgo y pueden perder valor."}}]}</script>
 </body>
 </html>
