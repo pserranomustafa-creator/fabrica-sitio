@@ -82,6 +82,14 @@
 <!-- guia:inicio -->
 <h1>Cómo calcular el precio de venta y el margen de ganancia</h1>
 <p>Muchos negocios pequeños ponen el precio "a ojo" y pierden plata sin darse cuenta. Estos pasos sirven para cualquier producto.</p>
+<h2>Calculadora de precio de venta</h2>
+<form id="calc">
+<label>Lo que te cuesta cada unidad (en pesos, con empaque y envío)<input name="c" type="number" min="1" inputmode="numeric" required></label>
+<label>Ganancia que quieres (en %)<input name="p" type="number" min="1" max="90" step="any" value="40" inputmode="decimal" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. Suma lo que realmente te cuesta</h2>
 <p>Costo del producto + empaque + transporte + comisiones (por ejemplo, de la pasarela de pago) + una parte de tus gastos fijos. Si compras por unidad a $12.000 y gastas $1.500 en empaque y envío, tu costo es <b>$13.500</b>. Si fabricas o compras por lotes, mira <a href="../como-calcular-el-costo-de-un-producto-costo-unitario/">cómo calcular el costo por unidad con la merma</a>.</p>
 <h2>2. Decide cuánto quieres ganar</h2>
@@ -222,7 +230,14 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const c=+f.c.value,p=+f.p.value/100;if(!(c>0)||!(p>0)||p>=1){v.innerHTML='<p>Revisa los datos: el costo debe ser mayor que 0 y la ganancia debe estar entre 1 % y 90 %.</p>';v.style.display='block';return;}
+const mk=c*(1+p),mg=c/(1-p);
+v.innerHTML=`<p class="t-label muted">Con un costo de ${$(c)} y una ganancia del ${f.p.value} %</p><p class="t-stat">Precio con margen sobre el precio: ${$(mg)}</p><p>De cada venta, ${$(mg-c)} es ganancia y es el ${f.p.value} % de lo que cobras. Si en cambio sumas el ${f.p.value} % al costo (markup), el precio sería ${$(mk)}: la ganancia sería ${$(mk-c)}, que es solo el ${(((mk-c)/mk)*100).toFixed(1).replace('.',',')} % de lo que cobras.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfVendes todos los d\u00edas y no sabes cu\u00e1nto ganas de verdad?</p><p><b>Inventario y ventas en Excel</b>: Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.</p><a class=\"btn btn--primary\" href=\"../inventario-ventas/\">Ver la plantilla por $31.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es mejor, markup o margen?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguno es \"mejor\": son dos formas de medir. Lo importante es usar siempre la misma y saber cuál usas. Para saber cuánto de lo que cobras es ganancia, el margen sobre el precio es el más claro."}}, {"@type": "Question", "name": "¿Qué pasa si mi competencia vende más barato?", "acceptedAnswer": {"@type": "Answer", "text": "Antes de bajar el precio, revisa tu costo: quizá puedes comprar por lote o reducir la merma. Bajar el precio sin bajar el costo puede dejarte sin ganancia. Mira cómo calcular el costo por unidad."}}, {"@type": "Question", "name": "¿Debo incluir mi tiempo en el costo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si tú haces el trabajo, ponle un valor a tu hora; si no, creerás que ganas cuando en realidad estás regalando tu trabajo. Para servicios, mira cuánto cobrar por hora."}}, {"@type": "Question", "name": "¿Cuántas unidades tengo que vender para llegar a mi meta?", "acceptedAnswer": {"@type": "Answer", "text": "Usa la guía de cuánto vender al día para llegar a una meta."}}]}</script>
 </body>
 </html>
