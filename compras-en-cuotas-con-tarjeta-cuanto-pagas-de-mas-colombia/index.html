@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Compras en cuotas con tarjeta: cuánto pagas de más (ejemplo en pesos)</h1>
 <p>Comprar a 12 o 24 cuotas hace que el pago mensual se vea pequeño, pero cada mes se cobran intereses sobre lo que aún debes. Antes de decir "sí, a cuotas", conviene saber cuánto vas a pagar en total.</p>
+<h2>Calculadora: cuánto pagas de más por comprar a cuotas</h2>
+<form id="calc">
+<label>Valor de la compra (en pesos)<input name="v" type="number" min="1" inputmode="numeric" value="1500000" required></label>
+<label>Tasa efectiva mensual (en %, por ejemplo 2,2)<input name="t" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="2.2" required></label>
+<label>Número de cuotas (1 a 72)<input name="n" type="number" min="1" max="72" inputmode="numeric" value="12" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. Primero pregunta: ¿esas cuotas llevan interés?</h2>
 <p>Hay compras "sin interés", en las que pagas el mismo valor del producto dividido en cuotas, y compras con interés, en las que cada cuota incluye el costo del crédito. Mira la tasa en el extracto, en la app del banco o pídela antes de pagar. Si solo te dan la tasa anual, pásala a mensual con <a href="../tasa-efectiva-anual-vs-mensual-colombia/">esta guía</a>.</p>
 <h2>2. La cuota de una compra con interés</h2>
@@ -128,6 +137,12 @@
 <p>Si de verdad no hay interés, pagas el valor del producto dividido en cuotas. Aun así pregunta por cuota de manejo, seguros u otros cargos, y revisa que el precio no sea más alto que pagando de contado. Lo que diga tu banco por escrito es lo que vale.</p>
 <p>Si quieres seguir de cerca todas tus cuotas, escríbelas en un <a href="../como-hacer-un-presupuesto-mensual/">presupuesto mensual</a> y mira cuánto de tu ingreso ya está comprometido.</p>
 <p><small>Información general con cuentas de ejemplo. El valor, la tasa y los plazos son inventados para explicar la cuenta; tu banco puede cobrar además cuota de manejo, seguros y otros cargos. Revisa las condiciones de tu tarjeta.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const P=+f.v.value,i=+f.t.value/100,n=Math.round(+f.n.value);if(!(P>0)||!(i>=0)||i>0.1||!(n>=1)||n>72){v.innerHTML='<p>Revisa los datos: el valor debe ser mayor que 0, la tasa entre 0 y 10 % y las cuotas entre 1 y 72.</p>';v.style.display='block';return;}
+const c=i===0?P/n:P*i/(1-Math.pow(1+i,-n)),tot=c*n,int=tot-P;
+v.innerHTML=`<p class="t-label muted">${$(P)} a ${n} ${n===1?'cuota':'cuotas'}</p><p class="t-stat">Cuota de ${$(c)} al mes</p><p>Pagas en total ${$(tot)}, o sea <b>${$(int)}</b> de intereses (${(int/P*100).toFixed(1).replace('.',',')} % del valor de la compra).</p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -230,6 +245,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto me ahorro si pago en 6 cuotas y no en 12?", "acceptedAnswer": {"@type": "Answer", "text": "Con la compra de ejemplo ($1.500.000 al 2,2 % mensual), 6 cuotas cuestan $117.594 de intereses y 12 cuotas cuestan $223.048. Te ahorras $105.454, a cambio de pagar $269.599 al mes en vez de $143.587. Las cifras son inventadas; haz la cuenta con tu tasa."}}, {"@type": "Question", "name": "Si la tasa me la dan por año, ¿cómo la uso en la fórmula?", "acceptedAnswer": {"@type": "Answer", "text": "La fórmula necesita la tasa mensual. Si te dan una tasa efectiva anual, conviértela: por ejemplo, 30 % efectiva anual equivale a cerca de 2,21 % efectiva mensual (1,30 elevado a 1/12, menos 1). Mira la guía de tasa efectiva."}}, {"@type": "Question", "name": "¿Por qué dos compras a cuotas se sienten como una deuda grande?", "acceptedAnswer": {"@type": "Answer", "text": "Porque las cuotas se suman cada mes. Con el ejemplo, tres compras iguales a 12 cuotas serían $430.761 mensuales durante un año, aunque cada una \"solo\" cueste $143.587. Antes de decir sí, súmalas con las que ya tienes."}}, {"@type": "Question", "name": "¿Una compra \"sin interés\" siempre sale gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Si de verdad no hay interés, pagas el valor del producto dividido en cuotas. Aun así pregunta por cuota de manejo, seguros u otros cargos, y revisa que el precio no sea más alto que pagando de contado. Lo que diga tu banco por escrito es lo que vale."}}]}</script>
 </body>
 </html>
