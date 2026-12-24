@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Gastos hormiga: qué son y cómo controlarlos</h1>
 <p>Los gastos hormiga son compras pequeñas y frecuentes que casi no notas: el tinto de todos los días, el domicilio "por pereza", las suscripciones que ya no usas. Cada una es poca plata, pero juntas pueden pesar mucho en tu mes.</p>
+<h2>Calculadora: cuánto te cuesta un gasto hormiga</h2>
+<form id="calc">
+<label>Cuánto gastas cada vez (en pesos)<input name="g" type="number" min="1" inputmode="numeric" value="5000" required></label>
+<label>Cuántas veces al mes lo haces<input name="n" type="number" min="1" max="120" inputmode="numeric" value="22" required></label>
+<label>Cuánto lo recortarías (en %)<input name="r" type="number" min="0" max="100" inputmode="numeric" value="50" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>Un ejemplo en pesos</h2>
 <table>
 <tr><th>Gasto (ejemplo)</th><th>Al mes</th></tr>
@@ -132,6 +141,12 @@
 <p>¿Quieres empezar sin pagar? Descarga la <a href="../plantilla-presupuesto-excel-gratis/">plantilla de presupuesto en Excel gratis</a>: una hoja sencilla con ingresos, 8 categorías y cuánto te sobra o falta.</p>
 <p>Lo que recortes de gastos hormiga puedes ahorrarlo con el <a href="../reto-ahorro-52-semanas-cuanto-ahorras-colombia/">reto de ahorro de 52 semanas</a>: mira en pesos cuánto juntas.</p>
 <p><small>Información general; no es asesoría financiera. Consulta a un profesional para tu caso.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const g=+f.g.value,n=+f.n.value,r=+f.r.value;if(!(g>0)||!(n>=1)||n>120||!(r>=0)||r>100){v.innerHTML='<p>Revisa los datos: el gasto debe ser mayor que 0, las veces entre 1 y 120 y el recorte entre 0 y 100.</p>';v.style.display='block';return;}
+const m=g*n,a=m*12,sm=m*r/100,sa=sm*12;
+v.innerHTML=`<p class="t-label muted">${$(g)} × ${n} veces al mes</p><p class="t-stat">Te cuesta ${$(m)} al mes y ${$(a)} al año</p><p>Si lo recortas ${r} %, ahorras ${$(sm)} al mes y ${$(sa)} al año.</p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -234,6 +249,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Un gasto hormiga siempre es malo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si el tinto te alegra el día y lo tienes en tu presupuesto, está bien. El problema son las compras que no notas y que no elegiste de verdad."}}, {"@type": "Question", "name": "¿Cuánto debería gastar en gustos al mes?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un número único. Una guía común es la regla 50/30/20, que deja cerca del 30 % para deseos; ajústala a tu caso."}}, {"@type": "Question", "name": "¿Cuál recorto primero?", "acceptedAnswer": {"@type": "Answer", "text": "El que menos disfrutas y más veces se repite. Las suscripciones sin usar son lo más fácil: se cancelan una vez y el ahorro se repite todos los meses."}}, {"@type": "Question", "name": "¿Sirve pagar solo en efectivo?", "acceptedAnswer": {"@type": "Answer", "text": "A mucha gente le ayuda, porque ver salir el billete duele más que pasar la tarjeta. Si usas tarjeta de crédito, mira cuánto interés paga una deuda de tarjeta antes de dejar que los gastos pequeños se acumulen."}}]}</script>
 </body>
 </html>
