@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Cómo armar un fondo de emergencia en Colombia</h1>
 <p>Un fondo de emergencia es plata guardada solo para imprevistos: quedarte sin ingresos, una urgencia médica, un daño en el celular o el computador de trabajo. Si eres independiente, es todavía más importante, porque no tienes sueldo fijo.</p>
+<h2>Calculadora: cuánto necesitas y en cuántos meses llegas</h2>
+<form id="calc">
+<label>Tus gastos fijos al mes (en pesos)<input name="g" type="number" min="1" inputmode="numeric" value="2000000" required></label>
+<label>Meses de gastos que quieres cubrir (1 a 12)<input name="m" type="number" min="1" max="12" inputmode="numeric" value="3" required></label>
+<label>Cuánto puedes ahorrar al mes (en pesos)<input name="a" type="number" min="1" inputmode="numeric" value="250000" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>Paso 1: Calcula tus gastos fijos del mes</h2>
 <p>Suma lo que no puedes dejar de pagar: arriendo, comida, servicios, transporte, salud y deudas. No cuentes salidas, ropa ni gustos.</p>
 <h2>Paso 2: Define tu meta</h2>
@@ -140,6 +149,12 @@
 <p>Para ir juntando tu fondo con constancia, prueba el <a href="../reto-ahorro-52-semanas-cuanto-ahorras-colombia/">reto de ahorro de 52 semanas</a> y calcula en pesos cuánto ahorras.</p>
 <p>Si piensas dejar parte de tu ahorro quieto por un tiempo, mira <a href="../cuanto-gana-un-cdt-como-calcular-rendimiento-colombia/">cuánto gana un CDT</a> con tu monto y los días (cifras de ejemplo, sin promesas).</p>
 <p><small>Información general; no es asesoría financiera. Consulta a un profesional para tu caso.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const g=+f.g.value,m=+f.m.value,a=+f.a.value;if(!(g>0)||!(m>=1)||m>12||!(a>0)){v.innerHTML='<p>Revisa los datos: los gastos y el ahorro deben ser mayores que 0 y los meses entre 1 y 12.</p>';v.style.display='block';return;}
+const meta=g*m,t=Math.ceil(meta/a);
+v.innerHTML=`<p class="t-label muted">${$(g)} × ${m} meses</p><p class="t-stat">Tu meta es ${$(meta)}</p><p>Ahorrando ${$(a)} al mes llegas en ${t} ${t===1?'mes':'meses'}.</p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
