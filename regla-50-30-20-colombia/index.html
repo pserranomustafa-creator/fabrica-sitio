@@ -87,6 +87,20 @@
 <li><b>30% gustos:</b> salidas, streaming, ropa, antojos, vacaciones.</li>
 <li><b>20% ahorro y deudas extra:</b> fondo de emergencia, ahorro para metas, pagos adicionales a una deuda.</li>
 </ul>
+<h2>Calculadora: reparte tu sueldo</h2>
+<form id="calc">
+<label>Ingreso neto al mes (en pesos)<input name="k" type="number" min="1" inputmode="numeric" value="2500000" required></label>
+<label>Reparto<select name="p"><option value="50,30,20">50 / 30 / 20</option><option value="60,20,20">60 / 20 / 20</option><option value="60,10,30">60 / 10 / 30</option></select></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const K=+f.k.value;if(!(K>0)){v.innerHTML='<p>Revisa los datos: el ingreso debe ser mayor que 0.</p>';v.style.display='block';return;}
+const [a,b,c]=f.p.value.split(',').map(Number);
+v.innerHTML=`<p class="t-label muted">Necesidades (${a} %): ${$(K*a/100)}</p><p class="t-stat">Ahorro y deudas extra (${c} %): ${$(K*c/100)} al mes</p><p>Gustos (${b} %): ${$(K*b/100)}. En un año, el ahorro suma ${$(K*c/100*12)}.</p><p><small>Es una guía, no una ley: ajusta los porcentajes a tu caso.</small></p>`;v.style.display='block';});
+</script>
 <h2>Ejemplos en pesos</h2>
 <table>
 <tr><th>Ingreso mensual</th><th>Necesidades (50%)</th><th>Gustos (30%)</th><th>Ahorro (20%)</th></tr>
@@ -230,6 +244,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La regla sirve si gano el mínimo?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre las necesidades pasan del 50%. Aun así sirve para ver cuánto va a cada parte; lo importante es separar aunque sea un 5% o 10% para ahorrar."}}, {"@type": "Question", "name": "¿Se calcula sobre el sueldo bruto o el neto?", "acceptedAnswer": {"@type": "Answer", "text": "Sobre el neto, es decir, lo que de verdad te llega a la cuenta. Si quieres saber cuánto es, mira cómo se calcula el salario neto."}}, {"@type": "Question", "name": "¿Dónde van las cuotas de la tarjeta?", "acceptedAnswer": {"@type": "Answer", "text": "En necesidades si es una deuda que ya tienes. Si quieres pagarlas más rápido, el abono extra va en la parte del 20%. Mira cómo salir de deudas."}}, {"@type": "Question", "name": "¿Y si mi ingreso cambia cada mes?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el promedio de los últimos 3 meses o el mes más bajo, y guarda lo extra de los meses buenos en tu fondo de emergencia."}}]}</script>
 </body>
 </html>
