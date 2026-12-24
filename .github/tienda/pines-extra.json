@@ -2014,5 +2014,41 @@
    "Tabla con ejemplos en pesos"
   ],
   "descripcion": "Calcula cuánto es tu quincena y cuánto te llega después de salud y pensión, con ejemplos en pesos colombianos."
+ },
+ {
+  "id": "iva-suma-1",
+  "pagina": "como-sacar-el-iva-de-un-precio-colombia",
+  "titulo": "Cómo sumar el IVA a un precio en Colombia (19 % y 5 %)",
+  "puntos": [
+   "Tabla de $35.000 a $500.000",
+   "IVA del 19 % y del 5 %",
+   "Cuentas revisadas",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Mira cuánto queda un precio con IVA del 19 % o del 5 % en Colombia, con una tabla de ejemplos en pesos y una calculadora."
+ },
+ {
+  "id": "4x1000-tabla-1",
+  "pagina": "cuatro-por-mil-4x1000-gmf-colombia-como-calcularlo",
+  "titulo": "4x1000 en Colombia: cuánto pagas al mes y al año",
+  "puntos": [
+   "Valor movido × 0,004",
+   "Ejemplo: $3.000.000 → $12.000 al mes",
+   "Tabla de $1 a $8 millones",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Calcula el 4x1000 (GMF) que pagas en Colombia según lo que mueves al mes, con una tabla de ejemplos en pesos."
+ },
+ {
+  "id": "fondo-meses-1",
+  "pagina": "como-armar-fondo-de-emergencia-colombia",
+  "titulo": "Fondo de emergencia: cuántos meses tardas en armarlo",
+  "puntos": [
+   "Meta de 1 o 3 meses de gastos",
+   "Ahorrando $100.000 a $1.000.000 al mes",
+   "Cuenta: meta ÷ ahorro",
+   "Tabla con ejemplos en pesos"
+  ],
+  "descripcion": "Mira cuántos meses te toma armar tu fondo de emergencia en Colombia según lo que ahorras cada mes."
  }
 ]

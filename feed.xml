@@ -2768,5 +2768,14 @@
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-quincena-1.png" type="image/png" length="78225"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-quincena-1.png" medium="image" type="image/png"/>
   </item>
+  <item>
+    <title>Cómo sumar el IVA a un precio en Colombia (19 % y 5 %)</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/como-sacar-el-iva-de-un-precio-colombia/</link>
+    <guid isPermaLink="false">extra-iva-suma-1.png</guid>
+    <pubDate>Wed, 23 Dec 2026 17:07:00 +0000</pubDate>
+    <description>Mira cuánto queda un precio con IVA del 19 % o del 5 % en Colombia, con una tabla de ejemplos en pesos y una calculadora.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-iva-suma-1.png" type="image/png" length="78924"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-iva-suma-1.png" medium="image" type="image/png"/>
+  </item>
 </channel>
 </rss>
