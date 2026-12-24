@@ -82,6 +82,16 @@
 <!-- guia:inicio -->
 <h1>Abonar a capital: ¿reducir la cuota o el plazo?</h1>
 <p>Si te sobra un dinero (una prima, un bono, un ahorro) y tienes un crédito, puedes hacer un abono extra a capital. Casi siempre el banco te pregunta qué prefieres: <b>bajar la cuota</b> o <b>acortar el plazo</b>. Aquí ves la diferencia con números.</p>
+<h2>Calculadora: cuánto ahorras con un abono a capital</h2>
+<form id="calc">
+<label>Saldo que debes hoy (en pesos)<input name="s" type="number" min="1" inputmode="numeric" value="8000000" required></label>
+<label>Tasa efectiva mensual (en %, por ejemplo 1,81)<input name="t" type="number" min="0.01" max="10" step="0.01" inputmode="decimal" value="1.81" required></label>
+<label>Meses que faltan<input name="n" type="number" min="1" max="360" inputmode="numeric" value="48" required></label>
+<label>Abono extra de una vez (en pesos)<input name="a" type="number" min="1" inputmode="numeric" value="2000000" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>Qué es un abono a capital</h2>
 <p>Es un pago aparte de tu cuota que baja directamente lo que debes. Como los intereses se calculan sobre el saldo, un saldo menor significa menos intereses en todos los meses que quedan. Antes de abonar, pregunta si tu crédito cobra penalización por pago anticipado y pide por escrito que el abono se aplique a capital.</p>
 <h2>Ejemplo en pesos (cifras inventadas para explicar)</h2>
@@ -123,6 +133,14 @@
 <p>Abonar equivale a ganar la tasa de tu crédito sin ningún riesgo. Si tu crédito cobra 24 % E.A. (unos 1,81 % mensual), es difícil que un ahorro común rinda más. Pero no te quedes sin fondo de emergencia: si un imprevisto te obliga a endeudarte otra vez, saldrá más caro.</p>
 <p><small>Información general; no es asesoría financiera. Cada entidad tiene sus reglas sobre abonos y penalizaciones: revisa tu contrato y pide la proyección por escrito.</small></p>
 <p>¿Quieres ver tu propio crédito mes a mes? Descarga la <a href="../plantilla-tabla-de-amortizacion-excel-gratis/">tabla de amortización en Excel gratis</a>: escribes valor, tasa y plazo, y sale la cuota, los intereses y el saldo.</p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const S=+f.s.value,i=+f.t.value/100,n=Math.round(+f.n.value),A=+f.a.value;if(!(S>0)||!(i>0)||i>0.1||!(n>=1)||n>360||!(A>0)||A>=S){v.innerHTML='<p>Revisa los datos: el saldo, los meses y el abono deben ser mayores que 0, el abono debe ser menor que el saldo y la tasa debe estar entre 0,01 y 10 %.</p>';v.style.display='block';return;}
+const cuota=(P,k)=>P*i/(1-Math.pow(1+i,-k));const c0=cuota(S,n),int0=c0*n-S,B=S-A;
+let bb=B,kn=0,int1=0;while(bb>0.005&&kn<1200){const q=bb*i,pg=Math.min(c0,bb+q);int1+=q;bb=bb+q-pg;kn++;}
+const c2=cuota(B,n),int2=c2*n-B;
+v.innerHTML=`<p class="t-label muted">Crédito de ${$(S)} con cuota de ${$(c0)} y abono de ${$(A)}</p><p class="t-stat">Acortando el plazo ahorras ${$(int0-int1)}</p><p>Sigues pagando ${$(c0)} y terminas en unos ${kn} meses (${n-kn} menos). Sin abono pagarías ${$(int0)} de intereses.</p><p><b>Bajando la cuota:</b> pagas ${$(c2)} al mes los mismos ${n} meses y ahorras ${$(int0-int2)} de intereses.</p><p><small>Es una estimación; el banco puede cobrar penalización. Pide la proyección por escrito.</small></p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -225,6 +243,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">Antes de firmar un cr\u00e9dito, mira cu\u00e1nto vas a pagar de verdad</p><p><b>Simulador de cr\u00e9dito y tabla de amortizaci\u00f3n en Excel</b>: Escribes cu\u00e1nto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cu\u00e1nto ahorras si abonas extra.</p><a class=\"btn btn--primary\" href=\"../prestamo-amortizacion/\">Ver la plantilla por $23.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto me ahorro si abono $1.000.000 a un crédito?", "acceptedAnswer": {"@type": "Answer", "text": "Un abono ahorra, como mínimo, el interés de un mes sobre lo abonado, y lo sigue ahorrando cada mes que queda. Si tu tasa mensual es 1,5 %, abonar $1.000.000 baja el interés de cada mes en 1.000.000 × 0,015 = $15.000. Entre más meses falten, más se ahorra. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Y si en vez de un abono grande hago un abono pequeño cada mes?", "acceptedAnswer": {"@type": "Answer", "text": "También funciona. Con el crédito del ejemplo ($10.000.000 a 60 meses y 24 % E.A.), si pagas $50.000 extra cada mes sobre la cuota de $274.515, terminas en unos 46 meses y pagas cerca de $4.755.000 de intereses, o sea unos $1.716.000 menos que sin abonos. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Cómo sé que mi abono se aplicó a capital?", "acceptedAnswer": {"@type": "Answer", "text": "Pídelo por escrito al hacer el pago y revisa en el siguiente extracto que el saldo bajó por el valor abonado. Si el banco lo toma como cuota adelantada, el saldo no baja igual y no ahorras lo que esperabas."}}, {"@type": "Question", "name": "¿Me pueden cobrar por abonar antes de tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de tu contrato. Antes de abonar, pregunta por escrito si hay penalización por pago anticipado y cuánto sería. Si la hay, réstala del ahorro para ver si todavía te conviene."}}, {"@type": "Question", "name": "¿Conviene abonar o guardar ese dinero?", "acceptedAnswer": {"@type": "Answer", "text": "Abonar equivale a ganar la tasa de tu crédito sin ningún riesgo. Si tu crédito cobra 24 % E.A. (unos 1,81 % mensual), es difícil que un ahorro común rinda más. Pero no te quedes sin fondo de emergencia: si un imprevisto te obliga a endeudarte otra vez, saldrá más caro."}}]}</script>
 </body>
 </html>
