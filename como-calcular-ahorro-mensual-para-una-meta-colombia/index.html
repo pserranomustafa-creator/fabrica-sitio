@@ -90,6 +90,21 @@
 <p>Si guardas en un lugar que paga intereses (un CDT, una cuenta de ahorros), necesitas ahorrar un poco menos, porque la plata crece sola. La cuenta usa la tasa <b>efectiva mensual</b> (r, en decimales):</p>
 <div class="caja"><b>Ahorro por mes = meta × r ÷ ((1 + r)<sup>meses</sup> − 1)</b><br>Ejemplo con una tasa de 0,8 % efectivo mensual (r = 0,008), meta de $3.000.000 en 10 meses → <b>$289.358 al mes</b> en vez de $300.000. Esto supone que ahorras al final de cada mes.</div>
 <p>Si solo conoces la tasa efectiva anual, mira cómo pasarla a mensual en <a href="../tasa-efectiva-anual-vs-mensual-colombia/">tasa efectiva anual vs mensual</a>. Las tasas de los ejemplos son inventadas: usa la que te dé tu banco.</p>
+<h2>Calculadora: cuánto ahorrar al mes</h2>
+<form id="calc">
+<label>Meta (en pesos)<input name="m" type="number" min="1" inputmode="numeric" value="3000000" required></label>
+<label>Meses para lograrla<input name="n" type="number" min="1" max="600" inputmode="numeric" value="10" required></label>
+<label>Rendimiento efectivo mensual en % (0 si no gana nada)<input name="r" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="0.8" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const M=+f.m.value,N=Math.round(+f.n.value),R=+f.r.value/100;if(!(M>0)||!(N>0)||!(R>=0)){v.innerHTML='<p>Revisa los datos: la meta y los meses deben ser mayores que 0.</p>';v.style.display='block';return;}
+const sin=M/N,con=R>0?M*R/(Math.pow(1+R,N)-1):sin;
+v.innerHTML=`<p class="t-label muted">Sin rendimiento</p><p class="t-stat">${$(sin)} al mes</p><p>Con ${(R*100).toLocaleString('es-CO')} % efectivo mensual: ${$(con)} al mes (ahorras ${$(sin-con)} menos cada mes). Supone que ahorras al final de cada mes.</p><p><small>La tasa es la que tú escribes; confírmala con tu banco.</small></p>`;v.style.display='block';});
+</script>
 <h2>Tabla de ejemplos (cuentas de ejemplo)</h2>
 <table>
 <tr><th>Meta</th><th>Meses</th><th>Ahorro sin rendimiento</th><th>Ahorro con 0,8 % mensual</th></tr>
@@ -227,6 +242,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto debo ahorrar al mes para juntar $2.000.000 en 8 meses?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la meta entre los meses: 2.000.000 ÷ 8 = $250.000 al mes, sin contar rendimientos. Cifras de ejemplo."}}, {"@type": "Question", "name": "Si solo puedo ahorrar $200.000 al mes, ¿en cuánto llego a $3.000.000?", "acceptedAnswer": {"@type": "Answer", "text": "3.000.000 ÷ 200.000 = 15 meses. Si el resultado no es exacto, redondea hacia arriba: el último mes ahorras un poco menos."}}, {"@type": "Question", "name": "¿Qué porcentaje de mi sueldo conviene ahorrar?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un número único. Una referencia común es el 10 % o más: con un sueldo de $1.800.000, el 10 % son $180.000 al mes y $2.160.000 en 12 meses. Empieza con lo que puedas sostener y sube cuando te alcance."}}, {"@type": "Question", "name": "¿Cuánto ayuda el rendimiento en una meta de dos años?", "acceptedAnswer": {"@type": "Answer", "text": "Poco, pero algo. Para $12.000.000 en 24 meses con 0,8 % efectivo mensual (tasa de ejemplo), pones $455.526 al mes en vez de $500.000. Aportas unos $10.932.600 y los casi $1.067.400 restantes los pone el rendimiento. La tasa real la define tu banco y puede cambiar."}}, {"@type": "Question", "name": "¿Y si un mes no puedo ahorrar?", "acceptedAnswer": {"@type": "Answer", "text": "No pasa nada grave, pero la meta se corre. Recalcula con lo que falta: meta menos lo ahorrado, dividido entre los meses que quedan."}}]}</script>
 </body>
 </html>
