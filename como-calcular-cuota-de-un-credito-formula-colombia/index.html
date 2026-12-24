@@ -93,6 +93,21 @@
 <h2>3. Hacerlo en Excel o Google Sheets</h2>
 <p>No necesitas la fórmula a mano. En una celda escribe:</p>
 <div class="caja"><b>=PAGO(0,02; 24; -5000000)</b><br>Tasa mensual, número de cuotas y el monto (en negativo para que el resultado salga positivo). Da 264.355.</div>
+<h2>Calculadora: tu cuota mensual</h2>
+<form id="calc">
+<label>Monto del crédito (en pesos)<input name="p" type="number" min="1" inputmode="numeric" value="5000000" required></label>
+<label>Tasa efectiva mensual en %<input name="r" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="2" required></label>
+<label>Número de cuotas (meses)<input name="n" type="number" min="1" max="600" inputmode="numeric" value="24" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Si solo tienes la tasa anual, pásala a mensual con <a href="../tasa-efectiva-anual-vs-mensual-colombia/">esta guía</a>.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const P=+f.p.value,R=+f.r.value/100,N=Math.round(+f.n.value);if(!(P>0)||!(N>0)||!(R>=0)){v.innerHTML='<p>Revisa los datos: el monto y las cuotas deben ser mayores que 0.</p>';v.style.display='block';return;}
+const c=R>0?P*R/(1-Math.pow(1+R,-N)):P/N,tot=c*N;
+v.innerHTML=`<p class="t-label muted">Cuota mensual</p><p class="t-stat">${$(c)}</p><p>Pagas ${$(tot)} en total: ${$(P)} del crédito y ${$(tot-P)} de intereses.</p><p><small>No incluye seguros ni comisiones. La tasa es la que tú escribes; confírmala con tu banco.</small></p>`;v.style.display='block';});
+</script>
 <h2>4. Cómo cambia la cuota con el plazo (cuentas de ejemplo)</h2>
 <p>Con una tasa de ejemplo de 1,8 % efectivo mensual:</p>
 <table>
@@ -238,6 +253,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">Antes de firmar un cr\u00e9dito, mira cu\u00e1nto vas a pagar de verdad</p><p><b>Simulador de cr\u00e9dito y tabla de amortizaci\u00f3n en Excel</b>: Escribes cu\u00e1nto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cu\u00e1nto ahorras si abonas extra.</p><a class=\"btn btn--primary\" href=\"../prestamo-amortizacion/\">Ver la plantilla por $23.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto pago al mes por $8.000.000 a 24 meses con 1,5 % mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Con la fórmula sale una cuota de unos $399.393. En 24 meses pagas cerca de $9.585.000, o sea unos $1.585.000 de intereses. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Y si pido el mismo crédito a 48 meses?", "acceptedAnswer": {"@type": "Answer", "text": "La cuota baja a unos $235.000 al mes, pero pagas 48 cuotas: cerca de $11.280.000 en total, o sea unos $3.280.000 de intereses. Es el doble de intereses que a 24 meses por tener la cuota más baja."}}, {"@type": "Question", "name": "¿Cuánto de la primera cuota es interés?", "acceptedAnswer": {"@type": "Answer", "text": "El interés del primer mes es el monto por la tasa mensual. Con $5.000.000 y 2 %: 5.000.000 × 0,02 = $100.000. De la cuota de $264.355, $100.000 son interés y $164.355 bajan la deuda. En las cuotas siguientes el interés baja y el abono a capital sube."}}, {"@type": "Question", "name": "Mi banco me da una tasa efectiva anual de 24 %, ¿qué uso en la fórmula?", "acceptedAnswer": {"@type": "Answer", "text": "Primero pásala a mensual: 1,24 elevado a 1/12 menos 1 da cerca de 1,81 % mensual. Con ese 1,81 %, un crédito de $5.000.000 a 24 meses queda en unos $258.663 de cuota. No dividas 24 % entre 12: te daría 2 % y la cuota saldría más alta de lo real."}}, {"@type": "Question", "name": "¿La cuota que me dicen incluye seguros?", "acceptedAnswer": {"@type": "Answer", "text": "No siempre. Pregunta por el valor total de la cuota con todo incluido, porque el seguro y otros cobros se suman a lo que calculas con la fórmula."}}]}</script>
 </body>
 </html>
