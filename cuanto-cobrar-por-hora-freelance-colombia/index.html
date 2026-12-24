@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Cuánto cobrar por hora como freelance en Colombia</h1>
 <p>Casi todos los independientes empiezan cobrando "lo que cobra otro" y terminan ganando menos de lo que necesitan. La forma segura es partir de <b>tus números</b>. Son tres pasos.</p>
+<h2>Calculadora de tarifa por hora</h2>
+<form id="calc">
+<label>Lo que necesitas ganar al mes (en pesos: gastos personales, seguridad social, gastos del trabajo y ahorro)<input name="g" type="number" min="1" inputmode="numeric" required></label>
+<label>Horas que puedes cobrar al mes<input name="h" type="number" min="1" max="250" step="any" value="90" inputmode="decimal" required></label>
+<label>Colchón para cambios en un proyecto (en %)<input name="k" type="number" min="0" max="100" step="any" value="20" inputmode="decimal" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>Paso 1: ¿Cuánto necesitas ganar al mes?</h2>
 <p>Suma todo lo que debe salir de tu trabajo:</p>
 <ul>
@@ -239,7 +248,14 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const g=+f.g.value,h=+f.h.value,k=+f.k.value/100;if(!(g>0)||!(h>0)||h>250||!(k>=0)){v.innerHTML='<p>Revisa los datos: lo que necesitas ganar y las horas deben ser mayores que 0.</p>';v.style.display='block';return;}
+const t=g/h,p12=t*12,c12=p12*(1+k);
+v.innerHTML=`<p class="t-label muted">Para ganar ${$(g)} al mes con ${f.h.value} horas cobrables</p><p class="t-stat">Tu tarifa por hora: ${$(t)}</p><p>Un trabajo de 12 horas costaría ${$(p12)} y, con un colchón del ${f.k.value} % para cambios, el precio que presentas sería ${$(c12)}.</p>`;v.style.display='block';});
+</script>
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no uso las 160 horas del mes?", "acceptedAnswer": {"@type": "Answer", "text": "Porque no todas las horas se cobran: buscar clientes, cotizar, responder mensajes y hacer cuentas también toman tiempo, y nadie te paga por ellas directamente."}}, {"@type": "Question", "name": "¿Qué hago si mi tarifa me sale más alta que la de otros?", "acceptedAnswer": {"@type": "Answer", "text": "No la bajes de inmediato. Revisa primero que tus gastos y horas estén bien contados; si es así, la tarifa es la que necesitas para vivir de esto. Puedes ofrecer un paquete más pequeño en vez de bajar el valor de la hora."}}, {"@type": "Question", "name": "¿Cada cuánto subo mi tarifa?", "acceptedAnswer": {"@type": "Answer", "text": "Revísala cada 6 meses y cuando tus gastos cambien. Con clientes nuevos puedes empezar de una vez con la tarifa nueva."}}, {"@type": "Question", "name": "¿La tarifa incluye la seguridad social?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: en el Paso 1 la sumamos a lo que necesitas ganar. Mira cómo se calcula en la guía de seguridad social para independientes."}}]}</script>
 </body>
 </html>
