@@ -94,6 +94,15 @@
 <h2>1. Sumar el IVA a un precio</h2>
 <div class="caja"><b>Total con IVA = precio sin IVA × 1,19</b></div>
 <p>El IVA son los mismos 19 pesos por cada 100 del precio base. Si vendes algo en $100.000 antes de IVA, cobras $119.000.</p>
+<p>Tabla para sumar el IVA a precios que ya tienes sin IVA (cuentas: precio × 0,19 para el IVA y precio × 1,19 para el total; a la derecha, con tarifa del 5 %):</p>
+<table>
+<tr><th>Precio sin IVA</th><th>IVA 19 %</th><th>Total con 19 %</th><th>Total con 5 %</th></tr>
+<tr><td>$35.000</td><td>$6.650</td><td>$41.650</td><td>$36.750</td></tr>
+<tr><td>$50.000</td><td>$9.500</td><td>$59.500</td><td>$52.500</td></tr>
+<tr><td>$100.000</td><td>$19.000</td><td>$119.000</td><td>$105.000</td></tr>
+<tr><td>$200.000</td><td>$38.000</td><td>$238.000</td><td>$210.000</td></tr>
+<tr><td>$500.000</td><td>$95.000</td><td>$595.000</td><td>$525.000</td></tr>
+</table>
 <h2>2. Quitar el IVA de un total</h2>
 <div class="caja"><b>Precio sin IVA = total ÷ 1,19</b> · <b>IVA = total − precio sin IVA</b></div>
 <p>Atención: <b>no se resta el 19 % del total</b>. Es un error común. Si le quitas 19 % a $119.000 obtienes $96.390, pero el valor base real es $100.000, porque el 19 % se calculó sobre la base, no sobre el total.</p>
