@@ -114,6 +114,21 @@
 <tr><td>$10.000.000</td><td>$4.000.000 (40%)</td><td>$1.160.880</td><td>11,6%</td></tr>
 </table>
 <p>Fíjate: hasta cerca de $4.819.000 de ingresos el 40% queda por debajo del mínimo, así que pagas sobre el mínimo y el porcentaje sube. Por encima de ese valor, el costo se queda en cerca del 11,6%. Confirma los valores y topes con tu operador de pago.</p>
+<h2>Calculadora: tu seguridad social como independiente</h2>
+<form id="calc">
+<label>Ingresos del mes (en pesos)<input name="i" type="number" min="1" inputmode="numeric" value="6000000" required></label>
+<label>Salario mínimo que se usa como piso (en pesos)<input name="m" type="number" min="1" inputmode="numeric" value="1927746" required></label>
+<label>ARL en % (nivel de riesgo bajo, cerca de 0,522)<input name="a" type="number" min="0" max="10" step="0.001" inputmode="decimal" value="0.522" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un cálculo de reserva, no una liquidación oficial.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const I=+f.i.value,M=+f.m.value,A=+f.a.value/100;if(!(I>0)||!(M>0)||!(A>=0)){v.innerHTML='<p>Revisa los datos: los ingresos y el salario mínimo deben ser mayores que 0.</p>';v.style.display='block';return;}
+const b=0.4*I,ibc=Math.max(b,M),sa=ibc*0.125,pe=ibc*0.16,ar=ibc*A,tot=sa+pe+ar;
+v.innerHTML=`<p class="t-label muted">Total aproximado al mes</p><p class="t-stat">${$(tot)}</p><p>Es el ${(tot/I*100).toFixed(1).replace('.',',')} % de tus ingresos. Base (IBC): ${$(ibc)}${b<M?' (el 40 % de tus ingresos queda por debajo del mínimo, así que se usa el mínimo)':' (el 40 % de tus ingresos)'}.</p><p>Salud: ${$(sa)} · Pensión: ${$(pe)} · ARL: ${$(ar)}</p><p><small>Confirma valores y topes con tu operador de pago (PILA) o un contador.</small></p>`;v.style.display='block';});
+</script>
 <h2>Cómo meterlo en tu tarifa</h2>
 <ol>
 <li>Calcula este costo mensual y súmalo a lo que necesitas ganar.</li>
@@ -237,6 +252,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Pago sobre todo lo que me consignan?", "acceptedAnswer": {"@type": "Answer", "text": "En general la base es el 40% de tus ingresos del mes, no el 100%. Los detalles (qué se descuenta, topes) cambian: confírmalos con tu operador de pago o con un contador."}}, {"@type": "Question", "name": "¿Esto es lo mismo que me descuentan si soy empleado?", "acceptedAnswer": {"@type": "Answer", "text": "No. Un empleado paga una parte y la empresa otra. El independiente paga todo él mismo. Mira cómo queda el salario neto de un empleado para comparar."}}, {"@type": "Question", "name": "¿Qué pasa si un mes no pago?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes quedar sin cobertura y con deuda con el sistema. Si tus ingresos varían, aparta lo de seguridad social apenas te paguen, antes de gastar."}}, {"@type": "Question", "name": "¿Se lo cobro al cliente aparte?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más sano es incluirlo en tu tarifa desde el principio. Mira cómo ponerlo en la cotización y en el contrato."}}]}</script>
 </body>
 </html>
