@@ -2074,5 +2074,29 @@
    "Tabla de $1,5 a $4 millones"
   ],
   "descripcion": "Antes de firmar un arriendo, mira cuánto de tu ingreso mensual conviene destinarle y qué otros gastos suma vivir ahí."
+ },
+ {
+  "id": "cuotainicial-1",
+  "pagina": "cuota-inicial-vivienda-cuanto-ahorrar-al-mes-colombia",
+  "titulo": "Cuota inicial de vivienda: cuánto ahorrar al mes en Colombia",
+  "puntos": [
+   "Cuota inicial = precio × porcentaje",
+   "Ejemplo: $250 millones → $75 millones",
+   "Tabla de 24, 36 y 60 meses",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Calcula cuánto ahorrar cada mes para la cuota inicial de tu vivienda, con ejemplos en pesos colombianos."
+ },
+ {
+  "id": "cuotainicial-2",
+  "pagina": "cuota-inicial-vivienda-cuanto-ahorrar-al-mes-colombia",
+  "titulo": "Cómo reunir la cuota inicial de tu casa o apartamento",
+  "puntos": [
+   "Divide la cuota inicial entre los meses",
+   "Cuenta aparte la escrituración",
+   "Ahorra apenas te llegue el ingreso",
+   "Cuentas de ejemplo"
+  ],
+  "descripcion": "Antes de pedir un crédito de vivienda, mira cuánto debes ahorrar al mes para tu cuota inicial."
  }
 ]
