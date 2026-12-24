@@ -110,6 +110,40 @@
 <p>También te pueden ayudar: <a href="../como-hacer-un-presupuesto-mensual/">cómo hacer un presupuesto mensual</a> y la <a href="../regla-50-30-20-colombia/">regla 50/30/20</a>.</p>
 <div class="caja"><b>¿Quieres llevarlo en una plantilla?</b> El <a href="../presupuesto-mensual/">presupuesto mensual en Excel para Colombia</a> incluye una hoja de deudas con interés y una meta de ahorro.</div>
 <p>Mira el <a href="../salario-minimo-2027-colombia-cuanto-queda-neto/">salario mínimo 2027</a> para saber cuánto te queda cada mes y cuánto puedes destinar a pagar deudas.</p>
+<h2>Calculadora: bola de nieve contra avalancha</h2>
+<p>Escribe hasta 3 deudas (la tasa es la anual, como en la tabla de arriba) y cuánto dinero extra tienes al mes. Verás en cuánto tiempo terminas y cuántos intereses pagas con cada método.</p>
+<form id="calc">
+<label>Deuda 1: saldo<input name="s1" type="number" min="0" inputmode="numeric" value="1500000"></label>
+<label>Deuda 1: tasa anual en %<input name="t1" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="28"></label>
+<label>Deuda 1: cuota mínima<input name="c1" type="number" min="0" inputmode="numeric" value="90000"></label>
+<label>Deuda 2: saldo<input name="s2" type="number" min="0" inputmode="numeric" value="4000000"></label>
+<label>Deuda 2: tasa anual en %<input name="t2" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="22"></label>
+<label>Deuda 2: cuota mínima<input name="c2" type="number" min="0" inputmode="numeric" value="220000"></label>
+<label>Deuda 3: saldo<input name="s3" type="number" min="0" inputmode="numeric" value="600000"></label>
+<label>Deuda 3: tasa anual en %<input name="t3" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0"></label>
+<label>Deuda 3: cuota mínima<input name="c3" type="number" min="0" inputmode="numeric" value="100000"></label>
+<label>Dinero extra al mes (además de las cuotas mínimas)<input name="x" type="number" min="0" inputmode="numeric" value="200000" required></label>
+<button type="submit">Comparar los dos métodos</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un cálculo aproximado (interés mensual = tasa anual ÷ 12, como en las preguntas de abajo); tu banco puede cobrar distinto.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+function sim(ds,extra,modo){let d=ds.map(x=>({s:x.s,r:x.r,c:x.c})),meses=0,int=0;const pres=d.reduce((a,x)=>a+x.c,0)+extra;
+while(d.some(x=>x.s>0.5)&&meses<600){meses++;let disp=pres;
+for(const x of d){if(x.s>0){const i=x.s*x.r;x.s+=i;int+=i;}}
+for(const x of d){if(x.s>0){const p=Math.min(x.c,x.s);x.s-=p;disp-=p;}}
+const vivas=d.filter(x=>x.s>0.5);vivas.sort((a,b)=>modo==='n'?a.s-b.s:b.r-a.r);
+for(const x of vivas){if(disp<=0)break;const p=Math.min(disp,x.s);x.s-=p;disp-=p;}}
+return {meses,int,ok:!d.some(x=>x.s>0.5)};}
+f.addEventListener('submit',e=>{e.preventDefault();const ds=[];for(const k of [1,2,3]){const s=+f['s'+k].value||0,t=(+f['t'+k].value||0)/100,c=+f['c'+k].value||0;if(s>0)ds.push({s,r:t/12,c});}
+const x=+f.x.value||0;if(!ds.length){v.innerHTML='<p>Escribe al menos una deuda con saldo mayor que 0.</p>';v.style.display='block';return;}
+const mal=ds.find(d=>d.c<=d.s*d.r);if(mal&&x<=0){v.innerHTML='<p>Con esa cuota mínima y sin dinero extra, una de tus deudas no baja: la cuota no alcanza ni para los intereses. Sube la cuota o el dinero extra.</p>';v.style.display='block';return;}
+const a=sim(ds,x,'n'),b=sim(ds,x,'a');
+if(!a.ok||!b.ok){v.innerHTML='<p>Con esos números no terminas de pagar en 50 años: la cuota no alcanza para los intereses. Sube la cuota o el dinero extra.</p>';v.style.display='block';return;}
+const dif=a.int-b.int;
+v.innerHTML=`<p class="t-label muted">Bola de nieve (la más pequeña primero)</p><p class="t-stat">${a.meses} meses</p><p>Intereses totales: ${$(a.int)}</p><p class="t-label muted">Avalancha (la de más interés primero)</p><p class="t-stat">${b.meses} meses</p><p>Intereses totales: ${$(b.int)}</p><p>${dif>1?'Con la avalancha pagas '+$(dif)+' menos de intereses.':'En tu caso los dos métodos cuestan casi lo mismo: elige el que te motive más.'}</p><p><small>Suponemos que cada mes pagas las cuotas mínimas más el dinero extra, y que lo que sobra cuando termina una deuda pasa a la siguiente.</small></p>`;v.style.display='block';});
+</script>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Cuánto me cobra de interés al mes una deuda con interés anual?</h3>
 <p>Una cuenta rápida y aproximada: saldo × tasa anual ÷ 12. En la tarjeta del ejemplo, 1.500.000 × 28% ÷ 12 = <b>$35.000 al mes</b>. Tu extracto tiene el valor exacto: úsalo cuando lo tengas.</p>
@@ -225,6 +259,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTienes varias deudas y no sabes cu\u00e1l pagar primero?</p><p><b>Plan para salir de deudas en Excel (bola de nieve y avalancha)</b>: Anotas hasta 10 deudas con su saldo, tasa y cuota m\u00ednima; eliges bola de nieve o avalancha, y la hoja te dice en qu\u00e9 orden pagar, en cu\u00e1ntos meses quedas libre y cu\u00e1ntos intereses te ahorras.</p><a class=\"btn btn--primary\" href=\"../plan-salir-de-deudas/\">Ver la plantilla por USD 6<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto me cobra de interés al mes una deuda con interés anual?", "acceptedAnswer": {"@type": "Answer", "text": "Una cuenta rápida y aproximada: saldo × tasa anual ÷ 12. En la tarjeta del ejemplo, 1.500.000 × 28% ÷ 12 = $35.000 al mes. Tu extracto tiene el valor exacto: úsalo cuando lo tengas."}}, {"@type": "Question", "name": "Con bola de nieve, ¿en cuánto tiempo termino la deuda más pequeña?", "acceptedAnswer": {"@type": "Answer", "text": "Con el celular del ejemplo ($600.000, 0% de interés): pagas la cuota de $100.000 y le sumas $200.000 extra, o sea $300.000 al mes. 600.000 ÷ 300.000 = 2 meses."}}, {"@type": "Question", "name": "Cuando termino una deuda, ¿qué hago con esa cuota?", "acceptedAnswer": {"@type": "Answer", "text": "No la gastes: pásala a la siguiente. Siguiendo el ejemplo, los $300.000 que ibas al celular se suman a la cuota mínima de la tarjeta: 300.000 + 90.000 = $390.000 al mes para la tarjeta. Ese es el efecto de \"bola de nieve\"."}}, {"@type": "Question", "name": "¿Qué pasa si no tengo dinero extra para sobrar?", "acceptedAnswer": {"@type": "Answer", "text": "Empieza con poco: aunque sean $20.000 al mes, aplícalos con el mismo método. Mientras tanto, paga siempre el mínimo de todas y revisa tu presupuesto mensual para encontrar gastos que puedas recortar."}}, {"@type": "Question", "name": "Ya estoy atrasado en una cuota. ¿Qué hago primero?", "acceptedAnswer": {"@type": "Answer", "text": "Ponte al día con lo que está en mora antes de aplicar cualquier método, porque ahí se acumulan intereses de mora y reportes. Si no puedes, llama a tu banco y pregunta por refinanciar o reestructurar la deuda."}}]}</script>
 </body>
 </html>
