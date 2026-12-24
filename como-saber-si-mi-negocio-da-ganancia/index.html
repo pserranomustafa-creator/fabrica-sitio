@@ -82,6 +82,16 @@
 <!-- guia:inicio -->
 <h1>Cómo saber si tu negocio da ganancia</h1>
 <p>Vender mucho no es lo mismo que ganar plata. Muchos negocios pequeños tienen la caja llena y aun así pierden. Esta cuenta de cuatro pasos te dice la verdad, con un ejemplo en pesos.</p>
+<h2>Calculadora: ¿tu negocio gana o pierde?</h2>
+<form id="calc">
+<label>Ventas del mes (en pesos)<input name="v" type="number" min="1" inputmode="numeric" value="3000000" required></label>
+<label>Costo de lo que vendiste (en pesos)<input name="c" type="number" min="0" inputmode="numeric" value="1800000" required></label>
+<label>Gastos fijos del mes (en pesos)<input name="g" type="number" min="0" inputmode="numeric" value="650000" required></label>
+<label>Tu sueldo (lo que te pagas, en pesos)<input name="s" type="number" min="0" inputmode="numeric" value="400000" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. Suma lo que vendiste en el mes</h2>
 <p>Anota todo lo que entró por ventas, sin restar nada todavía. Si vendes fiado, cuenta solo lo que ya cobraste para saber qué tienes de verdad; lo que te deben míralo aparte (<a href="../flujo-de-caja-negocio-pequeno/">flujo de caja</a>).</p>
 <h2>2. Réstale lo que te costó el producto</h2>
@@ -140,6 +150,12 @@
 <h3>Mis gastos fijos son $800.000 y la ganancia bruta es el 50 % de las ventas. ¿Cuánto debo vender?</h3>
 <p>800.000 ÷ 0,50 = <b>$1.600.000 al mes</b> para empatar. Todo lo que vendas por encima empieza a ser ganancia.</p>
 <p><small>Información general para negocios pequeños; no es asesoría contable ni tributaria. Los impuestos dependen de tu caso: consulta con un contador.</small></p>
+<script>
+const $=n=>(n<0?'− ':'')+'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(Math.abs(n)));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const V=+f.v.value,C=+f.c.value,G=+f.g.value,S=+f.s.value;if(!(V>0)||C<0||G<0||S<0||C>V*5){v.innerHTML='<p>Revisa los datos: las ventas deben ser mayores que 0 y los demás valores no pueden ser negativos.</p>';v.style.display='block';return;}
+const bruta=V-C,antes=bruta-G,final=antes-S,pct=bruta/V;let eq='';if(pct>0){eq=`<p>Con ese margen, empiezas a cubrir tus gastos fijos al vender unos <b>${$(G/pct)}</b> al mes, y para que también te salga tu sueldo necesitas vender unos <b>${$((G+S)/pct)}</b>.</p>`;}else{eq='<p>Tu costo es igual o mayor que lo que vendes: así no hay cómo ganar. Revisa tus precios.</p>';}
+v.innerHTML=`<p class="t-label muted">Ganancia bruta ${$(bruta)} (${(pct*100).toFixed(1).replace('.',',')} % de las ventas)</p><p class="t-stat">Ganancia del negocio: ${$(final)}</p><p>Después de gastos fijos te quedan ${$(antes)}; después de tu sueldo, ${$(final)}. ${final>0?'El negocio sí gana.':final===0?'Quedas justo en cero.':'El negocio pierde o te deja trabajando gratis.'}</p>${eq}<p><small>Es una estimación con los datos que escribes.</small></p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -242,6 +258,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfVendes todos los d\u00edas y no sabes cu\u00e1nto ganas de verdad?</p><p><b>Inventario y ventas en Excel</b>: Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.</p><a class=\"btn btn--primary\" href=\"../inventario-ventas/\">Ver la plantilla por $31.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vendí $2.000.000, la mercancía costó $1.200.000 y mis gastos fijos son $500.000. ¿Cuánto gané?", "acceptedAnswer": {"@type": "Answer", "text": "Ganancia bruta: 2.000.000 − 1.200.000 = $800.000. Menos gastos fijos: 800.000 − 500.000 = $300.000 antes de tu sueldo. Si te pagas $250.000, la ganancia del negocio queda en $50.000. Cifras de ejemplo."}}, {"@type": "Question", "name": "Compré mercancía por $2.000.000 pero solo vendí la que costó $1.000.000. ¿Cuál es mi costo?", "acceptedAnswer": {"@type": "Answer", "text": "El costo de lo vendido es $1.000.000. Los otros $1.000.000 siguen guardados como inventario: todavía no son gasto ni pérdida."}}, {"@type": "Question", "name": "Vendí $1.500.000 pero solo me han pagado $900.000. ¿Cuánto tengo?", "acceptedAnswer": {"@type": "Answer", "text": "En caja tienes $900.000; los otros $600.000 son plata que te deben. Para saber si ganas, mira el flujo de caja aparte: vender fiado no es lo mismo que haber cobrado."}}, {"@type": "Question", "name": "Pago $600.000 al año por una renovación. ¿Cómo lo cuento cada mes?", "acceptedAnswer": {"@type": "Answer", "text": "Divídelo entre 12: 600.000 ÷ 12 = $50.000 al mes. Réstalo todos los meses como un gasto fijo, aunque lo pagues una sola vez."}}, {"@type": "Question", "name": "Mis gastos fijos son $800.000 y la ganancia bruta es el 50 % de las ventas. ¿Cuánto debo vender?", "acceptedAnswer": {"@type": "Answer", "text": "800.000 ÷ 0,50 = $1.600.000 al mes para empatar. Todo lo que vendas por encima empieza a ser ganancia."}}]}</script>
 </body>
 </html>
