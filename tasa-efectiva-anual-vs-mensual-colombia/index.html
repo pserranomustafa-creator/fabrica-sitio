@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Tasa efectiva anual vs mensual: cómo convertirla</h1>
 <p>Cuando pides un crédito o usas la tarjeta, el banco te habla de una tasa "E.A." y otra "mensual". No son lo mismo, y no se pueden dividir o multiplicar a ojo. Aquí ves cómo pasar de una a otra.</p>
+<h2>Calculadora: pasa de E.A. a mensual y al revés</h2>
+<form id="calc">
+<label>Tipo de tasa que tienes<select name="t"><option value="ea">Efectiva anual (E.A.)</option><option value="m">Mensual</option></select></label>
+<label>Valor de la tasa (%)<input name="r" type="number" min="0" step="any" inputmode="decimal" value="28" required></label>
+<label>Deuda de ejemplo (en pesos)<input name="k" type="number" min="1" inputmode="numeric" value="2000000" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un ejemplo con la tasa que tú escribas; cada entidad publica la suya.</small></p>
 <h2>Qué significa cada una</h2>
 <ul>
 <li><b>Tasa efectiva anual (E.A.):</b> lo que realmente pagarías en un año si los intereses se suman al saldo cada mes (interés sobre interés).</li>
@@ -102,7 +111,7 @@
 <tr><td>Tasa mensual equivalente</td><td>≈ 2,08%</td></tr>
 <tr><td>Interés del primer mes</td><td>≈ $41.600</td></tr>
 </table>
-<p>Al revés: si te dicen "2,1% mensual", la E.A. es (1,021)<sup>12</sup> − 1 ≈ <b>28,3%</b>, y no 25,2% (que sería 2,1 × 12). Si no pagas nada durante 12 meses, esos $2.000.000 se convertirían en cerca de $2.566.000.</p>
+<p>Al revés: si te dicen "2,1% mensual", la E.A. es (1,021)<sup>12</sup> − 1 ≈ <b>28,3%</b>, y no 25,2% (que sería 2,1 × 12). Si no pagas nada durante 12 meses, esos $2.000.000 se convertirían en cerca de $2.560.000.</p>
 <h2>Cómo usarlo para decidir</h2>
 <ol>
 <li>Compara créditos siempre con la <b>misma</b> tasa (por ejemplo, todos en E.A.).</li>
@@ -229,6 +238,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">Antes de firmar un cr\u00e9dito, mira cu\u00e1nto vas a pagar de verdad</p><p><b>Simulador de cr\u00e9dito y tabla de amortizaci\u00f3n en Excel</b>: Escribes cu\u00e1nto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cu\u00e1nto ahorras si abonas extra.</p><a class=\"btn btn--primary\" href=\"../prestamo-amortizacion/\">Ver la plantilla por $23.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mi banco dice \"24 % nominal mensual\". ¿Cuál es la E.A.?", "acceptedAnswer": {"@type": "Answer", "text": "Primero saca la mensual: 24 ÷ 12 = 2 % mensual. Luego, E.A. = (1,02)12 − 1 ≈ 26,82 %. Es más que 24 % porque los intereses se suman cada mes (cuentas de ejemplo, revisadas)."}}, {"@type": "Question", "name": "Una tasa de 36 % E.A., ¿cuánto es al mes?", "acceptedAnswer": {"@type": "Answer", "text": "(1,36)1/12 − 1 ≈ 2,60 % mensual, y no 3 % (que sería 36 ÷ 12). Dividir entre 12 te hace creer que pagas más de lo real."}}, {"@type": "Question", "name": "¿Cuánto interés pago en el primer mes con 35 % E.A. sobre $1.000.000?", "acceptedAnswer": {"@type": "Answer", "text": "La mensual equivalente es ≈ 2,53 %, o sea ≈ $25.324 de interés el primer mes (cifras inventadas para explicar). El segundo mes se calcula sobre el saldo nuevo."}}, {"@type": "Question", "name": "¿Puedo comparar un crédito con tasa mensual contra uno con tasa E.A.?", "acceptedAnswer": {"@type": "Answer", "text": "No directamente. Pasa las dos a E.A. con la fórmula de arriba y ahí sí compara. Después mira cuánto pagarás en total con el cálculo de la cuota de un crédito y cuánto cambia si abonas a capital. Si aún no sabes qué crédito te alcanza, mira cuánto crédito puedes pedir según tu sueldo."}}, {"@type": "Question", "name": "¿Dónde veo la tasa de mi tarjeta?", "acceptedAnswer": {"@type": "Answer", "text": "En el extracto o el contrato, y en la página de tu banco. Si pagas en cuotas, mira también cuánto pagas de más."}}]}</script>
 </body>
 </html>
