@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Interés simple vs interés compuesto: diferencia y ejemplos en pesos</h1>
 <p>Cuando ahorras o pides plata prestada, te cobran o te pagan "intereses". Hay dos formas de calcularlos y la diferencia, con los años, es grande. Aquí van las dos con cuentas fáciles.</p>
+<h2>Calculadora: simple contra compuesto</h2>
+<form id="calc">
+<label>Capital inicial (en pesos)<input name="k" type="number" min="1" inputmode="numeric" value="1000000" required></label>
+<label>Tasa efectiva anual (%)<input name="r" type="number" min="0" step="any" inputmode="decimal" value="12" required></label>
+<label>Años<input name="n" type="number" min="1" step="any" inputmode="decimal" value="10" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Es un ejemplo con la tasa que tú escribas, no una oferta.</small></p>
 <h2>Interés simple</h2>
 <p>El interés se calcula siempre sobre la plata inicial. No se suma al capital, así que cada año gana lo mismo.</p>
 <div class="caja"><b>Total = capital + (capital × tasa × años)</b><br>Ejemplo: $1.000.000 al 12 % anual durante 3 años → 1.000.000 × 12 % × 3 = $360.000 de interés → total <b>$1.360.000</b>.</div>
@@ -124,6 +133,12 @@
 <p>Usa la <a href="../como-calcular-ahorro-mensual-para-una-meta-colombia/">calculadora de ahorro mensual</a>. Si vas a dejar la plata quieta en un CDT, mira <a href="../cuanto-gana-un-cdt-como-calcular-rendimiento-colombia/">cuánto gana un CDT y cómo calcular el rendimiento</a>.</p>
 <div class="caja"><b>¿Tienes un crédito?</b> El <a href="../prestamo-amortizacion/">simulador de crédito en Excel</a> te muestra la cuota, los intereses y cuánto ahorras si abonas extra.</div>
 <p><small>Información general con cuentas de ejemplo. La tasa y los valores son inventados para explicar la cuenta; no son una oferta ni una recomendación de inversión. Cada entidad fija sus propias tasas.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const K=+f.k.value,r=+f.r.value/100,n=+f.n.value;if(!(K>0)||!(n>0)||r<0){v.innerHTML='<p>Revisa los datos: el capital y los años deben ser mayores que 0 y la tasa no puede ser negativa.</p>';v.style.display='block';return;}
+const si=K*(1+r*n),co=K*Math.pow(1+r,n);
+v.innerHTML=`<p class="t-label muted">Con interés simple tendrías: ${$(si)}</p><p class="t-stat">Con interés compuesto: ${$(co)}</p><p>La diferencia a favor del compuesto es de ${$(co-si)}. Intereses ganados: ${$(si-K)} con el simple y ${$(co-K)} con el compuesto.</p><p><small>Cuenta de ejemplo con tasa anual fija y sin impuestos ni costos.</small></p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -226,6 +241,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">Antes de firmar un cr\u00e9dito, mira cu\u00e1nto vas a pagar de verdad</p><p><b>Simulador de cr\u00e9dito y tabla de amortizaci\u00f3n en Excel</b>: Escribes cu\u00e1nto te prestan, la tasa efectiva anual y los meses; la hoja te da la cuota, los intereses, la tabla mes a mes y cu\u00e1nto ahorras si abonas extra.</p><a class=\"btn btn--primary\" href=\"../prestamo-amortizacion/\">Ver la plantilla por $23.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál me conviene si ahorro?", "acceptedAnswer": {"@type": "Answer", "text": "El compuesto, porque lo que ganas también empieza a ganar. Con $1.000.000 al 12 % anual por 20 años, el simple da $3.400.000 y el compuesto $9.646.293 (cuentas de ejemplo)."}}, {"@type": "Question", "name": "¿Y si debo?", "acceptedAnswer": {"@type": "Answer", "text": "Al revés: el compuesto trabaja en tu contra. Mira cómo salir de deudas y paga primero la más cara."}}, {"@type": "Question", "name": "¿1 % mensual es lo mismo que 12 % anual?", "acceptedAnswer": {"@type": "Answer", "text": "No. Con 1 % mensual, $1.000.000 pasan a $1.126.825 en un año: un 12,68 % real. Más en tasa efectiva anual vs mensual."}}, {"@type": "Question", "name": "¿Cuánto tarda en duplicarse mi plata?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente 72 ÷ la tasa anual, en años. Mira la regla del 72."}}, {"@type": "Question", "name": "¿Cuánto debo ahorrar al mes para una meta?", "acceptedAnswer": {"@type": "Answer", "text": "Usa la calculadora de ahorro mensual. Si vas a dejar la plata quieta en un CDT, mira cuánto gana un CDT y cómo calcular el rendimiento."}}]}</script>
 </body>
 </html>
