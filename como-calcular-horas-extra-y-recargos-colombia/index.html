@@ -82,6 +82,18 @@
 <!-- guia:inicio -->
 <h1>Cómo calcular horas extra y recargos en Colombia</h1>
 <p>Si trabajas con contrato laboral y haces horas de más, de noche o en domingo, te corresponde un pago adicional. Aquí ves cómo sacar el valor de tu hora y cuánto se le suma en cada caso, con un ejemplo en pesos.</p>
+<h2>Calculadora: ¿cuánto te pagan por tus horas extra?</h2>
+<form id="calc">
+<label>Salario mensual (en pesos)<input name="s" type="number" min="1" inputmode="numeric" value="2000000" required></label>
+<label>Horas del mes según tu jornada<select name="h"><option value="210" selected>210 (jornada de 42 horas)</option><option value="220">220 (jornada de 44 horas)</option><option value="230">230 (jornada de 46 horas)</option></select></label>
+<label>Horas extra diurnas<input name="a" type="number" min="0" step="any" inputmode="decimal" value="6" required></label>
+<label>Horas extra nocturnas<input name="b" type="number" min="0" step="any" inputmode="decimal" value="4" required></label>
+<label>Horas ordinarias de noche (solo el recargo)<input name="c" type="number" min="0" step="any" inputmode="decimal" value="8" required></label>
+<label>Horas ordinarias en domingo o festivo (solo el recargo)<input name="d" type="number" min="0" step="any" inputmode="decimal" value="8" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Usa 90 % para domingo y festivo (desde julio de 2026).</small></p>
 <h2>1. El valor de una hora normal</h2>
 <div class="caja"><b>Valor de la hora = salario mensual ÷ horas del mes</b></div>
 <p>Las horas del mes dependen de la jornada semanal máxima, que viene bajando por la ley de jornada laboral (Ley 2101 de 2021): 44 horas a la semana desde julio de 2025 y <b>42 horas desde el 15 de julio de 2026</b>. Con 42 horas, el mes se toma de <b>210 horas</b> (con 44 horas eran 220). Verifica la jornada pactada en tu contrato.</p>
@@ -132,6 +144,12 @@
 <p>Guarda registro de las horas que trabajaste (fechas y horarios) y pregunta primero a tu empleador cómo las liquida. Si no hay respuesta, consulta al Ministerio del Trabajo o a un abogado laboral: esta guía es general y no reemplaza esa asesoría.</p>
 <p><small>Información general; no es asesoría laboral ni financiera. Los porcentajes y la jornada han cambiado con las reformas recientes y pueden volver a cambiar: confirma con un profesional o con el Ministerio del Trabajo.</small></p>
 <p>Para saber cuánto vale tu hora ordinaria con la jornada de 42 horas, mira la guía del <a href="../cuanto-vale-la-hora-de-trabajo-2027-colombia-jornada-42-horas/">valor de la hora de trabajo en 2027</a>.</p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const S=+f.s.value,H=+f.h.value,a=+f.a.value,b=+f.b.value,c=+f.c.value,d=+f.d.value;if(!(S>0)||a<0||b<0||c<0||d<0){v.innerHTML='<p>Revisa los datos: el salario debe ser mayor que 0 y las horas no pueden ser negativas.</p>';v.style.display='block';return;}
+const h=S/H,x1=a*h*1.25,x2=b*h*1.75,x3=c*h*0.35,x4=d*h*0.90,t=x1+x2+x3+x4;
+v.innerHTML=`<p class="t-label muted">Valor de tu hora normal: ${$(h)}</p><p class="t-stat">Adicional del mes: ${$(t)}</p><p>Extras diurnas: ${$(x1)} · extras nocturnas: ${$(x2)} · recargo nocturno: ${$(x3)} · recargo dominical o festivo: ${$(x4)}.</p><p>Las horas extra suman la hora completa más su recargo; en el recargo nocturno y dominical ordinario solo se suma el porcentaje, porque la hora ya está en tu sueldo. Total con tu sueldo: ${$(S+t)}.</p><p><small>Es una estimación sin horas con dos recargos a la vez. Confirma con tu empleador o un contador.</small></p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -234,6 +252,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto me pagan por 10 horas extra diurnas con sueldo de $2.000.000?", "acceptedAnswer": {"@type": "Answer", "text": "Con jornada de 42 horas, la hora normal vale $9.524 y la extra diurna $11.905. Diez horas son unos $119.048 adicionales a tu sueldo. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Y 4 horas extra nocturnas?", "acceptedAnswer": {"@type": "Answer", "text": "La hora extra nocturna se paga a hora × 1,75, unos $16.667. Cuatro horas son unos $66.667 adicionales. Cifras de ejemplo."}}, {"@type": "Question", "name": "Trabajé un domingo en mi jornada normal, ¿qué me suman?", "acceptedAnswer": {"@type": "Answer", "text": "Si el domingo ya hace parte de tu horario ordinario, la hora base está dentro del sueldo y te suman solo el recargo del 90 %. Ejemplo con 8 horas: 8 × $9.524 × 0,90 ≈ $68.571 adicionales. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Y si el recargo nocturno es de mi jornada normal?", "acceptedAnswer": {"@type": "Answer", "text": "Solo se suma el 35 % de la hora. Ejemplo con 8 horas nocturnas ordinarias: 8 × $9.524 × 0,35 ≈ $26.667 adicionales. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Las horas extra cuentan para la pensión y la salud?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, hacen parte del ingreso por el que cotizas cuando se pagan de forma habitual. Mira cómo cambia tu neto en la guía de salario neto."}}, {"@type": "Question", "name": "¿Qué hago si mi empresa no me las paga?", "acceptedAnswer": {"@type": "Answer", "text": "Guarda registro de las horas que trabajaste (fechas y horarios) y pregunta primero a tu empleador cómo las liquida. Si no hay respuesta, consulta al Ministerio del Trabajo o a un abogado laboral: esta guía es general y no reemplaza esa asesoría."}}]}</script>
 </body>
 </html>
