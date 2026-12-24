@@ -82,6 +82,15 @@
 <!-- guia:inicio -->
 <h1>Cuánto interés paga una deuda de tarjeta (ejemplo en pesos)</h1>
 <p>Cuando debes en una tarjeta y pagas poco cada mes, la deuda baja muy despacio porque casi todo el pago se va en intereses. Con una cuenta sencilla puedes ver cuánto te cuesta la deuda y cuánto tardas en salir de ella.</p>
+<h2>Calculadora: cuánto tardas en pagar tu tarjeta</h2>
+<form id="calc">
+<label>Saldo de la deuda (en pesos)<input name="s" type="number" min="1" inputmode="numeric" value="2000000" required></label>
+<label>Tasa efectiva mensual (en %, por ejemplo 2,2)<input name="t" type="number" min="0" max="10" step="0.01" inputmode="decimal" value="2.2" required></label>
+<label>Pago que harás cada mes (en pesos)<input name="p" type="number" min="1" inputmode="numeric" value="150000" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos.</small></p>
 <h2>1. El interés de un mes</h2>
 <div class="caja"><b>Interés del mes = saldo × tasa mensual</b><br>Ejemplo inventado: debes $2.000.000 y la tasa es 2,2 % efectiva mensual (0,022). Interés del mes: 2.000.000 × 0,022 = <b>$44.000</b>.<br>Si pagas menos de $44.000, la deuda en vez de bajar, crece.</div>
 <p>La tasa de tu tarjeta está en el extracto o en la app del banco. Si solo te dan la anual, pásala a mensual con <a href="../tasa-efectiva-anual-vs-mensual-colombia/">esta guía</a>.</p>
@@ -124,6 +133,15 @@
 <h3>¿Y si compré en cuotas?</h3>
 <p>Revisa <a href="../compras-en-cuotas-con-tarjeta-cuanto-pagas-de-mas-colombia/">cuánto pagas de más en cuotas</a>.</p>
 <p><small>Información general con cuentas de ejemplo. Los saldos y las tasas son inventados para explicar la cuenta; tu tarjeta puede tener cuota de manejo, seguros y otros cobros. Revisa tu extracto.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const S=+f.s.value,i=+f.t.value/100,P=+f.p.value;if(!(S>0)||!(i>=0)||i>0.1||!(P>0)){v.innerHTML='<p>Revisa los datos: el saldo y el pago deben ser mayores que 0 y la tasa debe estar entre 0 y 10 %.</p>';v.style.display='block';return;}
+const m=S*i;if(P<=m){v.innerHTML=`<p class="t-stat">Con ese pago la deuda no baja</p><p>El interés de un mes es ${$(m)} y tu pago es ${$(P)}. Para que la deuda empiece a bajar tienes que pagar más de ${$(m)} al mes.</p>`;v.style.display='block';return;}
+let b=S,n=0,t=0;while(b>0.005&&n<1200){const q=b*i;const pago=Math.min(P,b+q);t+=pago;b=b+q-pago;n++;}
+if(n>=1200){v.innerHTML='<p>Con ese pago tardarías más de 100 años. Sube el pago mensual.</p>';v.style.display='block';return;}
+const y=Math.floor(n/12),r=n%12,txt=(y?y+(y===1?' año':' años')+(r?' y ':''):'')+(r?r+(r===1?' mes':' meses'):'');
+v.innerHTML=`<p class="t-label muted">Deuda de ${$(S)} pagando ${$(P)} al mes</p><p class="t-stat">Terminas en ${n} ${n===1?'mes':'meses'}</p><p>Son ${txt}. Pagas en total ${$(t)}, o sea <b>${$(t-S)}</b> de intereses (el último pago es más pequeño).</p>`;v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
@@ -226,6 +244,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿2,2 % mensual es mucho?", "acceptedAnswer": {"@type": "Answer", "text": "Una tasa de 2,2 % efectiva mensual equivale a cerca de 29,8 % efectiva anual (1,022 elevado a 12, menos 1). Para pasar la tuya de un tipo a otro usa esta guía."}}, {"@type": "Question", "name": "¿Qué pasa si solo pago el mínimo?", "acceptedAnswer": {"@type": "Answer", "text": "La deuda baja muy despacio y pagas muchos más intereses. Mira la tabla de arriba: con $60.000 al mes son 61 meses."}}, {"@type": "Question", "name": "¿Conviene más pagar la tarjeta o ahorrar?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre la tarjeta cuesta más de lo que rinde un ahorro, pero deja un colchón pequeño: mira el fondo de emergencia."}}, {"@type": "Question", "name": "¿Y si compré en cuotas?", "acceptedAnswer": {"@type": "Answer", "text": "Revisa cuánto pagas de más en cuotas."}}]}</script>
 </body>
 </html>
