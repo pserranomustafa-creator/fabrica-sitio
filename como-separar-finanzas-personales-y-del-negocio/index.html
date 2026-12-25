@@ -95,6 +95,22 @@
 <tr><td>Tu "sueldo" fijo</td><td>$800.000</td></tr>
 <tr><td>Se queda en el negocio</td><td>$400.000</td></tr>
 </table>
+<h3>Calculadora: ¿cuánto te puedes pagar de sueldo?</h3>
+<form id="calc">
+<label>Ventas del mes ($)<input name="v" type="number" min="0" step="any" inputmode="decimal" value="3000000" required></label>
+<label>Costo de la mercancía ($)<input name="m" type="number" min="0" step="any" inputmode="decimal" value="1500000" required></label>
+<label>Otros gastos del negocio ($)<input name="o" type="number" min="0" step="any" inputmode="decimal" value="300000" required></label>
+<label>Sueldo que quieres pagarte ($)<input name="s" type="number" min="0" step="any" inputmode="decimal" value="800000" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los números iniciales son de ejemplo: cámbialos por los de tu negocio.</small></p>
+<script>
+const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(x);
+f.addEventListener('submit',e=>{e.preventDefault();const ve=+f.v.value,m=+f.m.value,o=+f.o.value,s=+f.s.value;if(ve<0||m<0||o<0||s<0)return;const g=ve-m-o;const q=g-s;
+const msg=g<=0?'El negocio no ganó este mes: no hay de dónde pagarte sueldo. Revisa precios y costos.':q>=0?'Alcanza: después de pagarte, se queda '+n(q)+' en el negocio. Si te pagas por quincena, serían '+n(s/2)+' cada una.':'No alcanza: te faltan '+n(-q)+'. Un sueldo que el negocio pueda sostener sería de máximo '+n(g)+'.';
+v.innerHTML=`<p class="t-label muted">Ventas ${n(ve)} − mercancía ${n(m)} − otros gastos ${n(o)}</p><p class="t-stat">Ganancia del negocio: ${n(g)}</p><p>${msg}</p>`;v.style.display='block';});
+</script>
 <p>Son cifras de ejemplo: usa las tuyas. Si al final del mes la ganancia no alcanza para tu sueldo, es una señal clara de que debes subir precios o bajar costos.</p>
 <h2>Paso 3: Anota cada ingreso y cada gasto</h2>
 <p>Basta con una tabla de cuatro columnas: fecha, qué fue, entró o salió, y cuánto. Anótalo el mismo día; después se te olvida. Al final del mes suma las ventas y réstales los gastos para ver tu ganancia real.</p>
@@ -220,6 +236,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfVendes todos los d\u00edas y no sabes cu\u00e1nto ganas de verdad?</p><p><b>Inventario y ventas en Excel</b>: Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.</p><a class=\"btn btn--primary\" href=\"../inventario-ventas/\">Ver la plantilla por $31.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto me debo pagar de \"sueldo\"?", "acceptedAnswer": {"@type": "Answer", "text": "Un valor que el negocio pueda sostener todos los meses, menor a la ganancia. Si el negocio ganó $1.200.000, un sueldo de $800.000 deja 1.200.000 − 800.000 = $400.000 en el negocio. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Necesito una cuenta empresarial para separar la plata?", "acceptedAnswer": {"@type": "Answer", "text": "No para empezar. Una cuenta de ahorros o una billetera digital adicional, usada solo para el negocio, ya sirve. Lo importante es que no se mezcle con tus gastos personales."}}, {"@type": "Question", "name": "Pagué el mercado con la plata del negocio. ¿Qué hago?", "acceptedAnswer": {"@type": "Answer", "text": "Anótalo como un préstamo tuyo y devuélvelo. Si sacaste $150.000, anota \"−$150.000 préstamo\" y repón esa plata cuando puedas. Así la ganancia del mes sigue siendo real."}}, {"@type": "Question", "name": "¿Cada cuánto me pago el sueldo?", "acceptedAnswer": {"@type": "Answer", "text": "Una vez al mes o por quincena, siempre el mismo día. Si ganas $1.200.000 al mes y te pagas por quincena, serían 800.000 ÷ 2 = $400.000 cada quincena. Cifras de ejemplo."}}, {"@type": "Question", "name": "Si un mes el negocio no gana lo suficiente, ¿igual me pago el sueldo?", "acceptedAnswer": {"@type": "Answer", "text": "Solo lo que el negocio realmente ganó. Si ganó $500.000 y tu sueldo es de $800.000, te faltan 800.000 − 500.000 = $300.000: no los saques de la mercancía. Revisa si debes subir precios o bajar costos."}}]}</script>
 </body>
 </html>
