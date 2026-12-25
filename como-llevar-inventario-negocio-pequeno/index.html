@@ -90,6 +90,22 @@
 <p>El stock actual es: <b>stock inicial + compras − ventas</b>. Anota apenas ocurra cada movimiento; dejarlo "para el fin de semana" es la causa principal de inventarios que no cuadran.</p>
 <h2>4. Define un mínimo para reponer</h2>
 <p>Piensa cuántos días tarda tu proveedor en entregar y cuántas unidades vendes por día. Si vendes 2 al día y el proveedor tarda 5 días, tu mínimo es 10 unidades más un pequeño colchón.</p>
+<h3>Calculadora: ¿cuándo toca pedir?</h3>
+<form id="calc">
+<label>Unidades que vendes por día<input name="v" type="number" min="0.1" step="any" inputmode="decimal" value="2" required></label>
+<label>Días que tarda tu proveedor en entregar<input name="d" type="number" min="0" step="any" inputmode="decimal" value="5" required></label>
+<label>Colchón de seguridad (unidades)<input name="c" type="number" min="0" step="any" inputmode="decimal" value="3" required></label>
+<label>Unidades que tienes hoy<input name="s" type="number" min="0" step="any" inputmode="decimal" value="12" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los números iniciales son de ejemplo: cámbialos por los de tu producto.</small></p>
+<script>
+const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:1}).format(x);
+f.addEventListener('submit',e=>{e.preventDefault();const vd=+f.v.value,d=+f.d.value,c=+f.c.value,s=+f.s.value;if(!(vd>0)||d<0||c<0||s<0)return;const m=Math.ceil(vd*d+c);const dias=s/vd;
+const msg=s<=m?'Ya toca pedir: tu stock está en el mínimo o por debajo.':'Todavía alcanza. Pide cuando bajes a '+n(m)+' unidades.';
+v.innerHTML=`<p class="t-label muted">Vendes ${n(vd)} al día, el proveedor tarda ${n(d)} días y dejas un colchón de ${n(c)}</p><p class="t-stat">Mínimo para reponer: ${n(m)} unidades</p><p>${msg} Con ${n(s)} unidades te alcanza para unos ${n(dias)} días al ritmo actual.</p>`;v.style.display='block';});
+</script>
 <h2>5. Cuenta lo que hay en físico</h2>
 <p>Una vez al mes cuenta la mercancía real y compárala con el stock del archivo. Las diferencias (daños, pérdidas, errores) hay que anotarlas para entender dónde se va la plata.</p>
 <h2>6. Mira tu ganancia bruta</h2>
@@ -224,6 +240,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfVendes todos los d\u00edas y no sabes cu\u00e1nto ganas de verdad?</p><p><b>Inventario y ventas en Excel</b>: Anotas lo que compras y lo que vendes; la hoja lleva el stock de 200 productos, marca lo que toca reponer y te muestra la ganancia del mes.</p><a class=\"btn btn--primary\" href=\"../inventario-ventas/\">Ver la plantilla por $31.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cada cuánto debo contar el inventario?", "acceptedAnswer": {"@type": "Answer", "text": "Una vez al mes lo completo, y cada semana los dos o tres productos que más se venden. Así los errores se ven pronto y no se acumulan."}}, {"@type": "Question", "name": "¿Qué hago si el stock del archivo no coincide con lo que hay en físico?", "acceptedAnswer": {"@type": "Answer", "text": "Cuenta de nuevo para descartar un error de conteo. Si la diferencia sigue, anótala como ajuste con la razón (daño, pérdida, error de registro) y corrige el stock. No la borres: te dice dónde se va la plata."}}, {"@type": "Question", "name": "¿Cuántos productos puedo manejar en una hoja de cálculo?", "acceptedAnswer": {"@type": "Answer", "text": "Para un negocio pequeño, de unas decenas a unos cientos de productos va bien. Si ya vendes cientos de ventas al día o tienes varias bodegas, puede convenir un programa especializado."}}, {"@type": "Question", "name": "¿Cómo sé qué productos no se mueven?", "acceptedAnswer": {"@type": "Answer", "text": "Mira cuáles tienen stock y casi ninguna venta en los últimos meses: es plata quieta. Considera una promoción o no volver a comprarlos. Para fijar buenos precios, mira cómo calcular el precio de venta y el margen, el costo por unidad y el punto de equilibrio."}}]}</script>
 </body>
 </html>

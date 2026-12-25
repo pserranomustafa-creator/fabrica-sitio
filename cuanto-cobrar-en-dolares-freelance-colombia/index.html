@@ -119,10 +119,6 @@
 <p>El que realmente te paguen al convertir: puede ser la TRM o la tasa de tu banco o plataforma, que suele ser un poco menor. Usa la tasa real que recibes.</p>
 <p><small>Información general con cuentas de ejemplo. Los valores del dólar y las comisiones son ejemplos inventados para explicar la cuenta; revisa los tuyos.</small></p>
 <!-- guia:fin -->
-<!-- guia:scripts -->
-
-<!-- guia:scripts-fin -->
-<!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
           <p class="sello">¿Te deben plata y ya perdiste la cuenta de quién y cuánto?</p>
@@ -224,11 +220,6 @@
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
-<script>
-const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const u=n=>'USD '+new Intl.NumberFormat('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);const f=document.getElementById('calc'),v=document.getElementById('vista');
-f.addEventListener('submit',e=>{e.preventDefault();const p=+f.p.value,t=+f.t.value,c=+f.c.value/100;if(!(t>0)||c>=1)return;const neto=p/t,bruto=neto/(1-c);
-v.innerHTML=`<p class="t-label muted">Para recibir ${$(p)} con el dólar a ${$(t)} y comisión del ${f.c.value} %</p><p class="t-stat">Cobra ${u(bruto)}</p><p>Dólares netos que necesitas: ${u(neto)}. La comisión se llevaría ${u(bruto-neto)}. Si el dólar baja, recibirás menos pesos: deja un pequeño colchón.</p>`;v.style.display='block';});
-</script>
 <!-- guia:scripts-fin -->
 <script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo paso una tarifa de dólares a pesos?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica los dólares por el valor del dólar del día. Por ejemplo, USD 500 a $4.000 son $2.000.000. Luego resta las comisiones que te descuenten."}}, {"@type": "Question", "name": "¿Cuántos dólares debo cobrar para recibir $3.000.000?", "acceptedAnswer": {"@type": "Answer", "text": "Con el dólar a $4.000 y una comisión del 5 %, debes cobrar cerca de USD 789,47. Con otra tasa o comisión, usa la calculadora. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Por qué se divide entre 0,95 y no se suma 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la comisión se calcula sobre el total cobrado. Si solo sumaras el 5 % a lo que quieres recibir, te quedarías un poco corto."}}, {"@type": "Question", "name": "¿Qué dólar uso para la cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "El que realmente te paguen al convertir: puede ser la TRM o la tasa de tu banco o plataforma, que suele ser un poco menor. Usa la tasa real que recibes."}}]}</script>
