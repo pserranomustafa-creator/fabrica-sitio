@@ -103,6 +103,21 @@
 </table>
 <p><b>Por proyecto:</b> haces el mismo cálculo, pero le presentas al cliente solo el total. Así no discute hora por hora.</p>
 <p><b>Tu valor por hora:</b> divide lo que necesitas ganar al mes (gastos + ahorro + impuestos + seguridad social) entre las horas que realmente puedes cobrar, que casi nunca son más de 80 a 100 al mes si trabajas solo, porque también gastas tiempo buscando clientes y haciendo cuentas.</p>
+<h3>Calculadora: ¿cuánto cotizar por horas?</h3>
+<form id="calc">
+<label>Horas de trabajo estimadas<input name="h" type="number" min="0" step="any" inputmode="decimal" value="14" required></label>
+<label>Tu valor por hora ($)<input name="t" type="number" min="0" step="any" inputmode="decimal" value="40000" required></label>
+<label>Colchón para cambios e imprevistos (%)<input name="c" type="number" min="0" max="100" step="any" inputmode="decimal" value="15" required></label>
+<label>Anticipo que pides al empezar (%)<input name="a" type="number" min="0" max="100" step="any" inputmode="decimal" value="50" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los números iniciales son el ejemplo de la tabla: cámbialos por los tuyos.</small></p>
+<script>
+(function(){const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(x);
+f.addEventListener('submit',function(e){e.preventDefault();const h=+f.h.value,t=+f.t.value,c=+f.c.value,a=+f.a.value;if(h<0||t<0||c<0||a<0||a>100)return;const b=h*t,col=b*c/100,tot=b+col,ant=tot*a/100;
+v.innerHTML='<p class="t-label muted">'+h+' horas × '+n(t)+' = '+n(b)+' + colchón de '+c+' % ('+n(col)+')</p><p class="t-stat">Total a cotizar: '+n(tot)+'</p><p>Anticipo al empezar: '+n(ant)+'. Saldo al entregar: '+n(tot-ant)+'.</p>';v.style.display='block';});})();
+</script>
 <h2>Ejemplo de cotización completa</h2>
 <p>Datos inventados, solo para que veas el orden: una cotización numerada 001-2027 para el diseño de una página, válida por 15 días.</p>
 <table>
@@ -235,6 +250,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cotizar es lo mismo que cobrar?", "acceptedAnswer": {"@type": "Answer", "text": "No. La cotización es la oferta antes de trabajar; la cuenta de cobro se envía cuando el trabajo está hecho o cuando toca un pago acordado."}}, {"@type": "Question", "name": "¿Cuánto debe durar una cotización?", "acceptedAnswer": {"@type": "Answer", "text": "Lo común es entre 15 y 30 días. Pasado ese tiempo, tus costos o tu agenda pueden haber cambiado, y tienes derecho a revisar el precio."}}, {"@type": "Question", "name": "¿Qué hago si el cliente pide más cambios de los acordados?", "acceptedAnswer": {"@type": "Answer", "text": "Por eso se escribe cuántas rondas incluye el precio. Los cambios extra se cotizan aparte, con el mismo valor por hora de la cotización."}}, {"@type": "Question", "name": "¿Debo cobrar un anticipo?", "acceptedAnswer": {"@type": "Answer", "text": "Es una práctica muy usada: 30% a 50% al empezar. Reduce el riesgo de que te dejen un trabajo sin pagar. Si quieres dejarlo firmado, mira el contrato de prestación de servicios."}}]}</script>
 </body>
 </html>
