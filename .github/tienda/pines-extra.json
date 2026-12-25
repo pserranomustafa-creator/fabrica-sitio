@@ -2122,5 +2122,29 @@
    "Cuentas de ejemplo"
   ],
   "descripcion": "Si cobras en dólares, esta guía te dice cómo calcular tu tarifa para no quedarte corto en pesos."
+ },
+ {
+  "id": "fondo-free-1",
+  "pagina": "fondo-de-emergencia-freelancer-ingresos-variables-colombia",
+  "titulo": "Fondo de emergencia para freelancers con ingresos variables",
+  "puntos": [
+   "Gastos fijos × meses de colchón",
+   "Ejemplo: $2,5 millones × 6 = $15 millones",
+   "Aparta un porcentaje de cada pago",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Calcula cuánto fondo de emergencia necesitas si eres freelancer y en cuántos meses lo reúnes."
+ },
+ {
+  "id": "fondo-free-2",
+  "pagina": "fondo-de-emergencia-freelancer-ingresos-variables-colombia",
+  "titulo": "Cuántos meses de colchón necesita un freelancer",
+  "puntos": [
+   "De 3 a 12 meses según tus ingresos",
+   "Tabla con gastos de $1,5 a $3,5 millones",
+   "Usa los meses buenos para ahorrar",
+   "Cuentas de ejemplo"
+  ],
+  "descripcion": "Guía para freelancers: cuántos meses de gastos guardar y cómo reunirlos cuando los ingresos cambian."
  }
 ]
