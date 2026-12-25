@@ -107,6 +107,22 @@
 <tr><td>Forma de pago</td><td>Transferencia a cuenta de ahorros (banco y número) · pago a 15 días</td></tr>
 <tr><td>Firma</td><td>Firma y cédula de quien cobra</td></tr>
 </tbody></table>
+<h3>Calculadora: valor y fecha límite de tu cuenta de cobro</h3>
+<form id="calc">
+<label>Cantidad (piezas, horas o servicios)<input name="c" type="number" min="0" step="any" inputmode="decimal" value="3" required></label>
+<label>Valor de cada uno ($)<input name="v" type="number" min="0" step="any" inputmode="decimal" value="200000" required></label>
+<label>Fecha de la cuenta<input name="f" type="date" value="2027-01-15" required></label>
+<label>Días de plazo para pagar<input name="d" type="number" min="0" step="1" inputmode="numeric" value="15" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los números iniciales son los del ejemplo de arriba (3 piezas × $200.000, cuenta del 15 de enero y pago a 15 días). Sirve para cuentas de cobro sencillas; no calcula impuestos ni retenciones.</small></p>
+<script>
+(function(){const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(x);
+f.addEventListener('submit',function(e){e.preventDefault();const c=+f.c.value,u=+f.v.value,d=Math.round(+f.d.value);if(c<0||u<0||d<0||!f.f.value)return;const t=Math.round(c*u);const p=f.f.value.split('-').map(Number);const l=new Date(Date.UTC(p[0],p[1]-1,p[2]+d));const txt=new Intl.DateTimeFormat('es-CO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(l);
+v.innerHTML='<p class="t-label muted">Valor a cobrar</p><p class="t-stat">'+n(t)+'</p><p>'+c+' × '+n(u)+' = '+n(t)+'. Fecha límite de pago: <b>'+txt+'</b>.</p><p>Ponlos en tu cuenta de cobro en los campos "Valor" y "Forma de pago".</p>';});
+})();
+</script>
 <p>Si quieres ahorrarte armarla desde cero, usa la <a href="../plantilla-cuenta-de-cobro-excel-gratis/">plantilla gratis de cuenta de cobro en Excel</a>: suma sola los renglones y calcula el total.</p>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Puedo cobrar solo con cuenta de cobro?</h3><p>Depende de si estás obligado a facturar. Muchos contratistas e independientes que no lo están cobran así. Si estás obligado, la cuenta de cobro no reemplaza la factura.</p>
@@ -220,6 +236,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo cobrar solo con cuenta de cobro?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de si estás obligado a facturar. Muchos contratistas e independientes que no lo están cobran así. Si estás obligado, la cuenta de cobro no reemplaza la factura."}}, {"@type": "Question", "name": "¿Qué pasa si mi cliente me pide factura?", "acceptedAnswer": {"@type": "Answer", "text": "Pregúntale a un contador si te corresponde. Si estás obligado, tendrás que facturar. Si no lo estás, puedes explicarle por qué entregas cuenta de cobro."}}, {"@type": "Question", "name": "¿Una cuenta de cobro necesita firma?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos clientes la piden firmada o con tu cédula y datos de pago. Es buena costumbre ponerlos, porque el cliente la usa para justificar el pago."}}, {"@type": "Question", "name": "¿Cómo la numero?", "acceptedAnswer": {"@type": "Answer", "text": "Con consecutivo simple: 001, 002, 003… Así sabes cuáles has enviado y cuáles te han pagado."}}]}</script>
 </body>
 </html>
