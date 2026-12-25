@@ -109,6 +109,21 @@
 </tbody>
 </table>
 <p>Escribe el reparto en la cotización y en el contrato, para que el cliente lo vea antes de empezar. Para llevar la cuenta de cada pago puedes usar la <a href="../plantilla-cuenta-de-cobro-excel-gratis/">plantilla gratis de cuenta de cobro en Excel</a>.</p>
+<h2>Calculadora: reparte el cobro de tu trabajo</h2>
+<form id="calc">
+<label>Valor total del trabajo (en pesos)<input name="t" type="number" min="1" inputmode="numeric" value="1200000" required></label>
+<label>Cómo lo repartes<select name="r"><option value="50,50">Corto: 50 % al empezar y 50 % al entregar</option><option value="30,40,30">Mediano: 30 % al empezar, 40 % en la entrega parcial y 30 % al final</option><option value="34,33,33">Largo: tres pagos casi iguales</option></select></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los porcentajes son un ejemplo: pon en la cotización el reparto que acuerdes con tu cliente.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const T=+f.t.value;if(!(T>0)){v.innerHTML='<p>Revisa el valor: debe ser mayor que 0.</p>';v.style.display='block';return;}
+const p=f.r.value.split(',').map(Number),n=['Al empezar','En la entrega parcial','Al final'];const nom=p.length==2?['Al empezar','Al entregar']:p.length==3&&f.r.value=='34,33,33'?['Pago 1','Pago 2','Pago 3']:n;
+let ac=0;const val=p.map((x,i)=>{const m=i==p.length-1?T-ac:Math.round(T*x/100);ac+=m;return m;});
+v.innerHTML='<p class="t-label muted">Tus pagos</p><p class="t-stat">'+val.map($).join(' + ')+'</p><ul>'+val.map((m,i)=>'<li>'+nom[i]+': '+$(m)+' ('+p[i]+' %)</li>').join('')+'</ul><p>Total: '+$(T)+'. Anota la fecha límite de cada pago en tu cuenta de cobro.</p>';v.style.display='block';});
+</script>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Cuánto anticipo es normal pedir?</h3><p>Muchos independientes piden entre 30 % y 50 %. En trabajos cortos o con clientes nuevos, el 50 % da más tranquilidad.</p>
 <h3>¿Qué hago si el cliente no responde?</h3><p>Primero un mensaje amable con el número de la cuenta de cobro y la fecha límite. Si sigue sin responder, un segundo mensaje con el valor y los datos de pago. Guarda todo por escrito. Para el texto listo, mira el <a href="../como-hacer-un-recordatorio-de-pago-cliente-colombia/">recordatorio de pago</a>.</p>
