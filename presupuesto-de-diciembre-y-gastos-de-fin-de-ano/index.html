@@ -97,6 +97,23 @@
 <tr><td>Ahorro / fondo de emergencia</td><td>$150.000</td></tr>
 </table>
 <p>Son cifras de ejemplo: cámbialas por las tuyas. Lo importante es que la suma de los topes no pase de lo que tienes.</p>
+<h2>Calculadora: topes de tu presupuesto de diciembre</h2>
+<p>Escribe tu plata de diciembre y tus gastos fijos. La calculadora aparta enero y reparte lo que sobra con el mismo orden de la tabla de arriba.</p>
+<form id="calc">
+<label>Plata disponible en diciembre (ingreso + prima, en pesos)<input name="i" type="number" min="1" inputmode="numeric" value="3500000" required></label>
+<label>Gastos fijos de diciembre (arriendo, servicios, mercado, deudas)<input name="f" type="number" min="0" inputmode="numeric" value="1800000" required></label>
+<label>Reserva para enero (% de tu plata)<input name="e" type="number" min="0" max="100" step="1" inputmode="numeric" value="20" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. El reparto de lo que sobra (regalos 35 %, reuniones 35 %, paseo 30 %) es una sugerencia: cámbialo a tu gusto.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const I=+f.i.value,F=+f.f.value,E=+f.e.value/100;if(!(I>0)||!(F>=0)||!(E>=0&&E<=1)){v.innerHTML='<p>Revisa los datos: tu plata debe ser mayor que 0 y la reserva entre 0 y 100.</p>';v.style.display='block';return;}
+const R=I*E,S=I-F-R;
+if(S<0){v.innerHTML=`<p class="t-label muted">Te falta</p><p class="t-stat">${$(-S)}</p><p>Con tus gastos fijos ${$(F)} y la reserva de enero ${$(R)}, no alcanza para regalos ni paseos. Baja la reserva, recorta gastos fijos o busca más ingreso antes de gastar en fiestas.</p>`;v.style.display='block';return;}
+v.innerHTML=`<p class="t-label muted">Te queda para fin de año</p><p class="t-stat">${$(S)}</p><p>Reserva para enero: ${$(R)}. Sugerencia de reparto: regalos ${$(S*0.35)}, cena y reuniones ${$(S*0.35)}, paseo o viaje ${$(S*0.30)}.</p><p><small>Ejemplo de la tabla: $3.500.000, fijos $1.800.000 y 20 % de reserva dejan $1.000.000 para repartir.</small></p>`;v.style.display='block';});
+</script>
 <h2>Paso 4: Haz la lista de regalos con valor máximo</h2>
 <p>Escribe a quién le vas a regalar y cuánto máximo. Si la lista suma más que tu tope, recorta personas o baja el valor (un detalle hecho por ti, un regalo grupal, un "amigo secreto"). Compra con plata de la cuenta, no con cuotas.</p>
 <h2>Paso 5: Anota cada gasto el mismo día</h2>
@@ -221,6 +238,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto puedo gastar en regalos de diciembre?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que quepa en tu tope, después de apartar lo fijo y lo de enero. Con el ejemplo de la tabla (ingreso y prima de $3.500.000), el tope de regalos es $300.000: si tienes 10 personas en la lista, son $30.000 por persona. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Cuánto debería reservar para enero?", "acceptedAnswer": {"@type": "Answer", "text": "Suma lo que vas a pagar en enero (arriendo, útiles, matrículas, cuotas) y réstale lo que ya sabes que vas a recibir. En el ejemplo, la reserva es $700.000 de los $3.500.000, es decir, una quinta parte. Cámbialo por tus cifras."}}, {"@type": "Question", "name": "¿Cómo sé si la suma de mis topes está bien?", "acceptedAnswer": {"@type": "Answer", "text": "Súmalos: $1.800.000 + $700.000 + $300.000 + $300.000 + $250.000 + $150.000 = $3.500.000, justo lo que hay disponible. Si tu suma da más que tu plata, hay que bajar algún tope."}}, {"@type": "Question", "name": "¿Y si mi prima llega tarde o es menor de lo que pensaba?", "acceptedAnswer": {"@type": "Answer", "text": "No gastes la prima antes de tenerla. Haz el presupuesto solo con tu ingreso seguro, y cuando llegue la prima, reparte lo que sobre: primero enero, luego deudas y al final los gustos."}}, {"@type": "Question", "name": "¿Es mala idea comprar los regalos a cuotas?", "acceptedAnswer": {"@type": "Answer", "text": "Cada cuota es un pago más en enero. Un regalo de $120.000 a 6 cuotas son $20.000 más cada mes durante medio año (si no tiene interés). Si puedes, paga con la plata de tu tope."}}]}</script>
 </body>
 </html>
