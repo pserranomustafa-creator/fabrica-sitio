@@ -97,6 +97,21 @@
 <tr><td>$2.000.000</td><td>$80.000</td><td>$80.000</td><td>$1.840.000</td></tr>
 <tr><td>$3.000.000</td><td>$120.000</td><td>$120.000</td><td>$2.760.000</td></tr>
 </table>
+<h2>Calculadora: tu salario neto</h2>
+<form id="calc">
+<label>Salario bruto del mes (en pesos)<input name="s" type="number" min="1" inputmode="numeric" value="2500000" required></label>
+<label>Salario mínimo (en pesos)<input name="m" type="number" min="1" inputmode="numeric" value="1927746" required></label>
+<label>Auxilio de transporte del mes, si te corresponde (en pesos; 0 si no)<input name="a" type="number" min="0" inputmode="numeric" value="0" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p class="aviso"><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Solo cuenta salud, pensión y el fondo de solidaridad; no incluye retención en la fuente ni otros descuentos que tú hayas autorizado.</small></p>
+<script>
+const $=n=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(Math.round(n));const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const S=+f.s.value,M=+f.m.value,A=+f.a.value;if(!(S>0)||!(M>0)||!(A>=0)){v.innerHTML='<p>Revisa los datos: el salario y el mínimo deben ser mayores que 0.</p>';v.style.display='block';return;}
+const sa=S*0.04,pe=S*0.04,fo=S>=4*M?S*0.01:0,neto=S-sa-pe-fo,rec=neto+A;
+v.innerHTML=`<p class="t-label muted">Salario neto (lo que te llega)</p><p class="t-stat">${$(rec)}</p><p>Salud: ${$(sa)} · Pensión: ${$(pe)}${fo?' · Fondo de solidaridad: '+$(fo):''}</p><p>Descuentos en total: ${$(sa+pe+fo)}. Salario después de descuentos: ${$(neto)}${A?' + auxilio de transporte '+$(A):''}.</p><p><small>Con un salario de 4 salarios mínimos o más se suma el 1 % del fondo de solidaridad (arriba de 16 mínimos el porcentaje puede ser mayor: confírmalo con tu empresa). Cifras de ejemplo.</small></p>`;v.style.display='block';});
+</script>
 <h2>El auxilio de transporte</h2>
 <p>Si ganas hasta 2 salarios mínimos, tu empleador te paga además un auxilio de transporte. Ese auxilio se suma a lo que recibes, pero no cuenta como base para los descuentos de salud y pensión. El valor cambia cada año: búscalo en el decreto del año.</p>
 <p>Ejemplo: con un sueldo de $1.500.000, descuentas $120.000 y a eso le sumas el auxilio del año.</p>
@@ -226,6 +241,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfLlega fin de mes y no sabes en qu\u00e9 se fue la plata?</p><p><b>Presupuesto mensual en Excel</b>: Escribes lo que planeas gastar y lo que gastas de verdad; la hoja te dice cu\u00e1nto sobra o falta en cada categor\u00eda, cu\u00e1nto pagas de inter\u00e9s y cu\u00e1ndo llegas a tu meta.</p><a class=\"btn btn--primary\" href=\"../presupuesto-mensual/\">Ver la plantilla por $27.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo saco el salario bruto si solo conozco el neto?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el neto entre 0,92. Ejemplo (cifras de ejemplo): si te llegan $1.840.000, tu salario bruto es $1.840.000 ÷ 0,92 = $2.000.000. Sirve cuando solo hay descuentos de salud y pensión."}}, {"@type": "Question", "name": "¿Cuánto me llega si mi sueldo es de $2.500.000?", "acceptedAnswer": {"@type": "Answer", "text": "Salud: $100.000 (4 %). Pensión: $100.000 (4 %). Neto: $2.500.000 − $200.000 = $2.300.000, que es lo mismo que $2.500.000 × 0,92. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Y si me pagan por quincena?", "acceptedAnswer": {"@type": "Answer", "text": "Los descuentos también se reparten. Con un sueldo de $2.000.000, cada quincena es de $1.000.000 y te descuentan $40.000 de salud y $40.000 de pensión: recibes $920.000 por quincena. Cifras de ejemplo."}}, {"@type": "Question", "name": "¿Cómo cambia la cuenta con el fondo de solidaridad pensional?", "acceptedAnswer": {"@type": "Answer", "text": "Si ganas 4 salarios mínimos o más, se suma un 1 % adicional. Ejemplo con un sueldo de $10.000.000: salud $400.000, pensión $400.000 y fondo $100.000. Neto: $9.100.000 (sin contar la retención en la fuente, que depende de cada caso). Cifras de ejemplo."}}, {"@type": "Question", "name": "¿El auxilio de transporte entra en la cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "No para los descuentos: salud y pensión se calculan sobre el salario, sin el auxilio. El auxilio se suma después a lo que recibes."}}, {"@type": "Question", "name": "¿Por qué el valor de mi desprendible no coincide con la cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "Puede haber otros descuentos que tú autorizaste (libranza, préstamo con la empresa, fondo de empleados) o ingresos que cambian la base, como horas extra o comisiones. Mira la guía de horas extra y pregunta a tu empresa por cada renglón del desprendible."}}]}</script>
 </body>
 </html>
