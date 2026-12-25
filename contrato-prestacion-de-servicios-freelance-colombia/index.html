@@ -106,6 +106,19 @@
 </tbody>
 </table>
 <p>Revisa la suma: $300.000 + $300.000 = $600.000.</p>
+<h3>Calculadora: ¿cómo divido el pago en el contrato?</h3>
+<form id="calc">
+<label>Valor total del trabajo ($)<input name="t" type="number" min="0" step="any" inputmode="decimal" value="600000" required></label>
+<label>Anticipo al empezar (%)<input name="p" type="number" min="0" max="100" step="any" inputmode="decimal" value="50" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los números iniciales son los del ejemplo de arriba ($600.000 con 50 % de anticipo). Es solo una ayuda para escribir la cláusula de pago; no es asesoría legal.</small></p>
+<script>
+(function(){const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(x);
+f.addEventListener('submit',function(e){e.preventDefault();const t=+f.t.value,p=+f.p.value;if(t<0||p<0||p>100)return;const a=Math.round(t*p/100),s=t-a;
+v.innerHTML='<p class="t-label muted">Anticipo al empezar</p><p class="t-stat">'+n(a)+'</p><p>Saldo al entregar: <b>'+n(s)+'</b>. Suma: '+n(a)+' + '+n(s)+' = '+n(t)+'.</p><p>Así podrías escribirlo: "El valor total es de '+n(t)+'. Se paga '+p+' % ('+n(a)+') al empezar y '+(100-p)+' % ('+n(s)+') al entregar."</p>';v.style.display='block';});})();
+</script>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Un contrato por escrito es obligatorio?</h3>
 <p>Un acuerdo verbal puede valer, pero es muy difícil de probar si hay un desacuerdo. Por escrito, aunque sea corto y firmado por ambos (o aceptado por correo), todo queda más claro.</p>
@@ -224,6 +237,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Un contrato por escrito es obligatorio?", "acceptedAnswer": {"@type": "Answer", "text": "Un acuerdo verbal puede valer, pero es muy difícil de probar si hay un desacuerdo. Por escrito, aunque sea corto y firmado por ambos (o aceptado por correo), todo queda más claro."}}, {"@type": "Question", "name": "¿Cuánto debe medir un contrato de un freelancer?", "acceptedAnswer": {"@type": "Answer", "text": "Para un trabajo pequeño, una o dos páginas bastan si incluyen las cláusulas de arriba. Lo importante es que se entienda, no que sea largo."}}, {"@type": "Question", "name": "¿Qué hago si el cliente pide más de lo acordado?", "acceptedAnswer": {"@type": "Answer", "text": "Remítete a la cláusula de cambios y manda una cotización por lo adicional antes de empezar."}}, {"@type": "Question", "name": "¿Y si el cliente no paga?", "acceptedAnswer": {"@type": "Answer", "text": "Empieza con un recordatorio de pago amable y guarda el contrato y la cuenta de cobro como respaldo. Para algo grande, consulta a un abogado."}}]}</script>
 </body>
 </html>
