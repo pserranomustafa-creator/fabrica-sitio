@@ -816,7 +816,7 @@
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-diferencia-margen-y-recargo-markup-como-calcular-precio-b.png" medium="image" type="image/png"/>
   </item>
   <item>
-    <title>Flujo de caja para un negocio pequeño: cómo hacerlo paso a paso: flujo de caja no es lo mismo que ga</title>
+    <title>Flujo de caja para un negocio pequeño: cómo hacerlo paso a paso: calculadora: ¿cuánta plata te queda</title>
     <link>https://pserranomustafa-creator.github.io/fabrica-sitio/flujo-de-caja-negocio-pequeno/</link>
     <guid isPermaLink="false">guia-flujo-de-caja-negocio-pequeno-b.png</guid>
     <pubDate>Sat, 12 Dec 2026 13:30:00 +0000</pubDate>
@@ -852,7 +852,7 @@
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-presupuesto-de-diciembre-y-gastos-de-fin-de-ano-b.png" medium="image" type="image/png"/>
   </item>
   <item>
-    <title>Regla 50/30/20 en Colombia: cómo repartir tu sueldo: ejemplos en pesos, cómo aplicarla paso a paso, </title>
+    <title>Regla 50/30/20 en Colombia: cómo repartir tu sueldo: calculadora: reparte tu sueldo, ejemplos en pes</title>
     <link>https://pserranomustafa-creator.github.io/fabrica-sitio/regla-50-30-20-colombia/</link>
     <guid isPermaLink="false">guia-regla-50-30-20-colombia-b.png</guid>
     <pubDate>Sat, 12 Dec 2026 13:34:00 +0000</pubDate>
@@ -2866,6 +2866,42 @@
     <description>Antes de pedir un crédito de vivienda, mira cuánto debes ahorrar al mes para tu cuota inicial.</description>
     <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cuotainicial-2.png" type="image/png" length="76396"/>
     <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-cuotainicial-2.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Cuánto cobrar en dólares como freelancer en Colombia</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/cuanto-cobrar-en-dolares-freelance-colombia/</link>
+    <guid isPermaLink="false">guia-cuanto-cobrar-en-dolares-freelance-colombia.png</guid>
+    <pubDate>Fri, 25 Dec 2026 17:18:00 +0000</pubDate>
+    <description>Si cobras a clientes del exterior en dólares, calcula cuánto cobrar para recibir en pesos lo que necesitas, descontando la comisión de la plataforma. Calculadora y ejemplos.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-cuanto-cobrar-en-dolares-freelance-colombia.png" type="image/png" length="79018"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-cuanto-cobrar-en-dolares-freelance-colombia.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Cuánto cobrar en dólares como freelancer en Colombia: calculadora: de pesos a dólares, la cuenta pas</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/cuanto-cobrar-en-dolares-freelance-colombia/</link>
+    <guid isPermaLink="false">guia-cuanto-cobrar-en-dolares-freelance-colombia-b.png</guid>
+    <pubDate>Fri, 25 Dec 2026 17:19:00 +0000</pubDate>
+    <description>Si cobras a clientes del exterior en dólares, calcula cuánto cobrar para recibir en pesos lo que necesitas, descontando la comisión de la plataforma. Calculadora y ejemplos.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-cuanto-cobrar-en-dolares-freelance-colombia-b.png" type="image/png" length="70832"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/guia-cuanto-cobrar-en-dolares-freelance-colombia-b.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>Cuánto cobrar en dólares como freelancer en Colombia</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/cuanto-cobrar-en-dolares-freelance-colombia/</link>
+    <guid isPermaLink="false">extra-dolares-1.png</guid>
+    <pubDate>Fri, 25 Dec 2026 17:20:00 +0000</pubDate>
+    <description>Calcula cuántos dólares cobrar a clientes del exterior para recibir en pesos lo que necesitas.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-dolares-1.png" type="image/png" length="80327"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-dolares-1.png" medium="image" type="image/png"/>
+  </item>
+  <item>
+    <title>De dólares a pesos: cuánto cobrar a clientes del exterior</title>
+    <link>https://pserranomustafa-creator.github.io/fabrica-sitio/cuanto-cobrar-en-dolares-freelance-colombia/</link>
+    <guid isPermaLink="false">extra-dolares-2.png</guid>
+    <pubDate>Fri, 25 Dec 2026 17:21:00 +0000</pubDate>
+    <description>Si cobras en dólares, esta guía te dice cómo calcular tu tarifa para no quedarte corto en pesos.</description>
+    <enclosure url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-dolares-2.png" type="image/png" length="74264"/>
+    <media:content url="https://pserranomustafa-creator.github.io/fabrica-sitio/pines/extra-dolares-2.png" medium="image" type="image/png"/>
   </item>
 </channel>
 </rss>

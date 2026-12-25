@@ -2098,5 +2098,29 @@
    "Cuentas de ejemplo"
   ],
   "descripcion": "Antes de pedir un crédito de vivienda, mira cuánto debes ahorrar al mes para tu cuota inicial."
+ },
+ {
+  "id": "dolares-1",
+  "pagina": "cuanto-cobrar-en-dolares-freelance-colombia",
+  "titulo": "Cuánto cobrar en dólares como freelancer en Colombia",
+  "puntos": [
+   "Pesos que quieres ÷ valor del dólar",
+   "Descuenta la comisión de la plataforma",
+   "Ejemplo: $3 millones → USD 789",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Calcula cuántos dólares cobrar a clientes del exterior para recibir en pesos lo que necesitas."
+ },
+ {
+  "id": "dolares-2",
+  "pagina": "cuanto-cobrar-en-dolares-freelance-colombia",
+  "titulo": "De dólares a pesos: cuánto cobrar a clientes del exterior",
+  "puntos": [
+   "Tabla de $1 a $5 millones",
+   "La comisión se divide, no se suma",
+   "El dólar cambia cada día",
+   "Cuentas de ejemplo"
+  ],
+  "descripcion": "Si cobras en dólares, esta guía te dice cómo calcular tu tarifa para no quedarte corto en pesos."
  }
 ]
