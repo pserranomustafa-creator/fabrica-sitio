@@ -106,6 +106,20 @@
 <tr><td>Firma</td><td>Nombre completo, C.C. 1.000.000.000, celular</td></tr>
 </tbody></table>
 <p>Fíjate en el concepto: dice qué se hizo y en qué fechas. Eso evita preguntas y demoras.</p>
+<h3>Calculadora: ¿cuánto pongo en el valor de la cuenta?</h3>
+<form id="calc">
+<label>Cantidad de piezas, horas o entregas<input name="c" type="number" min="0" step="any" inputmode="decimal" value="4" required></label>
+<label>Valor de cada una ($)<input name="u" type="number" min="0" step="any" inputmode="decimal" value="200000" required></label>
+<label>Anticipo que ya te pagaron ($), 0 si no hubo<input name="a" type="number" min="0" step="any" inputmode="decimal" value="0" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Los números iniciales son los del ejemplo de la tabla (4 piezas de $200.000 = $800.000). Esto no calcula impuestos ni retenciones: eso depende de tu caso y de tu cliente.</small></p>
+<script>
+(function(){const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(x);
+f.addEventListener('submit',function(e){e.preventDefault();const c=+f.c.value,u=+f.u.value,a=+f.a.value;if(c<0||u<0||a<0)return;const t=c*u,s=t-a;
+v.innerHTML='<p class="t-label muted">Trabajo total</p><p class="t-stat">'+n(t)+'</p>'+(a>0?(s>=0?'<p>Ya te pagaron '+n(a)+' de anticipo: en la cuenta de cobro pon <b>'+n(s)+'</b> como saldo y escribe en el concepto que el trabajo total fue de '+n(t)+'.</p>':'<p>El anticipo ('+n(a)+') es mayor que el trabajo total ('+n(t)+'). Revisa los números antes de cobrar.</p>'):'<p>Sin anticipo, el valor de la cuenta de cobro es <b>'+n(t)+'</b>.</p>');v.style.display='block';});})();
+</script>
 <h2>Errores comunes</h2>
 <ul><li>Concepto vago ("servicios"): describe el trabajo y las fechas.</li>
 <li>Olvidar la fecha o la cédula.</li>
@@ -227,6 +241,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Una cuenta de cobro tiene un formato obligatorio?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un formato único. Lo importante es que lleve los datos de la lista de arriba, de forma clara."}}, {"@type": "Question", "name": "¿Hay que escribir el valor en letras?", "acceptedAnswer": {"@type": "Answer", "text": "No siempre, pero es buena costumbre: evita confusiones si un número se lee mal."}}, {"@type": "Question", "name": "¿Cuánto tiempo tiene el cliente para pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que acuerden entre los dos. Ponlo por escrito en la cuenta, por ejemplo \"pago a 15 días\", para no discutirlo después."}}, {"@type": "Question", "name": "¿La puedo enviar por WhatsApp o correo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, muchos clientes la reciben en PDF por correo o WhatsApp. Guarda siempre una copia y la fecha en que la enviaste."}}, {"@type": "Question", "name": "¿Reemplaza a la factura?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si no estás obligado a facturar. Eso depende de tu situación con la DIAN; lo mejor es preguntarle a un contador. Más en cuenta de cobro o factura."}}]}</script>
 </body>
 </html>
