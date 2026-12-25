@@ -115,6 +115,23 @@
 </tbody>
 </table>
 <p>Fíjate en que cada mensaje repite número, valor y fecha, y que nunca pasan más de una semana sin que escribas.</p>
+<h3>Calculadora: ¿cuándo escribir y cuánto interés pactado?</h3>
+<form id="calc">
+<label>Fecha de vencimiento de la cuenta de cobro<input name="d" type="date" value="2027-03-16" required></label>
+<label>Valor de la cuenta de cobro ($)<input name="v" type="number" min="0" step="any" inputmode="decimal" value="450000" required></label>
+<label>Interés mensual pactado en el contrato (%), 0 si no hay<input name="i" type="number" min="0" max="10" step="any" inputmode="decimal" value="0" required></label>
+<button type="submit">Calcular</button>
+</form>
+<div id="vista" aria-live="polite"></div>
+<p><small>La cuenta se hace en tu navegador: no enviamos ni guardamos tus datos. Solo cobra intereses si quedaron escritos en el contrato o en la cotización aceptada. Los números iniciales son el ejemplo de la tabla.</small></p>
+<script>
+(function(){const f=document.getElementById('calc'),v=document.getElementById('vista');const n=x=>'$'+new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(x);
+const m=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fe(b,k){const d=new Date(b.getTime()+k*864e5);return d.getUTCDate()+' de '+m[d.getUTCMonth()]+' de '+d.getUTCFullYear();}
+f.addEventListener('submit',function(e){e.preventDefault();const p=f.d.value.split('-');if(p.length<3)return;const b=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])),val=+f.v.value,i=+f.i.value;if(val<0||i<0)return;
+const i15=val*i/100*(15/30);
+v.innerHTML='<p class="t-label muted">Calendario de mensajes</p><ul><li><b>'+fe(b,-2)+':</b> aviso previo (mensaje 1)</li><li><b>'+fe(b,1)+':</b> recordatorio con los datos (mensaje 2)</li><li><b>'+fe(b,7)+':</b> mensaje firme con nueva fecha límite (mensaje 3)</li><li><b>'+fe(b,15)+':</b> llamada y revisión del contrato</li></ul>'+(i>0?'<p class="t-stat">Interés a los 15 días: '+n(i15)+'</p><p>Con '+i+' % mensual sobre '+n(val)+', 15 días de atraso suman '+n(i15)+' y el total sería '+n(val+i15)+'. Confirma que el contrato lo permita y que no pase el máximo legal.</p>':'<p>Sin interés pactado: el valor a cobrar sigue siendo '+n(val)+'.</p>');v.style.display='block';});})();
+</script>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Puedo cobrar intereses por pagar tarde?</h3>
 <p>Solo si quedó escrito en el contrato o en la cotización aceptada. Por eso conviene dejarlo dicho desde el inicio. Si tienes dudas sobre tu caso, consulta con un abogado o contador.</p>
@@ -231,6 +248,7 @@
 <script type="module" src="../assets/layout/layout.js"></script>
 <!-- guia:scripts -->
 <!-- guia:scripts-fin -->
+<script>(function(){var f=document.getElementById('calc'),v=document.getElementById('vista');if(!f||!v)return;f.addEventListener('submit',function(){setTimeout(function(){if(document.querySelector('.calc-cta'))return;v.insertAdjacentHTML('afterend',"<div class=\"calc-cta\"><p class=\"sello\">\u00bfTe deben plata y ya perdiste la cuenta de qui\u00e9n y cu\u00e1nto?</p><p><b>Kit de cobro para freelancers</b>: Llevas tus cuentas de cobro con su fecha l\u00edmite y d\u00edas de atraso, tus ingresos y gastos con lo que apartas para impuestos, y un cotizador por horas.</p><a class=\"btn btn--primary\" href=\"../kit-freelancers/\">Ver la plantilla por $35.900<svg class=\"m-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"m-arrow__stem\" d=\"M1 6h8\"/><path class=\"m-arrow__head\" d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg></a></div>");},50);});})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo cobrar intereses por pagar tarde?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si quedó escrito en el contrato o en la cotización aceptada. Por eso conviene dejarlo dicho desde el inicio. Si tienes dudas sobre tu caso, consulta con un abogado o contador."}}, {"@type": "Question", "name": "¿Por WhatsApp o por correo?", "acceptedAnswer": {"@type": "Answer", "text": "Por el medio donde acordaron el trabajo. Si el cliente responde por WhatsApp, puedes dejar también un correo corto con el resumen, para que quede todo en un solo lugar."}}, {"@type": "Question", "name": "¿Y si el cliente no responde?", "acceptedAnswer": {"@type": "Answer", "text": "Intenta por otro medio (llamada o su contacto de pagos) y deja constancia de cada intento. Antes de cualquier paso más fuerte, revisa qué dice el contrato."}}, {"@type": "Question", "name": "¿Puedo dejar de trabajar para ese cliente?", "acceptedAnswer": {"@type": "Answer", "text": "Si hay pagos atrasados, es razonable pausar nuevos trabajos hasta que se pongan al día. Dilo de forma amable y por escrito. Para evitarlo, cobra un anticipo, como se explica en cómo cobrar a un cliente."}}]}</script>
 </body>
 </html>
