@@ -2182,5 +2182,29 @@
       "Calculadora gratis"
     ],
     "descripcion": "Calcula en un minuto el aumento máximo del arriendo de vivienda urbana en Colombia con el IPC del año anterior."
+  },
+  {
+    "id": "ahorro-mes-1",
+    "pagina": "cuanto-tendre-si-ahorro-cada-mes-interes-compuesto-colombia",
+    "titulo": "Cuánto tendré si ahorro $300.000 al mes (calculadora)",
+    "puntos": [
+      "Pones cuánto ahorras y por cuántos años",
+      "Ejemplo: $300.000 al mes por 5 años",
+      "Con y sin rendimiento",
+      "Calculadora gratis"
+    ],
+    "descripcion": "Calcula cuánto reúnes si ahorras una cantidad fija cada mes y cuánto aporta el rendimiento."
+  },
+  {
+    "id": "ahorro-mes-2",
+    "pagina": "cuanto-tendre-si-ahorro-cada-mes-interes-compuesto-colombia",
+    "titulo": "Ahorro mensual con interés: tabla de 5 años",
+    "puntos": [
+      "Tabla de $100.000 a $500.000 al mes",
+      "Sin rendimiento, a 6 % y a 10 %",
+      "Lo que pones tú contra lo que gana el dinero",
+      "Cuentas de ejemplo"
+    ],
+    "descripcion": "Mira cuánto suma ahorrar cada mes durante 5 años, con y sin rendimiento, en pesos colombianos."
   }
 ]
