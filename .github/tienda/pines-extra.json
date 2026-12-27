@@ -2230,5 +2230,41 @@
       "Cuentas de ejemplo"
     ],
     "descripcion": "Calcula en un minuto lo que te toca por un año de trabajo: cesantías, intereses y prima."
+  },
+  {
+    "id": "calendario-3",
+    "pagina": "calendario-pagos-laborales-colombia-prima-cesantias-intereses-2027",
+    "titulo": "Cuánto te toca de prima y cesantías: ejemplo con $2.000.000",
+    "puntos": [
+      "Ejemplo con sueldo de $2.000.000",
+      "Fórmula de cada pago",
+      "Qué pasa si te pagan tarde",
+      "Calculadora gratis"
+    ],
+    "descripcion": "Calcula en un minuto lo que te toca por un año de trabajo: cesantías, intereses y prima, con fechas de pago."
+  },
+  {
+    "id": "auxilio-2",
+    "pagina": "auxilio-de-transporte-2027-colombia-quien-lo-recibe-cuanto-es",
+    "titulo": "Auxilio de transporte 2027: quién lo recibe y cuánto es",
+    "puntos": [
+      "Quién tiene derecho",
+      "Hasta cuántos sueldos mínimos",
+      "Cómo entra en prima y cesantías",
+      "Ejemplo en pesos"
+    ],
+    "descripcion": "Guía clara del auxilio de transporte en Colombia: quién lo recibe, cuánto es y cómo cuenta en tus prestaciones."
+  },
+  {
+    "id": "quincena-2",
+    "pagina": "cuanto-es-la-quincena-de-un-sueldo-colombia",
+    "titulo": "Cuánto es la quincena de tu sueldo en Colombia",
+    "puntos": [
+      "Cómo dividir el sueldo en quincenas",
+      "Con y sin auxilio de transporte",
+      "Descuentos de salud y pensión",
+      "Ejemplos en pesos"
+    ],
+    "descripcion": "Calcula cuánto te llega en cada quincena, con ejemplos en pesos colombianos."
   }
 ]
