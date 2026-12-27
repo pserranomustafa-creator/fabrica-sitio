@@ -2206,5 +2206,29 @@
       "Cuentas de ejemplo"
     ],
     "descripcion": "Mira cuánto suma ahorrar cada mes durante 5 años, con y sin rendimiento, en pesos colombianos."
+  },
+  {
+    "id": "calendario-1",
+    "pagina": "calendario-pagos-laborales-colombia-prima-cesantias-intereses-2027",
+    "titulo": "Fechas de prima, cesantías e intereses en Colombia",
+    "puntos": [
+      "Intereses: 31 de enero",
+      "Cesantías: 14 de febrero",
+      "Prima: 30 de junio y 20 de diciembre",
+      "Calculadora gratis"
+    ],
+    "descripcion": "Calendario de pagos laborales en Colombia con calculadora y qué hacer si te pagan tarde."
+  },
+  {
+    "id": "calendario-2",
+    "pagina": "calendario-pagos-laborales-colombia-prima-cesantias-intereses-2027",
+    "titulo": "Cuánto te toca de prima, cesantías e intereses (ejemplo)",
+    "puntos": [
+      "Ejemplo con sueldo de .000.000",
+      "Fórmula de cada pago",
+      "Qué pasa si te pagan tarde",
+      "Cuentas de ejemplo"
+    ],
+    "descripcion": "Calcula en un minuto lo que te toca por un año de trabajo: cesantías, intereses y prima."
   }
 ]
