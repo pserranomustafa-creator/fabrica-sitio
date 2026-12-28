@@ -2278,5 +2278,17 @@
       "Calculadora gratis"
     ],
     "descripcion": "Entiende el salario integral en Colombia: mínimo, qué incluye, qué no y cuánto te llega neto, con ejemplo en pesos."
+  },
+  {
+    "id": "licencia-1",
+    "pagina": "licencia-de-maternidad-y-paternidad-colombia-cuanto-pagan-semanas",
+    "titulo": "Licencia de maternidad en Colombia: 18 semanas y cuánto pagan",
+    "puntos": [
+      "Maternidad: 18 semanas",
+      "Paternidad: 2 semanas",
+      "Cuánto te paga la EPS",
+      "Calculadora gratis"
+    ],
+    "descripcion": "Cuántas semanas dura la licencia de maternidad y de paternidad en Colombia, quién la paga y cuánto te toca, con ejemplo en pesos."
   }
 ]
