@@ -2327,16 +2327,52 @@
   ],
   "descripcion": "Calcula tu liquidación laboral en Colombia y mira una tabla de ejemplo según el sueldo, con cada prestación en pesos."
  },
-  {
-    "id": "domestica-1",
-    "pagina": "cuanto-pagar-a-una-empleada-domestica-2027-colombia-prestaciones",
-    "titulo": "Cuánto pagar a una empleada doméstica en 2027 en Colombia",
-    "puntos": [
-      "Sueldo y auxilio",
-      "Prima, cesantías y vacaciones",
-      "Seguridad social",
-      "Calculadora gratis"
-    ],
-    "descripcion": "Cuánto cuesta en total una empleada doméstica en Colombia: sueldo, prima, cesantías, vacaciones y seguridad social, con ejemplo en pesos."
-  }
+ {
+  "id": "domestica-1",
+  "pagina": "cuanto-pagar-a-una-empleada-domestica-2027-colombia-prestaciones",
+  "titulo": "Cuánto pagar a una empleada doméstica en 2027 en Colombia",
+  "puntos": [
+   "Sueldo y auxilio",
+   "Prima, cesantías y vacaciones",
+   "Seguridad social",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Cuánto cuesta en total una empleada doméstica en Colombia: sueldo, prima, cesantías, vacaciones y seguridad social, con ejemplo en pesos."
+ },
+ {
+  "id": "sueldo-dias-1",
+  "pagina": "como-calcular-sueldo-por-dias-trabajados-colombia",
+  "titulo": "Cómo calcular el sueldo por días trabajados en Colombia",
+  "puntos": [
+   "Valor del día",
+   "Días trabajados en el mes",
+   "Ejemplo en pesos",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Cómo sacar cuánto te pagan si trabajaste solo parte del mes: valor del día, días trabajados y ejemplos en pesos, con calculadora."
+ },
+ {
+  "id": "indemnizacion-2",
+  "pagina": "indemnizacion-despido-sin-justa-causa-colombia-como-calcular",
+  "titulo": "Indemnización por despido sin justa causa en Colombia: cómo calcularla",
+  "puntos": [
+   "Qué te deben pagar",
+   "Cómo se cuenta el tiempo",
+   "Ejemplo en pesos",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Cómo calcular la indemnización por despido sin justa causa en Colombia, paso a paso y con un ejemplo en pesos."
+ },
+ {
+  "id": "hora-trabajo-2",
+  "pagina": "cuanto-vale-la-hora-de-trabajo-2027-colombia-jornada-42-horas",
+  "titulo": "Cuánto vale la hora de trabajo en 2027 en Colombia",
+  "puntos": [
+   "Jornada de 42 horas",
+   "Valor de la hora ordinaria",
+   "Ejemplo en pesos",
+   "Calculadora gratis"
+  ],
+  "descripcion": "Cuánto vale la hora de trabajo en 2027 en Colombia con la jornada de 42 horas, con ejemplo en pesos y calculadora."
+ }
 ]
