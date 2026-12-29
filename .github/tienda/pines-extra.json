@@ -2326,5 +2326,17 @@
    "Calculadora gratis"
   ],
   "descripcion": "Calcula tu liquidación laboral en Colombia y mira una tabla de ejemplo según el sueldo, con cada prestación en pesos."
- }
+ },
+  {
+    "id": "domestica-1",
+    "pagina": "cuanto-pagar-a-una-empleada-domestica-2027-colombia-prestaciones",
+    "titulo": "Cuánto pagar a una empleada doméstica en 2027 en Colombia",
+    "puntos": [
+      "Sueldo y auxilio",
+      "Prima, cesantías y vacaciones",
+      "Seguridad social",
+      "Calculadora gratis"
+    ],
+    "descripcion": "Cuánto cuesta en total una empleada doméstica en Colombia: sueldo, prima, cesantías, vacaciones y seguridad social, con ejemplo en pesos."
+  }
 ]
