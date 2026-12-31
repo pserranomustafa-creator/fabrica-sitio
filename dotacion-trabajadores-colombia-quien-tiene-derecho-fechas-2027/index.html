@@ -129,6 +129,14 @@
 <h3>¿La dotación cuenta como salario?</h3>
 <p>No, no se incluye para calcular prima, cesantías ni vacaciones.</p>
 <p><small>Información general; no es asesoría legal. Las reglas pueden cambiar y cada caso tiene detalles (el sector público y los contratos con pactos propios pueden variar): confirma con el Ministerio del Trabajo o con tu asesor.</small></p>
+<script>
+const f=document.getElementById('calc'),v=document.getElementById('vista');
+f.addEventListener('submit',e=>{e.preventDefault();const S=+f.s.value,M=+f.m.value,T=1927746*2;if(!(S>0)||M<0){v.innerHTML='<p>Revisa los datos: el sueldo debe ser mayor que 0 y los meses no pueden ser negativos.</p>';v.style.display='block';return;}
+const okS=S<=T,okM=M>=3;let t;
+if(okS&&okM)t='<p class="t-stat">Sí, tendrías derecho a la dotación.</p><p>Ganas hasta 2 salarios mínimos y llevas 3 meses o más. Debe entregarse en especie (zapatos y ropa de trabajo) el 30 de abril, el 31 de agosto y el 20 de diciembre.</p>';
+else{t='<p class="t-stat">Por ahora no cumples.</p><ul>'+(okS?'':'<li>Tu sueldo pasa el tope de 2 salarios mínimos ($3.855.492 con la cifra de este sitio).</li>')+(okM?'':'<li>Te faltan '+(3-M)+' mes(es) para llegar a los 3 meses de antigüedad.</li>')+'</ul>';}
+v.innerHTML=t+'<p><small>Estimación general, no es asesoría legal.</small></p>';v.style.display='block';});
+</script>
 <!-- guia:fin -->
         </article>
         <div class="span-4 start-9"><aside class="guia__producto card" aria-label="Plantilla relacionada">
