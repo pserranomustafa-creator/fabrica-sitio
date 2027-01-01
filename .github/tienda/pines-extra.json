@@ -2446,5 +2446,41 @@
    "Qué hacer si no te pagaron"
   ],
   "descripcion": "Qué pasa si el empleador no consigna las cesantías ni paga los intereses a tiempo en Colombia, con fechas y ejemplo."
+ },
+ {
+  "id": "incapacidad-3",
+  "pagina": "incapacidad-medica-cuanto-pagan-eps-empleador-colombia",
+  "titulo": "Incapacidad médica en Colombia: cuánto pagan la EPS y el empleador",
+  "puntos": [
+   "Días que paga el empleador",
+   "Desde qué día paga la EPS",
+   "Porcentaje del pago",
+   "Ejemplo en pesos"
+  ],
+  "descripcion": "Cuánto pagan la EPS y el empleador en una incapacidad médica en Colombia, con porcentajes y un ejemplo en pesos."
+ },
+ {
+  "id": "margen-3",
+  "pagina": "diferencia-margen-y-recargo-markup-como-calcular-precio",
+  "titulo": "Margen o recargo: cómo calcular el precio de venta sin perder plata",
+  "puntos": [
+   "Diferencia entre margen y recargo",
+   "Fórmulas sencillas",
+   "Ejemplo en pesos",
+   "Error común al poner precios"
+  ],
+  "descripcion": "La diferencia entre margen y recargo (markup) y cómo usarla para calcular el precio de venta, con ejemplo."
+ },
+ {
+  "id": "tarjeta-3",
+  "pagina": "cuanto-interes-paga-una-deuda-de-tarjeta-ejemplo-colombia",
+  "titulo": "Cuánto interés paga una deuda de tarjeta de crédito en Colombia",
+  "puntos": [
+   "Ejemplo con pesos reales",
+   "Interés mensual y anual",
+   "Cuánto pagas de más",
+   "Cómo bajar el costo"
+  ],
+  "descripcion": "Cuánto interés paga una deuda de tarjeta de crédito en Colombia, con un ejemplo en pesos."
  }
 ]
